@@ -94,6 +94,22 @@
     .canvas-color[aria-pressed="true"]{box-shadow:0 0 0 3px #344b3d}
     #clearCanvas{border:1px solid var(--line);border-radius:12px;background:#fffefb;color:var(--ink);padding:9px 13px;touch-action:manipulation}
 
+
+    /* CALMROOT app navigation and personal dashboard */
+    .app-nav{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px;background:rgba(255,254,249,.88);border:1px solid var(--line);border-radius:18px;margin:0 0 20px;position:sticky;top:8px;z-index:8;backdrop-filter:blur(14px);box-shadow:0 8px 24px rgba(43,65,49,.06)}
+    .app-nav button{flex:1;min-width:0;border:1px solid transparent;border-radius:13px;padding:11px 9px;background:transparent;color:var(--muted);font-weight:750;display:flex;align-items:center;justify-content:center;gap:8px;touch-action:manipulation}
+    .app-nav button .nav-icon{font-size:1.15rem;line-height:1}
+    .app-nav button[aria-current="page"]{background:#e8f0e4;color:var(--green-dark);border-color:#d4e2cf}
+    .app-nav button:hover{background:#f1f5ed;color:var(--green-dark)}
+    .app-welcome{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;margin:0 0 18px;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+    .app-welcome h2{font-size:1.35rem;margin:0;font-weight:750;letter-spacing:-.025em}.app-welcome p{margin:3px 0 0;color:var(--muted);font-size:.9rem}.welcome-date{color:var(--muted);font-size:.82rem;text-align:right;white-space:nowrap}
+    .app-page-title{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:8px 2px 18px}.app-page-title h2{font-family:Georgia,serif;font-size:2rem;font-weight:500;margin:0}.app-page-title p{margin:4px 0 0;color:var(--muted);font-size:.92rem}
+    [data-app-page].app-page-hidden{display:none!important}
+    .topbar{margin-bottom:16px}.shell{max-width:1180px;padding-top:18px}
+    .profile-shortcut{display:flex;align-items:center;gap:8px}
+    @media(max-width:620px){.shell{padding:12px 12px 92px}.topbar{align-items:center}.topbar .brand{font-size:.82rem}.topbar .brand img{width:32px;height:32px}.topbar>div:last-child{gap:5px!important}.topbar .pill{font-size:.75rem;padding:7px 9px}.topbar #syncAccountBtn,.topbar #logoutBtn{display:none}.app-nav{position:fixed;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));top:auto;margin:0;padding:6px;border-radius:19px;box-shadow:0 8px 32px rgba(30,47,36,.18);z-index:15}.app-nav button{flex-direction:column;gap:3px;padding:8px 3px;font-size:.72rem}.app-nav button .nav-icon{font-size:1.2rem}.app-welcome{padding:15px 16px}.app-welcome h2{font-size:1.15rem}.welcome-date{font-size:.72rem;white-space:normal}.hero{margin-bottom:22px}}
+    @media(min-width:621px){.app-nav{max-width:720px}.app-nav button{justify-content:center}.app-welcome{margin-top:0}}
+
   </style>
 </head>
 <body>
@@ -131,6 +147,16 @@
       <div class="brand"><img src="icon.svg" alt=""><span>CALMROOT</span></div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><span class="pill hidden" id="profileChip"></span><button class="pill" id="editProfileBtn" type="button">Profile</button><button class="pill" id="syncAccountBtn" type="button">Sign in / Sync</button><button class="pill" id="logoutBtn" type="button">Log out</button><button class="pill" id="privacyBtn" type="button" aria-haspopup="dialog">🔒 Your private space</button></div>
     </header>
+    <nav class="app-nav" aria-label="Main navigation" id="appNav">
+      <button type="button" data-page-target="home" aria-current="page"><span class="nav-icon" aria-hidden="true">⌂</span><span>Home</span></button>
+      <button type="button" data-page-target="reflect"><span class="nav-icon" aria-hidden="true">♡</span><span>Check-in</span></button>
+      <button type="button" data-page-target="routine"><span class="nav-icon" aria-hidden="true">☀</span><span>Routines</span></button>
+      <button type="button" data-page-target="space"><span class="nav-icon" aria-hidden="true">🐾</span><span>My space</span></button>
+    </nav>
+    <section class="app-welcome" id="appWelcome" data-app-page="home" aria-label="Personal dashboard">
+      <div><div class="eyebrow">YOUR PERSONAL CALM SPACE</div><h2 id="personalGreeting">Welcome to your quiet corner.</h2><p id="personalSubline">A small pause is still progress. Choose what feels right today.</p></div>
+      <div class="welcome-date"><div id="todayLabel">TODAY</div><strong id="todayDate"></strong></div>
+    </section>
     <section class="hero" aria-labelledby="hero-title">
       <div>
         <div class="eyebrow">A little room to breathe</div>
@@ -579,5 +605,67 @@
       if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
     })();
   </script>
+
+<script>
+(function(){
+  const $ = (id)=>document.getElementById(id);
+  const nav=document.getElementById('appNav');
+  if(!nav) return;
+  const pages={home:[],reflect:[],routine:[],space:[]};
+  const add=(page,el)=>{if(el){el.dataset.appPage=page;el.classList.add('app-page');pages[page].push(el)}};
+  const shell=document.querySelector('.shell');
+  const directHeads=[...shell.querySelectorAll(':scope > .section-head')];
+  add('home',$('appWelcome'));
+  add('home',shell.querySelector('.hero'));
+  if(directHeads[0]) add('home',directHeads[0]);
+  add('home',shell.querySelector('.grid'));
+  if(directHeads[1]) add('reflect',directHeads[1]);
+  add('reflect',shell.querySelector('.wide-grid'));
+  add('reflect',shell.querySelector('.calendar-card'));
+  add('routine',shell.querySelector('.routine-card'));
+  add('routine',shell.querySelector('.rituals-card'));
+  add('space',shell.querySelector('.sanctuary-card'));
+  add('space',shell.querySelector('.growth-card'));
+  add('space',shell.querySelector('.action-planner'));
+  add('space',shell.querySelector('.cat-companion'));
+  add('space',shell.querySelector('.support-grid'));
+  const confidenceHead=directHeads.find(h=>h.textContent.toLowerCase().includes('confidence corner'));
+  add('space',confidenceHead);
+  add('space',shell.querySelector('.notice'));
+  function showPage(name,updateHash=true){
+    if(!pages[name]) name='home';
+    Object.entries(pages).forEach(([page,els])=>els.forEach(el=>el.classList.toggle('app-page-hidden',page!==name)));
+    nav.querySelectorAll('[data-page-target]').forEach(btn=>{if(btn.dataset.pageTarget===name)btn.setAttribute('aria-current','page');else btn.removeAttribute('aria-current')});
+    document.body.dataset.currentPage=name;
+    if(updateHash){try{history.replaceState(null,'','#'+name)}catch(e){}}
+    window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  }
+  nav.addEventListener('click',e=>{const btn=e.target.closest('[data-page-target]');if(btn)showPage(btn.dataset.pageTarget)});
+  const date=new Date();
+  if($('todayDate')) $('todayDate').textContent=date.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+  const profile=(()=>{try{return JSON.parse(localStorage.getItem('calmroot-profile-v1')||'null')}catch(e){return null}})();
+  function setGreeting(p){const name=(p&&p.name||'').trim();if($('personalGreeting'))$('personalGreeting').textContent=name?'Welcome back, '+name+'.':'Welcome to your quiet corner.';if($('personalSubline'))$('personalSubline').textContent=name?'Your space is ready when you are. Take things one small step at a time.':'A small pause is still progress. Choose what feels right today.';}
+  setGreeting(profile);
+  const originalEnter=window.enterApp;
+  // Keep the greeting in sync when the existing sign-in/profile flow updates the profile.
+  const chip=$('profileChip');
+  if(chip){new MutationObserver(()=>{const p=(()=>{try{return JSON.parse(localStorage.getItem('calmroot-profile-v1')||'null')}catch(e){return null}})();setGreeting(p) }).observe(chip,{childList:true,characterData:true,subtree:true})}
+  const originalSubmit=$('profileView');
+  if(originalSubmit)originalSubmit.addEventListener('submit',()=>setTimeout(()=>{try{setGreeting(JSON.parse(localStorage.getItem('calmroot-profile-v1')||'null'))}catch(e){}},250));
+  const originalGoogle=$('googleSignInBtn');
+  if(originalGoogle)originalGoogle.addEventListener('click',()=>setTimeout(()=>{try{setGreeting(JSON.parse(localStorage.getItem('calmroot-profile-v1')||'null'))}catch(e){}},900));
+  // Quick actions route to the right app section before opening the relevant tool.
+  $('focusMood')?.addEventListener('click',()=>showPage('reflect',false));
+  $('saveMood')?.addEventListener('click',()=>showPage('reflect',false));
+  $('saveJournal')?.addEventListener('click',()=>showPage('reflect',false));
+  $('saveRoutine')?.addEventListener('click',()=>showPage('routine',false));
+  $('saveMorningRitual')?.addEventListener('click',()=>showPage('routine',false));
+  $('saveNightRitual')?.addEventListener('click',()=>showPage('routine',false));
+  $('saveSanctuary')?.addEventListener('click',()=>showPage('space',false));
+  $('saveGrowth')?.addEventListener('click',()=>showPage('space',false));
+  const initial=location.hash.replace('#','');showPage(pages[initial]?initial:'home',false);
+})();
+</script>
+
 </body>
 </html>
