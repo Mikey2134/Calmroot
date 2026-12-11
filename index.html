@@ -1153,6 +1153,82 @@ section.grid[aria-label="Wellbeing tools"] > .help-now-card .help-now-open {
 }
 </style>
 
+
+<style id="calmroot-mobile-first-polish-v1">
+/* CALMROOT mobile-first refinement: layout only; preserve app logic and data flows. */
+:root { --cr-touch: 48px; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 16px; scroll-padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
+body { overflow-x: clip; }
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+button { touch-action: manipulation; }
+:where(button, a, input, select, textarea, [tabindex]):focus-visible { outline: 3px solid rgba(196,169,235,.9); outline-offset: 3px; }
+/* Never allow fixed navigation to sit above a dialog or sheet. */
+.app-nav { z-index: 70 !important; }
+.modal-backdrop, .help-now-backdrop, [role="dialog"].backdrop { z-index: 220 !important; }
+.modal, .help-now-dialog { max-height: calc(100dvh - 24px - env(safe-area-inset-top)) !important; overscroll-behavior: contain; }
+/* A consistent, breathable content column. */
+.shell { width: min(100%, 1080px); }
+.app-welcome, .hero, .card, .help-now-card, .settings-card { min-width: 0; }
+.card, .help-now-card, .settings-card { overflow-wrap: anywhere; }
+/* Calm, legible text and comfortable action sizes on phones. */
+@media (max-width: 620px), (max-device-width: 760px) {
+  .shell { padding: 12px 12px calc(112px + env(safe-area-inset-bottom)) !important; }
+  .topbar { margin-bottom: 14px !important; }
+  .app-welcome { padding: 14px !important; margin-bottom: 12px !important; }
+  .app-welcome p { line-height: 1.5 !important; }
+  .hero { padding: 20px 17px 16px !important; gap: 8px !important; margin-bottom: 18px !important; }
+  .hero h1 { font-size: clamp(1.9rem, 7.4vw, 2.45rem) !important; line-height: 1.08 !important; letter-spacing: -.035em !important; }
+  .hero p { font-size: 1rem !important; line-height: 1.55 !important; max-width: 38ch; }
+  .hero .btn, .card .btn, .help-now-open, .modal button, .help-now-dialog button { min-height: var(--cr-touch); }
+  .hero-art { min-height: 136px !important; }
+  .section-head { margin: 22px 2px 12px !important; }
+  .section-head h2 { font-size: 1.3rem !important; line-height: 1.25 !important; }
+  .section-head p { font-size: .96rem !important; line-height: 1.45 !important; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 11px !important; align-items: stretch; }
+  .grid > .card { display: flex; flex-direction: column; padding: 15px !important; border-radius: 19px !important; }
+  .grid > .card h3 { font-size: 1rem !important; line-height: 1.3 !important; }
+  .grid > .card p { font-size: .91rem !important; line-height: 1.48 !important; margin-bottom: 14px !important; }
+  .grid > .card .btn { margin-top: auto; width: 100%; min-height: 46px; white-space: normal; line-height: 1.25; font-size: .9rem !important; }
+  .card-icon { flex: 0 0 auto; }
+  /* Help card fills its grid cell without squeezing its call-to-action. */
+  section.grid[aria-label="Wellbeing tools"] > .help-now-card { display: grid !important; grid-template-columns: 42px minmax(0,1fr) !important; gap: 11px 12px !important; align-items: start !important; padding: 15px !important; min-width: 0 !important; }
+  section.grid[aria-label="Wellbeing tools"] > .help-now-card .help-now-mark { width: 42px !important; height: 42px !important; }
+  section.grid[aria-label="Wellbeing tools"] > .help-now-card .help-now-copy { min-width: 0 !important; }
+  section.grid[aria-label="Wellbeing tools"] > .help-now-card .help-now-copy h2 { font-size: 1rem !important; line-height: 1.3 !important; overflow-wrap: normal !important; }
+  section.grid[aria-label="Wellbeing tools"] > .help-now-card .help-now-copy p:last-child { font-size: .9rem !important; line-height: 1.45 !important; }
+  section.grid[aria-label="Wellbeing tools"] > .help-now-card .help-now-open { grid-column: 1 / -1 !important; width: 100% !important; min-width: 0 !important; min-height: 48px !important; padding: 12px 14px !important; font-size: .95rem !important; line-height: 1.3 !important; white-space: normal !important; overflow-wrap: normal !important; }
+  .wide-grid, .support-grid, .settings-grid { grid-template-columns: minmax(0,1fr) !important; gap: 12px !important; }
+  .card, .settings-card { padding: 17px !important; border-radius: 20px !important; }
+  .card h3, .panel-title { font-size: 1.08rem !important; line-height: 1.3 !important; }
+  .card p, .hint { font-size: .96rem !important; line-height: 1.55 !important; }
+  .field label, label { line-height: 1.4; }
+  input, select, textarea { font-size: 16px !important; }
+  .field input, .field select, .field textarea, input, select { min-height: 46px; }
+  textarea { min-height: 104px; }
+  .modal-backdrop { padding: 10px 10px calc(10px + env(safe-area-inset-bottom)) !important; align-items: center !important; }
+  .modal, .help-now-dialog { width: 100% !important; max-width: 560px !important; padding: 19px !important; border-radius: 23px !important; }
+  .help-now-dialog h2 { font-size: 1.5rem !important; }
+  .help-now-options { grid-template-columns: repeat(2, minmax(0,1fr)) !important; gap: 9px !important; }
+  .help-now-options button { min-width: 0; min-height: 54px !important; padding: 11px !important; text-align: left; line-height: 1.35; overflow-wrap: anywhere; }
+  .app-nav { left: 7px !important; right: 7px !important; bottom: max(7px, env(safe-area-inset-bottom)) !important; gap: 4px !important; padding: 6px !important; border-radius: 20px !important; z-index: 70 !important; }
+  .app-nav button { min-height: 62px !important; padding: 6px 2px !important; gap: 4px !important; font-size: clamp(10px, 2.9vw, 12px) !important; line-height: 1.15 !important; letter-spacing: 0 !important; font-weight: 700 !important; }
+  .app-nav button .nav-icon { width: 27px !important; height: 27px !important; flex-basis: 27px !important; font-size: 1.05rem !important; }
+  .footer { margin-top: 22px !important; padding-bottom: 8px; font-size: .88rem !important; line-height: 1.5 !important; }
+  .toast { bottom: calc(92px + env(safe-area-inset-bottom)) !important; max-width: calc(100vw - 24px); }
+}
+@media (max-width: 390px), (max-device-width: 390px) {
+  .shell { padding-left: 10px !important; padding-right: 10px !important; }
+  .grid { grid-template-columns: minmax(0,1fr) !important; gap: 11px !important; }
+  section.grid[aria-label="Wellbeing tools"] > .help-now-card { grid-template-columns: 42px minmax(0,1fr) !important; }
+  .app-nav { left: 5px !important; right: 5px !important; gap: 2px !important; padding: 4px !important; }
+  .app-nav button { font-size: 10px !important; }
+  .app-nav button .nav-icon { width: 24px !important; height: 24px !important; flex-basis: 24px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+</style>
+
 </head>
 <body>
 
