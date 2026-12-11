@@ -806,6 +806,41 @@ body[data-theme="system"] .cat-companion .share-note {
   }
 </style>
 
+
+<style id="calmroot-dialog-layer-and-mobile-fix">
+  /* Dialogs must sit above the fixed mobile navigation and use the whole viewport. */
+  .modal-backdrop {
+    position:fixed !important; inset:0 !important; z-index:2000 !important;
+    display:grid; place-items:center !important;
+    padding: max(16px, env(safe-area-inset-top)) 14px max(16px, env(safe-area-inset-bottom)) !important;
+    overflow-y:auto !important; overscroll-behavior:contain;
+    background:rgba(9,8,14,.76) !important;
+    -webkit-backdrop-filter:blur(5px); backdrop-filter:blur(5px);
+  }
+  .modal-backdrop.hidden { display:none !important; }
+  .modal {
+    width:min(100%, 560px) !important; max-width:560px !important;
+    max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 32px) !important;
+    overflow-y:auto !important; overscroll-behavior:contain;
+    margin:auto !important; border-radius:24px !important;
+    padding:clamp(18px, 4vw, 26px) !important;
+    scrollbar-gutter:stable;
+  }
+  .playroom-modal { width:min(100%, 760px) !important; max-width:760px !important; }
+  body.dialog-open { overflow:hidden !important; }
+  body.dialog-open #appNav { display:none !important; visibility:hidden !important; pointer-events:none !important; }
+  @media (max-width:620px) {
+    .modal-backdrop { align-items:center !important; justify-items:center !important; padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom)) !important; }
+    .modal { width:100% !important; max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px) !important; border-radius:22px !important; padding:18px !important; }
+    .playroom-modal { width:100% !important; }
+    .game-choices { grid-template-columns:1fr !important; }
+    .game-choice { display:grid; grid-template-columns:42px minmax(0,1fr); column-gap:10px; align-items:center; }
+    .game-emoji { grid-row:span 2; margin:0; }
+    .modal-actions { position:static; padding-top:10px; }
+  }
+  @media (prefers-reduced-motion:reduce) { .modal-backdrop { -webkit-backdrop-filter:none; backdrop-filter:none; } }
+</style>
+
 </head>
 <body>
 
@@ -1162,8 +1197,8 @@ body[data-theme="system"] .cat-companion .share-note {
       ['morning','night'].forEach(kind=>{document.querySelectorAll('[data-ritual-step="'+kind+'"]').forEach(el=>el.addEventListener('change',()=>updateRitualProgress(kind)));$(kind+'RitualReflection').addEventListener('input',()=>{});$('save'+kind.charAt(0).toUpperCase()+kind.slice(1)+'Ritual').addEventListener('click',()=>{const d=getData();if(!d.rituals||typeof d.rituals!=='object'||Array.isArray(d.rituals))d.rituals={};const today=ritualToday();if(!d.rituals[today]||typeof d.rituals[today]!=='object')d.rituals[today]={};d.rituals[today][kind]={steps:[...document.querySelectorAll('[data-ritual-step="'+kind+'"]:checked')].map(x=>x.value),reflection:$(kind+'RitualReflection').value.trim(),savedAt:new Date().toISOString()};if(putData(d)){renderRitual(kind);$(kind+'RitualStatus').textContent=window.calmrootCloud?.user?'Saved and syncing to your account.':'Saved on this device. Sign in to sync across devices.';toast(kind==='morning'?'Morning ritual saved. Take the day gently.':'Night ritual saved. You can rest now.')}});});
       renderRitual('morning');renderRitual('night');window.addEventListener('calmroot-cloud-data-loaded',()=>{renderRitual('morning');renderRitual('night')});
 
-      function openDialog(el){el.classList.remove('hidden');const focus=el.querySelector('button');if(focus)focus.focus();document.body.style.overflow='hidden'}
-      function closeDialogs(){dialogs.forEach(d=>d.classList.add('hidden'));document.body.style.overflow='';stopBreathing();stopStudioAudio();}
+      function openDialog(el){el.classList.remove('hidden');document.body.classList.add('dialog-open');document.body.style.overflow='hidden';const focus=el.querySelector('button');if(focus)focus.focus()}
+      function closeDialogs(){dialogs.forEach(d=>d.classList.add('hidden'));document.body.classList.remove('dialog-open');document.body.style.overflow='';stopBreathing();stopStudioAudio();}
       document.querySelectorAll('.closeModal').forEach(b=>b.addEventListener('click',closeDialogs));dialogs.forEach(d=>d.addEventListener('click',e=>{if(e.target===d)closeDialogs()}));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDialogs()});
       $('privacyBtn').addEventListener('click',()=>openDialog($('privacyDialog')));$('aboutBtn').addEventListener('click',()=>openDialog($('privacyDialog')));
       const catMessages=['You don’t have to fix the whole day. One gentle moment is enough.','Rest is allowed. You do not have to earn it.','A feeling can be strong and still pass. Take your time.','You deserve kindness, including from yourself.','Small steps count, even when nobody else sees them.','You can pause, drink some water, and begin again when you’re ready.'];let lastCat=-1;$('catComfort').addEventListener('click',()=>{let next;do{next=Math.floor(Math.random()*catMessages.length)}while(next===lastCat);lastCat=next;$('catMessage').textContent=catMessages[next];$('mossMood').textContent='🌿 Here with you';toast('Moss is here for a gentle moment.');});
