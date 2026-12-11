@@ -3908,5 +3908,105 @@ input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color:
 }
 </style>
 
+
+
+<style id="calmroot-light-mode-contrast-repair-v18">
+/* v18: Fix the light-mode controls and inactive navigation contrast without changing app logic. */
+body[data-theme="light"] {
+  color-scheme: light !important;
+  --bg:#f5f0fb !important;
+  --surface:#fffaff !important;
+  --ink:#352d3d !important;
+  --muted:#6e6475 !important;
+  --line:#e5dced !important;
+  --focus:#9a76c5 !important;
+  background:#f5f0fb !important;
+  color:#352d3d !important;
+}
+body[data-theme="light"] .settings-card,
+body[data-theme="light"] .settings-grid .settings-card {
+  background:#fffaff !important;
+  color:#352d3d !important;
+  border-color:#e5dced !important;
+}
+body[data-theme="light"] .settings-card input:not([type="checkbox"]),
+body[data-theme="light"] .settings-card select,
+body[data-theme="light"] .settings-card textarea,
+body[data-theme="light"] .field input,
+body[data-theme="light"] .field select,
+body[data-theme="light"] .field textarea {
+  color-scheme:light !important;
+  background:#f7f1fc !important;
+  color:#352d3d !important;
+  -webkit-text-fill-color:#352d3d !important;
+  border:1px solid #d9c9e8 !important;
+  opacity:1 !important;
+}
+body[data-theme="light"] .settings-card select option,
+body[data-theme="light"] select option {
+  background:#fffaff !important;
+  color:#352d3d !important;
+}
+body[data-theme="light"] .settings-card .btn.secondary,
+body[data-theme="light"] .settings-actions .btn.secondary,
+body[data-theme="light"] .btn.secondary,
+body[data-theme="light"] button.secondary {
+  background:#eee4f8 !important;
+  color:#40314f !important;
+  border-color:#d8c5eb !important;
+}
+body[data-theme="light"] .settings-card .btn.primary,
+body[data-theme="light"] .settings-card button.primary,
+body[data-theme="light"] .settings-card .primary {
+  background:#c7a9e9 !important;
+  color:#2f2140 !important;
+  border-color:#b99ae0 !important;
+}
+/* Keep the nav shell dark, but make every inactive label and icon readable. */
+body[data-theme="light"] #appNav.app-nav {
+  background:rgba(43,32,56,.98) !important;
+  border-color:#6b557e !important;
+}
+body[data-theme="light"] #appNav.app-nav > button,
+body[data-theme="light"] #appNav.app-nav > button span,
+body[data-theme="light"] #appNav.app-nav > button small,
+body[data-theme="light"] #appNav.app-nav > button .nav-label {
+  color:#eee4fa !important;
+  -webkit-text-fill-color:#eee4fa !important;
+  opacity:1 !important;
+}
+body[data-theme="light"] #appNav.app-nav > button .nav-icon {
+  color:#eee4fa !important;
+  background:#4a395b !important;
+  opacity:1 !important;
+}
+body[data-theme="light"] #appNav.app-nav > button[aria-current="page"] {
+  background:#e4d1f8 !important;
+  color:#352442 !important;
+  border-color:#c7a6e8 !important;
+}
+body[data-theme="light"] #appNav.app-nav > button[aria-current="page"],
+body[data-theme="light"] #appNav.app-nav > button[aria-current="page"] span,
+body[data-theme="light"] #appNav.app-nav > button[aria-current="page"] small,
+body[data-theme="light"] #appNav.app-nav > button[aria-current="page"] .nav-label,
+body[data-theme="light"] #appNav.app-nav > button[aria-current="page"] .nav-icon {
+  color:#352442 !important;
+  -webkit-text-fill-color:#352442 !important;
+}
+body[data-theme="light"] .footer,
+body[data-theme="light"] .footer span,
+body[data-theme="light"] .footer a {
+  color:#62566e !important;
+}
+body[data-theme="light"] .footer a { text-decoration-color:#a58ac4 !important; }
+@media (max-width:700px) {
+  body[data-theme="light"] main.shell,
+  body[data-theme="light"] .shell {
+    padding-bottom:calc(124px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  body[data-theme="light"] #appNav.app-nav { bottom:max(6px, env(safe-area-inset-bottom, 0px)) !important; }
+}
+</style>
+
 </body>
 </html>
