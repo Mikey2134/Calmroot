@@ -849,6 +849,65 @@
   function renderAgeLab(range,mode){
     const section=$('ageActivityLab');if(!section)return;
     const group=ageModeGroup[range]||'older';const activeMode=mode||Object.keys(ageLabTemplates[group])[0];
+    if(group==='older'){
+      const banks={
+        day:[
+          ['Choose one anchor','Pick one thing that would make today feel worthwhile. Let the rest be a bonus.','Today, my one important thing is [thing].'],
+          ['Start with the easiest win','Do a task that takes two minutes: put one item away, open a letter, or make a short list.','I’ll start with [small task] and decide what comes next.'],
+          ['Make room between plans','Leave a little breathing space between commitments instead of filling every gap.','I need a little space between [activity] and [next activity].'],
+          ['Use a familiar routine','Attach one task to something you already do, such as after tea, breakfast, or your usual walk.','After [routine], I’ll take care of [small task].'],
+          ['Make “enough” clear','Decide what a reasonable finish looks like before you begin.','For today, [specific result] is enough.'],
+          ['Give one thing a proper place','Write the task on one trusted list or calendar so you do not have to keep remembering it.','I’ve put [task] in [place/time]. I can return to it then.']
+        ],
+        home:[
+          ['Make one corner easier','Choose one small area you use often and make just that spot more comfortable.','I’ll make [one spot] easier to use, not reorganise the whole room.'],
+          ['Remove a repeated hassle','Notice one tiny annoyance that happens often and change the setup around it.','One thing that would help is [change]. I’ll try that first.'],
+          ['Prepare for tomorrow','Put one useful item where you’ll need it: keys, glasses, paperwork, or a bag.','Before I finish today, I’ll put [item] where I can find it.'],
+          ['Simplify a routine','Choose the simplest version of a regular task that still meets your needs.','I can make [routine] simpler by [one change].'],
+          ['Ask someone to share it','Pick a specific recurring task and agree who owns it, rather than asking vaguely for help.','Could you take care of [task] on [day/frequency]?'],
+          ['Set a ten-minute limit','Work on one household task for ten minutes, then stop or choose whether to continue.','I’ll spend ten minutes on [task] and stop to reassess.']
+        ],
+        people:[
+          ['Reach out without a big conversation','Send a simple hello or share a small moment. Connection does not have to become a long catch-up.','I was thinking of you—hope your day is going okay.'],
+          ['Ask for practical company','If a task feels heavy, ask someone to sit with you or do their own task nearby.','Would you keep me company while I get [task] started?'],
+          ['Say what would help','Name whether you want listening, advice, or practical help so the other person has a clearer way to support you.','Would you listen for a few minutes? I’m not looking for a solution just yet.'],
+          ['Make a small plan to connect','Suggest a specific, low-pressure time instead of waiting for the perfect moment.','Would you like to have tea or talk sometime this week?'],
+          ['Pause a tense exchange','If it is safe, take a break and return when you can speak more clearly.','I’d like to continue this when we’re both ready. Can we pause for now?'],
+          ['Share one clear request','Ask for one thing, with a time or detail, rather than expecting someone to guess.','Could you help me with [specific thing] sometime today?']
+        ],
+        admin:[
+          ['Check the real deadline','Look at the original letter, bill, message, or official account before deciding what must happen.','First I’ll confirm the deadline and the actual next step.'],
+          ['Prepare before an appointment','Write down the main question, current concern, and anything you need to bring.','My main question is [question]. I’ll take this note with me.'],
+          ['Keep important details together','Choose one safe, familiar place for the documents or information you need often. Avoid putting sensitive details in this app.','I’ll keep [document/item] in [safe place] so I can find it.'],
+          ['Handle one phone call or message','Write the first sentence and the one question you need answered before making contact.','Hello, I’m contacting you about [topic]. Could you tell me the next step?'],
+          ['Ask someone to double-check','For important paperwork or unfamiliar processes, ask a trusted person or the relevant official service to review the steps.','Could you help me check that I understand these steps correctly?'],
+          ['Batch small errands','Group nearby or similar errands, but keep the list short enough to be realistic.','I’ll group [errand A] with [errand B] and leave the rest for another time.']
+        ],
+        decision:[
+          ['Separate facts from assumptions','Write one thing you know, one thing you still need to find out, and one next step.','What I know is [fact]. What I need to check is [question].'],
+          ['Ask what happens if you wait','Check whether there is a real deadline or consequence before treating the decision as urgent.','Before deciding, I’ll confirm whether there is a deadline or cost to waiting.'],
+          ['Compare only two priorities','Choose the two factors that matter most to you and compare realistic options against them.','The two things that matter most to me are [priority one] and [priority two].'],
+          ['Get a trusted second view','For a consequential choice, ask someone reliable or a qualified professional for relevant information—not just reassurance.','Could you help me understand the pros and cons of [choice]?'],
+          ['Try a reversible first step','If possible, test a small, low-risk part before making a larger commitment.','A small way to test this is [step].'],
+          ['Set a time to decide','Choose a reasonable date to revisit the decision after gathering the information you need.','I’ll review this again on [date] after checking [detail].']
+        ],
+        wellbeing:[
+          ['Check the basics kindly','Ask yourself whether you need water, food, rest, movement, or a little company. Choose only what suits you.','Right now, I may need [basic need]. I’ll take one small step for it.'],
+          ['Take a comfortable pause','Sit somewhere comfortable or look outside for a moment. No special breathing or movement is required.','For the next minute, I can stop and simply notice where I am.'],
+          ['Make movement optional and gentle','If comfortable and suitable for you, change position or take a short, easy walk. Skip it if it causes discomfort.','If it feels right, I’ll move a little in a way that suits my body.'],
+          ['Choose a familiar comfort','Pick a familiar song, a warm drink, a view, or another small comfort you already enjoy.','One small comfort I can choose is [comfort].'],
+          ['Let one demand wait','Choose one non-urgent item to postpone safely and decide when to review it.','I’m leaving [task] until [time/date], provided nothing urgent changes.'],
+          ['Tell someone how today is going','You do not have to explain everything. Share one honest sentence with someone you trust.','Today feels [word]. I wanted to let you know, even if I don’t have a solution yet.']
+        ]
+      };
+      section.innerHTML='<div class="teen-quest-top"><span class="teen-step">A SMALL, USEFUL CHECK-IN</span><span class="teen-quest-tag">Your pace, your choice</span></div><h3>🌿 Moss’s Everyday Helper</h3><p>Choose what would make life a little easier today. Moss will offer one practical idea at a time—press again whenever you want a different one.</p><div class="teen-prompt"><strong>What could use a little help?</strong><div class="age-lab-options teen-choice-grid"><button type="button" data-older-topic="day" aria-pressed="true">My day feels full</button><button type="button" data-older-topic="home" aria-pressed="false">Home and routines</button><button type="button" data-older-topic="people" aria-pressed="false">People and connection</button><button type="button" data-older-topic="admin" aria-pressed="false">Appointments or paperwork</button><button type="button" data-older-topic="decision" aria-pressed="false">A decision</button><button type="button" data-older-topic="wellbeing" aria-pressed="false">I need a little ease</button></div></div><div class="teen-extra"><label for="olderEverydayNote"><strong>Optional: what is on your mind?</strong></label><input id="olderEverydayNote" maxlength="120" placeholder="Keep it general—no private details needed" style="width:100%;margin-top:8px"></div><button class="btn primary teen-build" type="button" id="olderEverydayMake">Make this easier →</button><div class="age-lab-result teen-result" id="ageLabResult" role="status" aria-live="polite">Choose an area, then ask Moss for a practical idea.</div><div class="teen-extra"><button class="btn secondary" type="button" id="olderEverydayAgain">Another idea ↻</button><button class="btn secondary" type="button" id="olderEverydayCopy">Copy my idea</button></div><p class="small">These are optional everyday prompts, not medical, legal, or financial advice. Use only what fits your circumstances. Your note is used for this activity and is not intentionally saved by this tool.</p>';
+      let topic='day',lastPick={},current='';
+      const escapeHtml=value=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+      const makeIdea=()=>{const pool=banks[topic],last=lastPick[topic];let choices=pool.filter((_,i)=>i!==last);if(!choices.length)choices=pool;const index=Math.floor(Math.random()*choices.length);const item=choices[index];lastPick[topic]=pool.indexOf(item);const note=section.querySelector('#olderEverydayNote').value.trim();current='Moss’s Everyday Helper\n'+(note?'What is on my mind: '+note+'\n':'')+item[0]+'\n'+item[1]+'\nWords to borrow: '+item[2];section.querySelector('#ageLabResult').innerHTML='<strong>'+escapeHtml(item[0])+'</strong><p>'+escapeHtml(item[1])+'</p><div class="teen-extra"><strong>Words to borrow</strong><p>'+escapeHtml(item[2])+'</p></div><p class="small">Take what helps; leave the rest. You can ask for another idea any time.</p>';};
+      section.querySelectorAll('[data-older-topic]').forEach(btn=>btn.addEventListener('click',()=>{topic=btn.dataset.olderTopic;section.querySelectorAll('[data-older-topic]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));makeIdea();}));
+      section.querySelector('#olderEverydayMake').addEventListener('click',makeIdea);section.querySelector('#olderEverydayAgain').addEventListener('click',makeIdea);section.querySelector('#olderEverydayCopy').addEventListener('click',()=>{if(!current)makeIdea();copyText(current,section.querySelector('#olderEverydayCopy'));});
+      return;
+    }
     if(group==='young'){
       const configs={
         nextmove:{title:'⚡ Pick my next move',intro:'Choose the area that needs attention and the time you actually have. CALMROOT will suggest one small action—not a perfect plan.',prompt:'What needs a little attention?',options:['Study or work','Money or life admin','People or relationships','My energy or mood'],time:true},
