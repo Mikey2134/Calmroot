@@ -1897,7 +1897,7 @@ body.modal-open #appNav, body:has([role="dialog"]:not([hidden])) #appNav {
       ['morning','night'].forEach(kind=>{document.querySelectorAll('[data-ritual-step="'+kind+'"]').forEach(el=>el.addEventListener('change',()=>updateRitualProgress(kind)));$(kind+'RitualReflection').addEventListener('input',()=>{});$('save'+kind.charAt(0).toUpperCase()+kind.slice(1)+'Ritual').addEventListener('click',()=>{const d=getData();if(!d.rituals||typeof d.rituals!=='object'||Array.isArray(d.rituals))d.rituals={};const today=ritualToday();if(!d.rituals[today]||typeof d.rituals[today]!=='object')d.rituals[today]={};d.rituals[today][kind]={steps:[...document.querySelectorAll('[data-ritual-step="'+kind+'"]:checked')].map(x=>x.value),reflection:$(kind+'RitualReflection').value.trim(),savedAt:new Date().toISOString()};if(putData(d)){renderRitual(kind);$(kind+'RitualStatus').textContent=window.calmrootCloud?.user?'Saved and syncing to your account.':'Saved on this device. Sign in to sync across devices.';toast(kind==='morning'?'Morning ritual saved. Take the day gently.':'Night ritual saved. You can rest now.')}});});
       renderRitual('morning');renderRitual('night');window.addEventListener('calmroot-cloud-data-loaded',()=>{renderRitual('morning');renderRitual('night')});
 
-      function openDialog(el){el.classList.remove('hidden');document.body.classList.add('dialog-open');document.body.style.overflow='hidden';const focus=el.querySelector('button');if(focus)focus.focus()}
+      function openDialog(el){el.classList.remove('hidden');document.body.classList.add('dialog-open');document.body.style.overflow='hidden';const modal=el.querySelector('.modal');if(modal){modal.scrollTop=0;requestAnimationFrame(()=>{modal.scrollTop=0})}const focus=el.querySelector('button');if(focus)focus.focus()}
       function closeDialogs(){dialogs.forEach(d=>d.classList.add('hidden'));document.body.classList.remove('dialog-open');document.body.style.overflow='';stopBreathing();stopStudioAudio();}
       document.querySelectorAll('.closeModal').forEach(b=>b.addEventListener('click',closeDialogs));dialogs.forEach(d=>d.addEventListener('click',e=>{if(e.target===d)closeDialogs()}));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDialogs()});
       $('privacyBtn').addEventListener('click',()=>openDialog($('privacyDialog')));$('aboutBtn').addEventListener('click',()=>openDialog($('privacyDialog')));
@@ -5073,6 +5073,113 @@ html body .cafe-world .hint{
   html body .cafe-world .cafe-room-option,
   html body .cafe-world .cafe-decor-option,
   html body .cafe-world .cafe-item{min-width:0!important;overflow-wrap:anywhere!important}
+}
+</style>
+
+
+<style id="calmroot-v36-playroom-repair">
+/* A long Playroom must start at the top, not be vertically centered off-screen. */
+html body .modal-backdrop:not(.hidden){
+  display:flex!important;
+  align-items:flex-start!important;
+  justify-content:center!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  padding: max(10px,env(safe-area-inset-top)) 8px max(10px,env(safe-area-inset-bottom))!important;
+  box-sizing:border-box!important;
+}
+html body .modal-backdrop:not(.hidden) > .modal,
+html body .modal-backdrop:not(.hidden) > .modal.playroom-modal{
+  margin:0 auto!important;
+  max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 20px)!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain!important;
+  scroll-behavior:auto!important;
+  flex-shrink:0!important;
+}
+html body .modal-backdrop:not(.hidden) > .modal.playroom-modal{
+  width:min(100%,480px)!important;
+  padding:12px!important;
+}
+html body .cafe-world,
+html body .cafe-world *{
+  text-shadow:none;
+}
+html body .cafe-world .cafe-room-choice,
+html body .cafe-world .cafe-decor-choice,
+html body .cafe-world .cafe-accessory,
+html body .cafe-world .cafe-item,
+html body .cafe-world .cafe-station,
+html body .cafe-world .cafe-order-card,
+html body .cafe-world .cafe-tier-banner,
+html body .cafe-world .cafe-token-card,
+html body .cafe-world .cafe-help,
+html body .cafe-world .cafe-complete{
+  color:#39264b!important;
+  -webkit-text-fill-color:#39264b!important;
+  background:#f4ecfb!important;
+  border-color:#d7c2e9!important;
+  box-shadow:0 2px 7px rgba(57,38,75,.07)!important;
+}
+html body .cafe-world .cafe-room-choice *,
+html body .cafe-world .cafe-decor-choice *,
+html body .cafe-world .cafe-accessory *,
+html body .cafe-world .cafe-item *,
+html body .cafe-world .cafe-station *,
+html body .cafe-world .cafe-order-card *,
+html body .cafe-world .cafe-tier-banner *,
+html body .cafe-world .cafe-token-card *,
+html body .cafe-world .cafe-help *,
+html body .cafe-world .cafe-complete *{
+  color:#39264b!important;
+  -webkit-text-fill-color:#39264b!important;
+}
+html body .cafe-world .cafe-room-choice.active,
+html body .cafe-world .cafe-decor-choice.active,
+html body .cafe-world .cafe-item.selected,
+html body .cafe-world .cafe-station.targeted{
+  background:#dfc8f4!important;
+  border-color:#a982cf!important;
+}
+html body .cafe-world .cafe-room-choice.locked,
+html body .cafe-world .cafe-item.sorted{
+  opacity:.78!important;
+}
+html body .cafe-world .cafe-room-art{
+  color:#39264b!important;
+  -webkit-text-fill-color:#39264b!important;
+}
+html body .cafe-world .cafe-section-heading,
+html body .cafe-world .cafe-game-heading,
+html body .cafe-world .cafe-game-heading strong,
+html body .cafe-world .cafe-section-heading strong{
+  color:#f5ecff!important;
+  -webkit-text-fill-color:#f5ecff!important;
+}
+html body .cafe-world .cafe-section-heading small,
+html body .cafe-world .cafe-small,
+html body .cafe-world .small,
+html body .cafe-world .cafe-help{
+  color:#d8c9e8!important;
+  -webkit-text-fill-color:#d8c9e8!important;
+}
+html body .cafe-world .cafe-mode{
+  background:#f4ecfb!important;
+  color:#39264b!important;
+  -webkit-text-fill-color:#39264b!important;
+  border-color:#d7c2e9!important;
+}
+html body .cafe-world .cafe-mode.active{
+  background:#d8b9f1!important;
+  border-color:#a982cf!important;
+}
+@media(max-width:620px){
+ html body .modal-backdrop:not(.hidden) > .modal.playroom-modal{width:100%!important;max-width:480px!important;padding:12px!important}
+ html body .cafe-world .cafe-room-list{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ html body .cafe-world .cafe-decor-list,
+ html body .cafe-world .cafe-item-grid,
+ html body .cafe-world .cafe-items,
+ html body .cafe-world .cafe-stations{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 }
 </style>
 
