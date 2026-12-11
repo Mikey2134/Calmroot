@@ -600,7 +600,32 @@ body[data-theme="dark"] .app-nav button[aria-current="page"] {
     body[data-theme="dark"] .auth-card .field label,
     body[data-theme="system"] .auth-card .field label { color: #e6deed !important; }
 
-  </style>
+  
+/* CALMROOT phone usability pass: simplified account header, visible hero caption, calmer spacing. */
+@media (max-width: 760px), (pointer:coarse) and (max-width: 1000px) {
+  .topbar { display:flex!important; flex-wrap:nowrap!important; align-items:center!important; justify-content:flex-start!important; margin:0 0 14px!important; min-height:38px; }
+  .topbar>div:last-child { display:none!important; }
+  .topbar .brand { flex:0 0 auto; }
+  .hero { overflow:visible!important; min-height:0!important; padding:18px 16px 24px!important; gap:14px!important; }
+  .hero-art.moss-hero { display:flex!important; flex-direction:column!important; justify-content:center!important; align-items:center!important; min-height:0!important; height:auto!important; padding:12px 0 0!important; overflow:visible!important; grid-row:auto!important; }
+  .moss-halo { flex:0 0 auto; width:min(58vw,170px)!important; max-width:170px!important; box-shadow:0 0 0 9px #c5b5d01c,0 0 0 18px #c5b5d010!important; }
+  .moss-cat { font-size:clamp(4.4rem,20vw,5.2rem)!important; }
+  .sun-label { position:static!important; display:block!important; margin:16px auto 0!important; width:100%; text-align:center!important; line-height:1.5!important; color:var(--muted)!important; font-size:.72rem!important; letter-spacing:.12em!important; white-space:normal!important; }
+  .hero:after { pointer-events:none; }
+  .app-page-title h2, .section-head h2 { line-height:1.2; }
+  .settings-grid { grid-template-columns:minmax(0,1fr)!important; }
+  .settings-card { min-width:0; padding:17px!important; border-radius:18px!important; }
+  .settings-actions { display:grid!important; grid-template-columns:minmax(0,1fr)!important; gap:9px!important; }
+  .settings-actions .btn { width:100%; min-height:44px; }
+  .account-danger-zone { border-top:1px solid var(--line); padding-top:12px; margin-top:12px; }
+  #logoutBtn { width:100%!important; min-height:44px!important; background:transparent!important; color:var(--ink)!important; border:1px solid var(--line)!important; }
+  .footer { padding-bottom:10px; }
+}
+@media (min-width:761px) {
+  .account-danger-zone { margin-top:10px; }
+}
+
+</style>
 </head>
 <body>
 
@@ -634,7 +659,7 @@ body[data-theme="dark"] .app-nav button[aria-current="page"] {
   <main class="shell">
     <header class="topbar">
       <div class="brand"><img src="icon.svg" alt=""><span>CALMROOT</span></div>
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><span class="pill hidden" id="profileChip"></span><button class="pill" id="editProfileBtn" type="button">Profile</button><button class="pill" id="syncAccountBtn" type="button">Sign in / Sync</button><button class="pill" id="logoutBtn" type="button">Log out</button><button class="pill" id="privacyBtn" type="button" aria-haspopup="dialog">🔒 Your private space</button></div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><span class="pill hidden" id="profileChip"></span><button class="pill" id="editProfileBtn" type="button">Profile</button><button class="pill" id="syncAccountBtn" type="button">Sign in / Sync</button><button class="pill" id="privacyBtn" type="button" aria-haspopup="dialog">🔒 Your private space</button></div>
     </header>
     <nav class="app-nav" aria-label="Main navigation" id="appNav">
       <button type="button" data-page-target="home" aria-current="page"><span class="nav-icon" aria-hidden="true">⌂</span><span>Home</span></button>
@@ -859,6 +884,7 @@ body[data-theme="dark"] .app-nav button[aria-current="page"] {
         </article>
         <article class="settings-card"><h3>Account & storage</h3><p>Signing out does not delete cloud records. Deleting saved entries is permanent, so export a backup first if you may need them.</p>
           <div class="settings-actions"><button class="btn secondary" id="settingsSync" type="button">Sign in / Sync</button><button class="btn secondary" id="settingsGoCheckin" type="button">My check-ins</button></div>
+          <div class="settings-actions account-danger-zone"><button class="btn secondary" id="logoutBtn" type="button">Log out</button></div>
           <p class="settings-status">CALMROOT is a wellbeing tool, not a medical service.</p>
         </article>
       </div>
