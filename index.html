@@ -4454,5 +4454,23 @@ body[data-theme="light"] nav#appNav.app-nav > button[aria-current="page"] .nav-i
 /* Leave explicit Dark mode untouched. Device-matched mode follows its own OS rules. */
 </style>
 
+
+<style id="calmroot-v25-mobile-footer-spacing">
+/* v25: reduce the oversized dead space between the page footer and fixed dock,
+   while reserving enough room that the dock never covers the footer or content. */
+@media (max-width:700px) {
+  main.shell, .shell {
+    padding-bottom:calc(108px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  main.shell > footer.footer,
+  main.shell > .footer,
+  main.shell footer.footer,
+  .footer {
+    margin-bottom:8px !important;
+    padding-bottom:12px !important;
+  }
+}
+</style>
+
 </body>
 </html>
