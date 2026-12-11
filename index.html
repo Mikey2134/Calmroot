@@ -76,7 +76,7 @@
     .routine-card{margin-top:18px}.routine-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.routine-date{font-size:.85rem;color:var(--muted);background:#f0f4ec;border-radius:999px;padding:6px 11px}.routine-habits{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px;margin:12px 0}.routine-habit{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:15px;padding:12px;background:#fffdf9}.routine-habit input{accent-color:var(--green);width:18px;height:18px;flex-shrink:0}.routine-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.routine-summary{margin-top:12px;padding:12px 14px;background:#f0f4ec;border-radius:15px;color:var(--green-dark)}
 
 
-    /* My Growth Garden */
+    /* My Small Wins */
 
     .rituals-card{margin-top:18px;background:linear-gradient(145deg,#fbf7ef,#edf3e9);border:1px solid #e2e8dc}.ritual-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.ritual-tab{border:1px solid var(--line);background:#fffdf8;color:var(--green-dark);border-radius:999px;padding:9px 15px;font-weight:700}.ritual-tab[aria-pressed="true"]{background:var(--green);color:white;border-color:var(--green)}.ritual-pane{background:#ffffffb8;border:1px solid var(--line);border-radius:19px;padding:17px}.ritual-checks{display:grid;gap:9px;margin:14px 0}.ritual-check{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border-radius:13px;background:#fffefb;border:1px solid var(--line)}.ritual-check input{accent-color:var(--green);width:18px;height:18px;margin-top:3px;flex-shrink:0}.ritual-progress{height:7px;background:#e5eadd;border-radius:99px;overflow:hidden;margin:12px 0}.ritual-progress span{display:block;height:100%;width:0;background:#789775;border-radius:99px;transition:width .2s}.ritual-footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.ritual-footer .btn{flex:0 0 auto}@media(prefers-reduced-motion:reduce){.ritual-progress span{transition:none}}
 
@@ -1701,13 +1701,13 @@ body.modal-open #appNav, body:has([role="dialog"]:not([hidden])) #appNav {
 
 
     <section class="card growth-card" aria-labelledby="growthGardenTitle">
-      <div class="eyebrow">Little things still count</div><h2 class="panel-title" id="growthGardenTitle">My Growth Garden</h2>
-      <p class="hint">Collect small wins, moments of courage, and things you want to remember. Your garden grows at your pace—there are no streaks and no missed days to make up for.</p>
-      <div class="garden-hero"><div class="garden-plant" id="gardenPlant" aria-label="Your growing garden">🌱</div><div><strong id="gardenStage">A little seed</strong><p class="hint" id="gardenMessage" style="margin:4px 0 0">Every garden begins somewhere. One small thing is enough.</p></div><div class="garden-stats"><div class="garden-stat"><strong id="gardenTotal">0</strong><span>small wins</span></div><div class="garden-stat"><strong id="gardenDays">0</strong><span>days noticed</span></div></div></div>
+      <div class="eyebrow">Little things still count</div><h2 class="panel-title" id="growthGardenTitle">My Small Wins</h2>
+      <p class="hint">Collect small wins, moments of courage, and things you want to remember. Your progress happens at your pace—there are no streaks and no missed days to make up for.</p>
+      <div class="garden-hero"><div class="garden-plant" id="gardenPlant" aria-label="Your small wins">🌱</div><div><strong id="gardenStage">A little seed</strong><p class="hint" id="gardenMessage" style="margin:4px 0 0">Every small moment counts. One small thing is enough.</p></div><div class="garden-stats"><div class="garden-stat"><strong id="gardenTotal">0</strong><span>small wins</span></div><div class="garden-stat"><strong id="gardenDays">0</strong><span>days noticed</span></div></div></div>
       <div class="field"><label for="growthKind">What would you like to remember?</label><select id="growthKind"><option value="win">A small win</option><option value="courage">Something brave I did</option><option value="care">A kind thing I did for myself</option><option value="gratitude">Something I appreciated</option><option value="learning">Something I learned</option></select></div>
       <div class="field"><label for="growthText">A moment worth keeping</label><textarea id="growthText" maxlength="1000" rows="3" placeholder="It doesn't have to be impressive. Maybe you got out of bed, asked for help, rested, or tried again…"></textarea><span class="small" id="growthCount">0 / 1000 characters</span></div>
-      <button class="btn primary" id="saveGrowth" type="button">Plant this little win</button><div class="routine-summary" id="growthStatus" aria-live="polite">You don't need to feel proud for this to count. Just notice it.</div>
-      <div class="field" style="margin-top:16px"><label>Your garden memories</label><div id="growthEntries" aria-live="polite"><p class="empty">Your first little memory can go here whenever you're ready.</p></div></div>
+      <button class="btn primary" id="saveGrowth" type="button">Save this little win</button><div class="routine-summary" id="growthStatus" aria-live="polite">You don't need to feel proud for this to count. Just notice it.</div>
+      <div class="field" style="margin-top:16px"><label>Your saved moments</label><div id="growthEntries" aria-live="polite"><p class="empty">Your first small win can go here whenever you're ready.</p></div></div>
     </section>
 
     <section class="card action-planner" aria-labelledby="actionPlannerTitle" style="margin-top:22px;background:linear-gradient(135deg,#f2f0fa,#edf4ed);border-color:#dedbed">
@@ -2054,7 +2054,7 @@ body.modal-open #appNav, body:has([role="dialog"]:not([hidden])) #appNav {
       const growthLabels={win:'A small win',courage:'Something brave',care:'Self-kindness',gratitude:'Something appreciated',learning:'Something learned'};
       $('growthText').addEventListener('input',()=>{$('growthCount').textContent=$('growthText').value.length+' / 1000 characters'});
       $('saveGrowth').addEventListener('click',()=>{const text=$('growthText').value.trim();if(!text){toast('Add a small moment you want to remember first.');$('growthText').focus();return}const d=getData();if(!Array.isArray(d.growthWins))d.growthWins=[];d.growthWins.unshift({id:Date.now(),text,kind:$('growthKind').value,date:new Date().toISOString()});d.growthWins=d.growthWins.slice(0,200);if(putData(d)){$('growthText').value='';$('growthCount').textContent='0 / 1000 characters';renderGrowthGarden();$('growthStatus').textContent=window.calmrootCloud?.user?'Your little win is saved and syncing to your account.':'Your little win is saved on this device.';toast('A little win planted. 🌱')}});
-      function renderGrowthGarden(){const wins=getData().growthWins||[],total=wins.length,days=new Set(wins.map(x=>x.date?localDateKey(x.date):'')).size;const stages=[{n:0,plant:'🌱',title:'A little seed',message:'Every garden begins somewhere. One small thing is enough.'},{n:1,plant:'🌱',title:'First roots',message:'You noticed a moment that mattered. That counts.'},{n:3,plant:'🌿',title:'Growing steadily',message:'Small moments are adding up, one at a time.'},{n:7,plant:'🪴',title:'Finding your rhythm',message:'Your memories show that growth can be quiet and gradual.'},{n:15,plant:'🌷',title:'A garden of your own',message:'Look at the moments you chose to notice. No two gardens grow alike.'},{n:30,plant:'🌳',title:'Deep roots',message:'You have collected many reminders of your own effort and care.'}];let stage=stages[0];stages.forEach(x=>{if(total>=x.n)stage=x});$('gardenPlant').textContent=stage.plant;$('gardenPlant').setAttribute('aria-label',stage.title);$('gardenStage').textContent=stage.title;$('gardenMessage').textContent=stage.message;$('gardenTotal').textContent=total;$('gardenDays').textContent=days;const el=$('growthEntries');if(!wins.length){el.innerHTML="<p class='empty'>Your first little memory can go here whenever you're ready.</p>";return}el.innerHTML=wins.slice(0,30).map(x=>`<article class="growth-entry"><div class="growth-entry-head"><span class="growth-tag">${escapeHTML(growthLabels[x.kind]||'A moment worth keeping')}</span><time>${escapeHTML(new Date(x.date).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}))}</time></div><p>${escapeHTML(x.text)}</p><button class="linkbtn" type="button" data-delete-growth="${Number(x.id)}">Remove memory</button></article>`).join('');el.querySelectorAll('[data-delete-growth]').forEach(b=>b.addEventListener('click',()=>{if(!confirm('Remove this garden memory?'))return;const d=getData();d.growthWins=(d.growthWins||[]).filter(x=>Number(x.id)!==Number(b.dataset.deleteGrowth));if(putData(d)){renderGrowthGarden();toast('Memory removed from your garden.')}}))}
+      function renderGrowthGarden(){const wins=getData().growthWins||[],total=wins.length,days=new Set(wins.map(x=>x.date?localDateKey(x.date):'')).size;const stages=[{n:0,plant:'🌱',title:'A little seed',message:'Every small moment counts. One small thing is enough.'},{n:1,plant:'🌟',title:'First steps',message:'You noticed a moment that mattered. That counts.'},{n:3,plant:'✨',title:'Building gently',message:'Small moments are adding up, one at a time.'},{n:7,plant:'🌙',title:'Finding your rhythm',message:'Your memories show that growth can be quiet and gradual.'},{n:15,plant:'🌷',title:'A collection of your moments',message:'Look at the moments you chose to notice. Your path is your own.'},{n:30,plant:'⭐',title:'Steady progress',message:'You have collected many reminders of your own effort and care.'}];let stage=stages[0];stages.forEach(x=>{if(total>=x.n)stage=x});$('gardenPlant').textContent=stage.plant;$('gardenPlant').setAttribute('aria-label',stage.title);$('gardenStage').textContent=stage.title;$('gardenMessage').textContent=stage.message;$('gardenTotal').textContent=total;$('gardenDays').textContent=days;const el=$('growthEntries');if(!wins.length){el.innerHTML="<p class='empty'>Your first small win can go here whenever you're ready.</p>";return}el.innerHTML=wins.slice(0,30).map(x=>`<article class="growth-entry"><div class="growth-entry-head"><span class="growth-tag">${escapeHTML(growthLabels[x.kind]||'A moment worth keeping')}</span><time>${escapeHTML(new Date(x.date).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}))}</time></div><p>${escapeHTML(x.text)}</p><button class="linkbtn" type="button" data-delete-growth="${Number(x.id)}">Remove memory</button></article>`).join('');el.querySelectorAll('[data-delete-growth]').forEach(b=>b.addEventListener('click',()=>{if(!confirm('Remove this saved moment?'))return;const d=getData();d.growthWins=(d.growthWins||[]).filter(x=>Number(x.id)!==Number(b.dataset.deleteGrowth));if(putData(d)){renderGrowthGarden();toast('Saved moment removed.')}}))}
       renderGrowthGarden();window.addEventListener('calmroot-cloud-data-loaded',renderGrowthGarden);
 
       $('entrySearch').addEventListener('input',renderEntries);
@@ -3616,6 +3616,139 @@ body :where(.primary,.btn.primary,.nextstep-main) {
 }
 body :where(.success,.success-message,.toast) { color:inherit; }
 body :where(a,.linkbtn) { text-decoration-color:#BFA0EA; }
+</style>
+
+
+<style id="calmroot-contrast-and-theme-repair-v16">
+/* v16: repair light-mode contrast and enforce lavender/plum styling. */
+:root {
+  --bg:#f7f3fc; --surface:#fffaff; --ink:#352e40; --muted:#655a70;
+  --sage:#e9e0f5; --sage2:#cbb8e5; --green:#8267a7; --green-dark:#60477f;
+  --peach:#f1e8f8; --line:#e1d5ee; --focus:#8d68bd;
+}
+body[data-accent="sage"], body[data-accent="ocean"] {
+  --bg:#f7f3fc !important; --surface:#fffaff !important; --ink:#352e40 !important;
+  --muted:#655a70 !important; --sage:#e9e0f5 !important; --sage2:#cbb8e5 !important;
+  --green:#8267a7 !important; --green-dark:#60477f !important; --peach:#f1e8f8 !important;
+  --line:#e1d5ee !important; --focus:#8d68bd !important;
+}
+body[data-theme="light"] {
+  color-scheme:light !important; background:#f7f3fc !important; color:#352e40 !important;
+  --bg:#f7f3fc !important; --surface:#fffaff !important; --ink:#352e40 !important;
+  --muted:#655a70 !important; --sage:#e9e0f5 !important; --sage2:#cbb8e5 !important;
+  --green:#8267a7 !important; --green-dark:#60477f !important; --peach:#f1e8f8 !important;
+  --line:#e1d5ee !important; --focus:#8d68bd !important;
+}
+body[data-theme="light"] .sanctuary-card,
+body[data-theme="light"] .growth-card,
+body[data-theme="light"] .action-planner,
+body[data-theme="light"] .rituals-card,
+body[data-theme="light"] .routine-card,
+body[data-theme="light"] .rough-card,
+body[data-theme="light"] .music-panel,
+body[data-theme="light"] .game-panel,
+body[data-theme="light"] .pebble-playfield,
+body[data-theme="light"] .age-activity,
+body[data-theme="light"] .age-lab,
+body[data-theme="light"] .age-experience,
+body[data-theme="light"] .cafe-world,
+body[data-theme="light"] .cafe-room-card,
+body[data-theme="light"] .cafe-wallet,
+body[data-theme="light"] .cafe-accessory,
+body[data-theme="light"] .cafe-room-choice {
+  background:#fffaff !important; background-image:none !important;
+  color:#352e40 !important; border-color:#e1d5ee !important;
+}
+body[data-theme="light"] .sanctuary-card *,
+body[data-theme="light"] .growth-card *,
+body[data-theme="light"] .action-planner *,
+body[data-theme="light"] .rituals-card *,
+body[data-theme="light"] .routine-card *,
+body[data-theme="light"] .rough-card *,
+body[data-theme="light"] .music-panel *,
+body[data-theme="light"] .game-panel *,
+body[data-theme="light"] .pebble-playfield *,
+body[data-theme="light"] .age-activity *,
+body[data-theme="light"] .age-lab *,
+body[data-theme="light"] .age-experience *,
+body[data-theme="light"] .cafe-world *,
+body[data-theme="light"] .cafe-room-card *,
+body[data-theme="light"] .cafe-wallet *,
+body[data-theme="light"] .cafe-accessory *,
+body[data-theme="light"] .cafe-room-choice * { color:inherit; }
+body[data-theme="light"] .sanctuary-card .eyebrow,
+body[data-theme="light"] .growth-card .eyebrow,
+body[data-theme="light"] .action-planner .eyebrow,
+body[data-theme="light"] .rituals-card .eyebrow,
+body[data-theme="light"] .sanctuary-card label,
+body[data-theme="light"] .growth-card label,
+body[data-theme="light"] .action-planner label,
+body[data-theme="light"] .rituals-card label,
+body[data-theme="light"] .sanctuary-card .hint,
+body[data-theme="light"] .growth-card .hint,
+body[data-theme="light"] .action-planner .hint,
+body[data-theme="light"] .rituals-card .hint,
+body[data-theme="light"] .sanctuary-card .small,
+body[data-theme="light"] .growth-card .small,
+body[data-theme="light"] .action-planner .small,
+body[data-theme="light"] .rituals-card .small,
+body[data-theme="light"] .growth-entry,
+body[data-theme="light"] .growth-entry p,
+body[data-theme="light"] .growth-entry time,
+body[data-theme="light"] .garden-stat span { color:#655a70 !important; }
+body[data-theme="light"] .sanctuary-card h2,
+body[data-theme="light"] .growth-card h2,
+body[data-theme="light"] .action-planner h2,
+body[data-theme="light"] .rituals-card h2,
+body[data-theme="light"] .sanctuary-card strong,
+body[data-theme="light"] .growth-card strong,
+body[data-theme="light"] .action-planner strong,
+body[data-theme="light"] .rituals-card strong { color:#352e40 !important; }
+body[data-theme="light"] .sanctuary-card input,
+body[data-theme="light"] .sanctuary-card textarea,
+body[data-theme="light"] .sanctuary-card select,
+body[data-theme="light"] .growth-card input,
+body[data-theme="light"] .growth-card textarea,
+body[data-theme="light"] .growth-card select,
+body[data-theme="light"] .action-planner input,
+body[data-theme="light"] .action-planner textarea,
+body[data-theme="light"] .action-planner select,
+body[data-theme="light"] .rituals-card input,
+body[data-theme="light"] .rituals-card textarea,
+body[data-theme="light"] .rituals-card select {
+  background:#fbf8ff !important; color:#352e40 !important;
+  border-color:#d9c9eb !important; color-scheme:light;
+}
+body[data-theme="light"] .sanctuary-card .routine-summary,
+body[data-theme="light"] .growth-card .routine-summary {
+  background:#eee5f8 !important; color:#49375f !important; border-color:#d9c9eb !important;
+}
+body[data-theme="light"] .growth-card .garden-hero,
+body[data-theme="light"] .growth-card .garden-stat {
+  background:#f0e8f9 !important; background-image:none !important;
+  color:#352e40 !important; border-color:#d9c9eb !important;
+}
+body[data-theme="light"] .primary,
+body[data-theme="light"] .btn.primary,
+body[data-theme="light"] .nextstep-main {
+  background:linear-gradient(135deg,#d9c0f7,#b99be6) !important;
+  border-color:#b99be6 !important; color:#30213f !important;
+}
+body[data-theme="light"] .secondary {background:#f1e9f9!important;color:#49375f!important;border-color:#d9c9eb!important}
+body[data-theme="light"] .eyebrow,
+body[data-theme="light"] .step-label {color:#76549c!important}
+body[data-theme="light"] .app-nav {background:rgba(39,29,51,.97)!important;border-color:#5c456e!important}
+body[data-theme="light"] .app-nav button {color:#e9dff6!important}
+body[data-theme="light"] .app-nav button[aria-current="page"] {background:#d9c3f1!important;color:#38244e!important;border-color:#c3a5e6!important}
+body[data-theme="light"] .app-nav button .nav-icon {color:inherit!important}
+body[data-theme="light"] .footer, body[data-theme="light"] .footer span {color:#655a70!important}
+body[data-theme="light"] .footer strong {color:#352e40!important}
+@media (max-width:700px) {
+  main.shell {padding-bottom:calc(260px + env(safe-area-inset-bottom, 0px)) !important;overflow:visible !important}
+  main.shell > footer.footer {margin-bottom:calc(120px + env(safe-area-inset-bottom, 0px)) !important;padding-bottom:28px !important;position:relative !important;z-index:1 !important}
+  #appNav.app-nav {position:fixed !important;bottom:calc(8px + env(safe-area-inset-bottom, 0px)) !important;z-index:1000 !important}
+  .meow-widget, #meowWidget, .moss-widget, #mossWidget {bottom:calc(94px + env(safe-area-inset-bottom, 0px)) !important}
+}
 </style>
 
 </body>
