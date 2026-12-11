@@ -4,7 +4,7 @@
   <meta name="google-site-verification" content="xGjYJKbHb10SUV3MdPcuyLxdwvguf-JOzfkWK7I_sq0" />
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#e8eee5">
+  <meta name="theme-color" content="#211d29">
   <meta name="description" content="CALMROOT is a gentle, private toolkit for breathing, grounding, and reflecting. It is not a medical service.">
   <title>CALMROOT — a softer moment</title>
   <link rel="manifest" href="manifest.webmanifest">
@@ -458,7 +458,62 @@ body[data-theme="dark"] .app-nav button[aria-current="page"] {
   color: #e8f3ec !important;
 }
 
-</style>
+
+
+    /* CALMROOT mobile-first app shell: also applies when Android browsers request Desktop site. */
+    @media (max-device-width: 760px), (pointer:coarse) and (max-width: 900px) {
+      html { -webkit-text-size-adjust:100%; text-size-adjust:100%; scroll-padding-bottom:100px; }
+      body { min-width:0!important; width:100%; overflow-x:hidden; background:var(--bg)!important; }
+      .shell { width:100%!important; max-width:100%!important; margin:0!important; padding:12px 12px calc(104px + env(safe-area-inset-bottom))!important; }
+      .topbar { display:flex!important; align-items:center!important; justify-content:space-between!important; gap:8px!important; margin:0 0 14px!important; flex-wrap:wrap; }
+      .brand { font-size:.78rem!important; letter-spacing:.1em!important; gap:7px!important; }
+      .brand img { width:30px!important; height:30px!important; }
+      .topbar>div:last-child { display:flex!important; align-items:center; gap:5px!important; flex-wrap:nowrap; max-width:100%; }
+      .topbar .pill { font-size:.72rem!important; padding:7px 9px!important; white-space:nowrap; }
+      .topbar #syncAccountBtn,.topbar #logoutBtn { display:none!important; }
+      .app-nav { position:fixed!important; top:auto!important; bottom:max(7px,env(safe-area-inset-bottom))!important; left:8px!important; right:8px!important; width:auto!important; max-width:none!important; margin:0!important; z-index:100!important; display:grid!important; grid-template-columns:repeat(6,minmax(0,1fr))!important; gap:3px!important; padding:6px!important; border-radius:20px!important; background:rgba(35,31,44,.96)!important; border:1px solid #51465e!important; box-shadow:0 8px 28px #08060c66!important; backdrop-filter:blur(22px); }
+      .app-nav button { display:flex!important; flex-direction:column!important; justify-content:center!important; align-items:center!important; min-width:0!important; min-height:55px!important; padding:5px 1px!important; gap:3px!important; border-radius:13px!important; font-size:clamp(9px,2.5vw,11px)!important; line-height:1.1!important; letter-spacing:-.02em!important; white-space:normal!important; color:#d8d0e0!important; }
+      .app-nav button .nav-icon { width:25px!important; height:25px!important; flex:0 0 25px!important; border-radius:9px!important; font-size:1rem!important; background:#393241!important; }
+      .app-nav button[aria-current="page"] { background:#4b3b5d!important; color:#fff!important; border:1px solid #796493!important; box-shadow:inset 0 0 0 1px #6c5685!important; }
+      .app-nav button[aria-current="page"] .nav-icon { background:#d8c3f4!important; color:#2a2034!important; }
+      .app-welcome { padding:13px 14px!important; margin-bottom:12px!important; border-radius:18px!important; }
+      .app-welcome h2 { font-size:1.05rem!important; }
+      .hero { grid-template-columns:minmax(0,1fr)!important; gap:10px!important; padding:20px 18px!important; border-radius:23px!important; margin:0 0 20px!important; }
+      .hero-art { grid-row:auto!important; min-height:145px!important; }
+      .sun { width:140px!important; box-shadow:0 0 0 10px #c5b5d01c,0 0 0 20px #c5b5d010!important; }
+      .hero h1 { font-size:clamp(2rem,8vw,2.65rem)!important; line-height:1.04!important; margin:8px 0 12px!important; }
+      .hero p { font-size:.94rem!important; margin-bottom:16px!important; }
+      .section-head { margin:24px 2px 12px!important; display:block!important; }
+      .section-head h2 { font-size:1.45rem!important; }
+      .grid { grid-template-columns:repeat(2,minmax(0,1fr))!important; gap:10px!important; }
+      .card { min-width:0!important; padding:14px!important; border-radius:18px!important; }
+      .card-icon { width:38px!important; height:38px!important; border-radius:12px!important; margin-bottom:10px!important; }
+      .card h3 { font-size:.95rem!important; }
+      .card p { font-size:.82rem!important; line-height:1.45!important; margin-bottom:12px!important; }
+      .card .btn { min-height:42px; padding:10px 8px!important; font-size:.82rem!important; }
+      .wide-grid,.support-grid { grid-template-columns:minmax(0,1fr)!important; gap:12px!important; }
+      .footer { grid-template-columns:minmax(0,1fr)!important; gap:8px!important; margin-top:24px!important; padding-top:16px!important; font-size:.78rem!important; }
+      .modal-backdrop { padding:10px!important; align-items:end!important; }
+      .modal { max-height:88dvh!important; border-radius:22px 22px 14px 14px!important; padding:19px!important; }
+      input,select,textarea,button { font-size:16px; }
+      .field input,.field select,.field textarea { min-height:46px!important; }
+      .toast { bottom:calc(84px + env(safe-area-inset-bottom))!important; }
+      .auth-shell { padding:18px 14px!important; padding-top:max(18px,env(safe-area-inset-top))!important; }
+      .auth-card { border-radius:24px!important; padding:22px 19px!important; }
+    }
+    @media (max-device-width: 390px) {
+      .grid { grid-template-columns:1fr!important; }
+      .app-nav { left:5px!important; right:5px!important; gap:2px!important; padding:4px!important; }
+      .app-nav button { font-size:9px!important; }
+      .app-nav button .nav-icon { width:23px!important; height:23px!important; flex-basis:23px!important; }
+      .topbar .pill { padding:6px 7px!important; font-size:.68rem!important; }
+    }
+    @media (display-mode:standalone) {
+      body { padding-top:env(safe-area-inset-top); }
+      .app-nav { bottom:max(9px,env(safe-area-inset-bottom))!important; }
+    }
+
+  </style>
 </head>
 <body>
 
