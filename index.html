@@ -468,9 +468,15 @@ body[data-theme="dark"] .app-nav button[aria-current="page"] {
       .topbar { display:flex!important; align-items:center!important; justify-content:space-between!important; gap:8px!important; margin:0 0 14px!important; flex-wrap:wrap; }
       .brand { font-size:.78rem!important; letter-spacing:.1em!important; gap:7px!important; }
       .brand img { width:30px!important; height:30px!important; }
-      .topbar>div:last-child { display:flex!important; align-items:center; gap:5px!important; flex-wrap:nowrap; max-width:100%; }
+      .topbar { align-items:center!important; }
+      .topbar>div:last-child { display:flex!important; align-items:center; justify-content:flex-end; gap:5px!important; flex-wrap:wrap!important; max-width:100%; }
       .topbar .pill { font-size:.72rem!important; padding:7px 9px!important; white-space:nowrap; }
-      .topbar #syncAccountBtn,.topbar #logoutBtn { display:none!important; }
+      /* Keep account actions available on phones; never hide Log out. */
+      .topbar #syncAccountBtn,.topbar #logoutBtn,.topbar #editProfileBtn,.topbar #privacyBtn { display:inline-flex!important; align-items:center; justify-content:center; }
+      .topbar #profileChip { display:none!important; }
+      .topbar>div:last-child { flex:1 1 100%; width:100%; justify-content:space-between!important; }
+      .topbar>div:last-child .pill { flex:0 1 auto; min-width:0; font-size:clamp(10px,2.7vw,12px)!important; padding:7px clamp(5px,1.7vw,9px)!important; }
+      .topbar #privacyBtn { max-width:42%; overflow:hidden; text-overflow:ellipsis; }
       .app-nav { position:fixed!important; top:auto!important; bottom:max(7px,env(safe-area-inset-bottom))!important; left:8px!important; right:8px!important; width:auto!important; max-width:none!important; margin:0!important; z-index:100!important; display:grid!important; grid-template-columns:repeat(6,minmax(0,1fr))!important; gap:3px!important; padding:6px!important; border-radius:20px!important; background:rgba(35,31,44,.96)!important; border:1px solid #51465e!important; box-shadow:0 8px 28px #08060c66!important; backdrop-filter:blur(22px); }
       .app-nav button { display:flex!important; flex-direction:column!important; justify-content:center!important; align-items:center!important; min-width:0!important; min-height:55px!important; padding:5px 1px!important; gap:3px!important; border-radius:13px!important; font-size:clamp(9px,2.5vw,11px)!important; line-height:1.1!important; letter-spacing:-.02em!important; white-space:normal!important; color:#d8d0e0!important; }
       .app-nav button .nav-icon { width:25px!important; height:25px!important; flex:0 0 25px!important; border-radius:9px!important; font-size:1rem!important; background:#393241!important; }
@@ -506,7 +512,9 @@ body[data-theme="dark"] .app-nav button[aria-current="page"] {
       .app-nav { left:5px!important; right:5px!important; gap:2px!important; padding:4px!important; }
       .app-nav button { font-size:9px!important; }
       .app-nav button .nav-icon { width:23px!important; height:23px!important; flex-basis:23px!important; }
-      .topbar .pill { padding:6px 7px!important; font-size:.68rem!important; }
+      .topbar .pill { padding:6px 5px!important; font-size:10px!important; }
+      .topbar>div:last-child { gap:3px!important; }
+      .topbar #privacyBtn { max-width:38%; }
     }
     @media (display-mode:standalone) {
       body { padding-top:env(safe-area-inset-top); }
@@ -514,6 +522,16 @@ body[data-theme="dark"] .app-nav button[aria-current="page"] {
     }
 
 
+    /* Mobile polish: calm spacing, readable account controls, restrained type scale. */
+    @media (max-width: 620px), (max-device-width: 760px) {
+      .topbar { row-gap:8px!important; }
+      .topbar>div:last-child .pill { min-height:34px; border-radius:12px!important; }
+      .settings-grid { grid-template-columns:minmax(0,1fr)!important; gap:11px!important; }
+      .settings-card { padding:16px!important; border-radius:18px!important; }
+      .app-page-title h2 { font-size:1.65rem!important; line-height:1.15!important; }
+      .app-page-title p { font-size:.9rem!important; }
+      body[data-text-size="large"] p, body[data-text-size="large"] label, body[data-text-size="large"] .small { font-size:1.02em; }
+    }
     /* CALMROOT auth screen theme repair: keep the Google action readable in dark mode. */
     body[data-theme="dark"] .auth-shell,
     body[data-theme="system"] .auth-shell {
@@ -827,7 +845,7 @@ body[data-theme="dark"] .app-nav button[aria-current="page"] {
         <article class="settings-card"><h3>Appearance</h3><p>Choose a gentle accent palette. This preference stays on this device.</p>
           <div class="field"><label for="settingAccent">Colour theme</label><select id="settingAccent"><option value="sage">Sage garden</option><option value="lavender">Lavender dusk</option><option value="ocean">Quiet ocean</option></select></div>
           <div class="field"><label for="settingThemeMode">Display mode</label><select id="settingThemeMode"><option value="light">Light theme</option><option value="dark">Dark theme</option><option value="system">Use device setting</option></select><p class="small">Choose a light, dark, or device-matched appearance.</p></div>
-          <div class="field"><label for="settingTextSize">Text size</label><select id="settingTextSize"><option value="normal">Standard</option><option value="large">Large</option><option value="larger">Extra large</option></select></div>
+          <div class="field"><label for="settingTextSize">Text size</label><select id="settingTextSize"><option value="normal">Standard</option><option value="large">Comfortable</option></select></div>
           <label class="setting-toggle"><input id="settingReduceMotion" type="checkbox"><span><strong>Reduce motion</strong><br><span class="small">Reduce transitions and animations where possible.</span></span></label>
           <div class="settings-status" id="settingsAppearanceStatus" aria-live="polite">Preferences are saved on this device only.</div>
         </article>
@@ -1585,18 +1603,19 @@ body[data-theme="dark"] .app-nav button[aria-current="page"] {
   const accent=$('settingAccent'), themeMode=$('settingThemeMode'), textSize=$('settingTextSize'), reduceMotion=$('settingReduceMotion');
   function readPrefs(){try{return JSON.parse(localStorage.getItem(PREF_KEY)||'{}')}catch(e){return {}}}
   function applyPrefs(persist=false){
-    const prefs={accent:['sage','lavender','ocean'].includes(accent?.value)?accent.value:'sage',theme:['light','dark','system'].includes(themeMode?.value)?themeMode.value:'light',textSize:['normal','large','larger'].includes(textSize?.value)?textSize.value:'normal',reduceMotion:!!reduceMotion?.checked};
-    document.body.dataset.accent=prefs.accent;document.body.dataset.theme=prefs.theme;
+    const prefs={accent:['sage','lavender','ocean'].includes(accent?.value)?accent.value:'sage',theme:['light','dark','system'].includes(themeMode?.value)?themeMode.value:'light',textSize:textSize?.value==='large'?'large':'normal',reduceMotion:!!reduceMotion?.checked};
+    document.body.dataset.accent=prefs.accent;document.body.dataset.theme=prefs.theme;document.body.dataset.textSize=prefs.textSize;
     document.documentElement.style.colorScheme=prefs.theme==='dark'?'dark':prefs.theme==='light'?'light':'light dark';
     document.body.classList.toggle('reduce-motion',prefs.reduceMotion);
-    document.body.style.fontSize=prefs.textSize==='large'?'17px':prefs.textSize==='larger'?'18px':'16px';
+    document.body.style.fontSize=prefs.textSize==='large'?'17px':'16px';
+    document.documentElement.style.setProperty('--app-font-scale',prefs.textSize==='large'?'1.04':'1');
     const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=prefs.theme==='dark'?'#15191b':prefs.accent==='lavender'?'#f7f3fc':prefs.accent==='ocean'?'#f0f7fa':'#fbf7f0';
     if(persist){try{localStorage.setItem(PREF_KEY,JSON.stringify(prefs));if($('settingsAppearanceStatus'))$('settingsAppearanceStatus').textContent='Your appearance preferences are saved on this device.'}catch(e){if($('settingsAppearanceStatus'))$('settingsAppearanceStatus').textContent='Could not save preferences in this browser.'}}
   }
   const savedPrefs=readPrefs();
   if(accent)accent.value=['sage','lavender','ocean'].includes(savedPrefs.accent)?savedPrefs.accent:'sage';
   if(themeMode)themeMode.value=['light','dark','system'].includes(savedPrefs.theme)?savedPrefs.theme:'light';
-  if(textSize)textSize.value=['normal','large','larger'].includes(savedPrefs.textSize)?savedPrefs.textSize:'normal';
+  if(textSize)textSize.value=savedPrefs.textSize==='large'?'large':'normal';
   if(reduceMotion)reduceMotion.checked=!!savedPrefs.reduceMotion;
   applyPrefs(false);
   [accent,themeMode,textSize,reduceMotion].forEach(el=>el?.addEventListener('change',()=>applyPrefs(true)));
