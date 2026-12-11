@@ -695,6 +695,23 @@ body[data-theme="system"] .cat-companion .share-note {
   }
 }
 
+
+/* CALMROOT — Help Right Now: responsive, accessible support flow */
+.help-now-card{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;margin:18px 0 24px;padding:18px;border:1px solid var(--line,#51465d);border-radius:22px;background:linear-gradient(135deg,rgba(198,169,235,.13),rgba(130,164,145,.10));box-shadow:0 8px 26px rgba(0,0,0,.08)}
+.help-now-mark{width:48px;height:48px;border-radius:17px;display:grid;place-items:center;background:rgba(198,169,235,.22);color:var(--text,#f7f1ff);font-size:28px}
+.help-now-copy{min-width:0}.help-now-copy .eyebrow{margin:0 0 5px}.help-now-copy h2{margin:0 0 5px;font-size:1.12rem;line-height:1.25}.help-now-copy p:last-child{margin:0;color:var(--muted,#c8bfce);font-size:.94rem;line-height:1.5}
+.help-now-open{grid-column:1/-1;width:100%;min-height:48px;display:flex;align-items:center;justify-content:center;gap:9px;border-radius:15px!important;font-weight:700}
+.help-now-backdrop{position:fixed!important;inset:0!important;z-index:100000!important;display:none;align-items:center;justify-content:center;padding:16px;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom));background:rgba(12,10,17,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.help-now-backdrop.is-open{display:flex!important}
+.help-now-dialog{position:relative;width:min(100%,560px);max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--line,#51465d);border-radius:25px;padding:clamp(18px,4vw,26px);background:var(--surface,#282331);color:var(--text,#f8f3fb);box-shadow:0 24px 90px rgba(0,0,0,.38);scrollbar-width:thin;animation:helpNowIn .18s ease-out}
+.help-now-dialog:focus{outline:none}.help-now-dialog h2{margin:4px 42px 8px 0;font-size:clamp(1.35rem,5vw,1.8rem);line-height:1.2}.help-now-dialog p{line-height:1.55}.help-now-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.help-now-close{width:42px;height:42px;flex:0 0 42px;border-radius:50%;border:1px solid var(--line,#51465d);background:rgba(255,255,255,.06);color:inherit;font-size:23px;display:grid;place-items:center;cursor:pointer}.help-now-intro{margin:0 0 18px;color:var(--muted,#cec5d5)}
+.help-now-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0 18px}.help-now-option{min-height:58px;text-align:left;padding:12px;border:1px solid var(--line,#51465d);border-radius:15px;background:rgba(255,255,255,.035);color:inherit;font:inherit;line-height:1.35;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}.help-now-option[aria-pressed="true"]{border-color:#c9a9f0;background:rgba(198,169,235,.18);box-shadow:inset 0 0 0 1px rgba(198,169,235,.3)}.help-now-option:focus-visible,.help-now-close:focus-visible,.help-now-action:focus-visible{outline:3px solid #d6baf7;outline-offset:3px}
+.help-now-result{display:none;margin:14px 0;padding:16px;border-radius:18px;border:1px solid rgba(164,195,170,.35);background:rgba(126,166,139,.10)}.help-now-result.is-visible{display:block}.help-now-result h3{margin:0 0 7px;font-size:1.05rem}.help-now-result p{margin:7px 0}.help-now-step{font-size:1rem;font-weight:650}.help-now-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.help-now-action{min-height:44px;padding:10px 14px;border-radius:13px;border:1px solid var(--line,#51465d);background:rgba(255,255,255,.06);color:inherit;font:inherit;cursor:pointer}.help-now-action.primary{background:var(--accent,#cdb1f0);border-color:transparent;color:#21192b;font-weight:750}.help-now-safety{margin:18px 0 0;padding:12px 13px;border-radius:14px;background:rgba(214,153,116,.10);border:1px solid rgba(214,153,116,.25);font-size:.88rem;color:var(--muted,#cec5d5)}.help-now-safety a{color:inherit;font-weight:750;text-decoration:underline}.help-now-foot{margin:14px 0 0;color:var(--muted,#cec5d5);font-size:.8rem}.help-now-toast{margin-top:10px;min-height:1.2em;font-size:.86rem;color:var(--muted,#cec5d5)}
+@keyframes helpNowIn{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:480px){.help-now-card{gap:11px;padding:15px;border-radius:19px}.help-now-options{grid-template-columns:1fr;gap:8px}.help-now-option{min-height:49px;padding:12px 13px}.help-now-backdrop{align-items:flex-end;padding:8px;padding-bottom:max(8px,env(safe-area-inset-bottom))}.help-now-dialog{max-height:calc(100dvh - 18px);border-radius:24px 24px 18px 18px;padding:20px 17px}.help-now-actions>*{flex:1 1 auto}.help-now-action{min-height:46px}}
+@media(prefers-reduced-motion:reduce){.help-now-dialog{animation:none}.help-now-option{transition:none}}
+body.help-now-open{overflow:hidden!important;touch-action:none}
+
 </style>
 
 <style id="moss-white-cat-replacement">
@@ -907,6 +924,12 @@ body[data-theme="system"] .cat-companion .share-note {
       <div class="age-activities" id="ageActivities" aria-live="polite"></div>
       <div class="age-lab" id="ageActivityLab" aria-live="polite"></div>
       <div class="age-safety-note hidden" id="ageSafetyNote"></div>
+    </section>
+
+    <section class="help-now-card" aria-labelledby="helpNowTitle">
+      <div class="help-now-mark" aria-hidden="true">♡</div>
+      <div class="help-now-copy"><p class="eyebrow">HERE WITH YOU</p><h2 id="helpNowTitle">I need help right now</h2><p>If everything feels like too much, we can find one gentle next step together.</p></div>
+      <button type="button" class="btn help-now-open" id="openHelpNow" aria-haspopup="dialog" aria-controls="helpNowDialog">Help me through this <span aria-hidden="true">→</span></button>
     </section>
 
     <div class="section-head"><div><h2>Choose what you need</h2><p>No streaks. No pressure. Just support for this moment.</p></div></div>
@@ -1132,6 +1155,28 @@ body[data-theme="system"] .cat-companion .share-note {
   <section id="privacyDialog" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
     <div class="modal"><div class="eyebrow">Your privacy matters</div><h2 id="privacyTitle">Your private space</h2><p>When you use Google sign-in, CALMROOT uses Firebase Authentication and Cloud Firestore to sync your profile, mood check-ins and journal notes to your user account. Preview mode stays in this browser and does not sync.</p><ul><li>Firestore rules are intended to let each signed-in user access only their own records.</li><li>The project owner administers the Firebase project and may technically access database records through project-level tools, so do not enter information you would not want the service operator to handle.</li><li>Export creates a JSON file on your device. Keep it somewhere private.</li><li>Deleting cloud data requires an internet connection. Clearing browser data does not delete cloud records.</li><li>This is a wellbeing tool, not a medical service. Avoid diagnoses or highly sensitive medical details.</li></ul><p class="notice">Cloud sync requires Firebase Authentication and Firestore to be configured and available. Firebase free quotas apply; no paid storage service is used.</p><div class="modal-actions"><button class="btn primary closeModal" type="button">Got it</button></div></div>
   </section>
+  <div class="help-now-backdrop" id="helpNowDialog" aria-hidden="true">
+    <section class="help-now-dialog" role="dialog" aria-modal="true" aria-labelledby="helpNowDialogTitle" aria-describedby="helpNowDialogIntro" tabindex="-1">
+      <div class="help-now-top"><p class="eyebrow" style="margin:0">A SMALL MOMENT OF SUPPORT</p><button class="help-now-close" id="closeHelpNow" type="button" aria-label="Close help panel">×</button></div>
+      <h2 id="helpNowDialogTitle">We can take this one moment at a time.</h2>
+      <p class="help-now-intro" id="helpNowDialogIntro">You don't need to explain everything. Choose what feels closest, or close this whenever you want.</p>
+      <div class="help-now-options" id="helpNowOptions" role="group" aria-label="What are you experiencing right now?">
+        <button class="help-now-option" type="button" data-help-choice="overwhelmed" aria-pressed="false">🌧️ Everything feels like too much</button>
+        <button class="help-now-option" type="button" data-help-choice="anxious" aria-pressed="false">🌿 I feel anxious or unsettled</button>
+        <button class="help-now-option" type="button" data-help-choice="lonely" aria-pressed="false">🫶 I feel alone and need support</button>
+        <button class="help-now-option" type="button" data-help-choice="upset" aria-pressed="false">💧 I'm hurt, upset, or overwhelmed by feelings</button>
+        <button class="help-now-option" type="button" data-help-choice="stuck" aria-pressed="false">🪴 I can't work out what to do next</button>
+        <button class="help-now-option" type="button" data-help-choice="ground" aria-pressed="false">🪨 I want to feel more present</button>
+      </div>
+      <section class="help-now-result" id="helpNowResult" aria-live="polite" aria-atomic="true">
+        <h3 id="helpNowResultTitle">Your next small step</h3><p class="help-now-step" id="helpNowStep"></p><p id="helpNowExtra"></p>
+        <div class="help-now-actions"><button class="help-now-action primary" id="helpNowAnother" type="button">Give me another step</button><button class="help-now-action" id="helpNowCopy" type="button">Copy a message</button></div>
+        <div class="help-now-toast" id="helpNowToast" role="status" aria-live="polite"></div>
+      </section>
+      <div class="help-now-safety"><strong>If you are in immediate danger</strong>, contact local emergency services or someone nearby who can help. In India, you can call <a href="tel:112">112</a>. CALMROOT is not an emergency or medical service.</div>
+      <p class="help-now-foot">Nothing is scored or sent by this tool. You can skip any suggestion that doesn't feel right.</p>
+    </section>
+  </div>
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
@@ -1872,6 +1917,43 @@ body[data-theme="system"] .cat-companion .share-note {
     const status=$('settingsAccountStatus');if(status)status.textContent='Backup download started. Store the file somewhere private.';
   });
   const initial=location.hash.replace('#','');showPage(pages[initial]?initial:'home',false);
+})();
+</script>
+
+
+<script>
+(function(){
+  const backdrop=document.getElementById('helpNowDialog');
+  const panel=backdrop?.querySelector('.help-now-dialog');
+  const openBtn=document.getElementById('openHelpNow');
+  const closeBtn=document.getElementById('closeHelpNow');
+  const options=[...document.querySelectorAll('[data-help-choice]')];
+  const result=document.getElementById('helpNowResult');
+  const resultTitle=document.getElementById('helpNowResultTitle');
+  const stepEl=document.getElementById('helpNowStep');
+  const extraEl=document.getElementById('helpNowExtra');
+  const toast=document.getElementById('helpNowToast');
+  const another=document.getElementById('helpNowAnother');
+  const copyBtn=document.getElementById('helpNowCopy');
+  if(!backdrop||!panel||!openBtn||!closeBtn)return;
+  let selected=''; let ideaIndex=0; let previousFocus=null; let messageToCopy='';
+  const ideas={
+    overwhelmed:{title:'Make this moment smaller',items:[['Put both feet on the floor. Take one ordinary breath, then name just one thing that truly needs attention in the next ten minutes.','Everything else can wait for this one small pause.'],['Let your shoulders drop if that feels comfortable. Pick one tiny action: sit down, drink water, or move one item out of your way.','You do not need to solve the whole day at once.'],['Look around and choose one thing to pause, postpone, or ask help with. You only need to choose—not finish it yet.','A smaller plan is still a plan.']]},
+    anxious:{title:'Help your body find a little steadiness',items:[['Notice the support beneath you. Look for three things you can see and two sounds you can hear. Let your breathing stay natural.','If focusing on your breath feels uncomfortable, skip it and simply look around the room.'],['Press your feet gently into the floor, then release. Name the place you are in and today’s date, if that feels useful.','You can stop at any point. There is no perfect way to do this.'],['Choose one familiar object nearby and quietly describe its colour, shape, and texture. Give yourself a moment to notice it.','You do not have to force calm; just notice what is here.']]},
+    lonely:{title:'Let a little connection be enough',items:[['Think of one person who usually feels safe enough to contact. You do not have to tell the whole story—just open the door to a conversation.','A small message counts; you can decide what to share later.'],['Move somewhere that feels a little less isolating, if possible: a shared room, a common area, or a place where other people are nearby.','You deserve company and support.'],['Send a simple check-in to someone you trust, or save the message starter below for when you feel ready.','You do not have to handle every feeling by yourself.']]},
+    upset:{title:'Give the feeling room without rushing it',items:[['Name the feeling in a few words, without judging it: “I feel hurt,” “I feel angry,” or “I feel disappointed.”','You do not need to make the feeling disappear before you care for yourself.'],['If you can, take a short pause before replying to a difficult message. Put the phone down and choose when you want to return to it.','A pause is allowed. You can respond when you feel more ready.'],['Find one small comfort that feels okay right now—a sip of water, a softer light, sitting somewhere comfortable, or quiet company.','You do not have to turn this into a lesson or a positive thought.']]},
+    stuck:{title:'Find one doable next step',items:[['Write the problem in one sentence. Then ask: what is the smallest useful action that takes less than five minutes?','If nothing needs to happen immediately, resting can be the next step.'],['Choose just one: ask a question, gather one item, send one message, or set a time to come back to this.','You only need a starting point, not the whole plan.'],['If the decision can wait, give yourself permission to pause. If it cannot, list two options and choose the safer, simpler next move.','You can reassess after taking one step.']]},
+    ground:{title:'Reconnect with what is around you',items:[['Look for five things you can see, four things you can feel, and three sounds you can hear. Go slowly; you can stop whenever you want.','If counting or focusing on sensations feels uncomfortable, simply look at a familiar object instead.'],['Notice the colour of one object, the shape of a doorway, and the feeling of the surface supporting you. No need to change your breathing.','The goal is not to do this perfectly—just to notice one thing.'],['Say quietly: “I am here, in this moment.” Then name one thing you can see and one thing that would make the next few minutes easier.','Choose whichever part feels comfortable and leave the rest.']]}
+  };
+  function open(){previousFocus=document.activeElement;backdrop.classList.add('is-open');backdrop.setAttribute('aria-hidden','false');document.body.classList.add('help-now-open');document.documentElement.style.overflow='hidden';closeBtn.focus();}
+  function close(){backdrop.classList.remove('is-open');backdrop.setAttribute('aria-hidden','true');document.body.classList.remove('help-now-open');document.documentElement.style.overflow='';openBtn.focus();if(previousFocus&&previousFocus.isConnected)previousFocus.focus();}
+  function renderIdea(next){if(!selected)return;const group=ideas[selected];if(next)ideaIndex=(ideaIndex+1)%group.items.length;const item=group.items[ideaIndex];resultTitle.textContent=group.title;stepEl.textContent=item[0];extraEl.textContent=item[1];messageToCopy=({overwhelmed:'I’m having a lot to manage right now. Could you help me choose one small next step?',anxious:'I’m feeling unsettled. Could you stay with me or talk for a few minutes?',lonely:'I’m feeling a bit alone. Are you available to talk or keep me company for a little while?',upset:'I’m feeling hurt/upset and could use someone to listen without trying to fix everything.',stuck:'I’m stuck on what to do next. Could you help me think through one small step?',ground:'Could you keep me company for a few minutes while I settle and get my bearings?'})[selected];result.classList.add('is-visible');toast.textContent='';another.textContent=ideaIndex===group.items.length-1?'Try the first idea again':'Give me another step';}
+  openBtn.addEventListener('click',open);closeBtn.addEventListener('click',close);
+  backdrop.addEventListener('click',e=>{if(e.target===backdrop)close()});
+  document.addEventListener('keydown',e=>{if(!backdrop.classList.contains('is-open'))return;if(e.key==='Escape'){e.preventDefault();close();return;}if(e.key==='Tab'){const focusables=[...panel.querySelectorAll('button:not([disabled]),a[href]')].filter(el=>el.offsetParent!==null);if(!focusables.length)return;const first=focusables[0],last=focusables[focusables.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
+  options.forEach(btn=>btn.addEventListener('click',()=>{selected=btn.dataset.helpChoice;ideaIndex=0;options.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));renderIdea(false);result.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});another.focus({preventScroll:true});}));
+  another.addEventListener('click',()=>renderIdea(true));
+  copyBtn.addEventListener('click',async()=>{if(!messageToCopy)return;try{await navigator.clipboard.writeText(messageToCopy);toast.textContent='Message copied. Nothing has been sent.';}catch(e){const ta=document.createElement('textarea');ta.value=messageToCopy;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();toast.textContent=ok?'Message copied. Nothing has been sent.':'Copy was unavailable here. You can use the message text in your own words.';}});
 })();
 </script>
 
