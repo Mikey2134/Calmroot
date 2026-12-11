@@ -823,6 +823,44 @@ body.help-now-open{overflow:hidden!important;touch-action:none}
   }
 </style>
 
+<style id="calmroot-larger-mobile-navigation">
+  /* Roomier bottom navigation: larger touch targets and more legible labels on phones. */
+  @media (max-width: 620px) {
+    .shell { padding-bottom: 126px !important; }
+    #appNav {
+      min-height: 76px !important;
+      padding: 7px !important;
+      gap: 4px !important;
+      left: 7px !important;
+      right: 7px !important;
+      bottom: max(7px, env(safe-area-inset-bottom)) !important;
+      border-radius: 22px !important;
+    }
+    #appNav button {
+      min-height: 62px !important;
+      padding: 5px 2px !important;
+      gap: 4px !important;
+      font-size: clamp(10px, 2.85vw, 12px) !important;
+      line-height: 1.15 !important;
+      letter-spacing: 0 !important;
+      font-weight: 700 !important;
+      border-radius: 15px !important;
+    }
+    #appNav button .nav-icon {
+      width: 29px !important;
+      height: 29px !important;
+      flex-basis: 29px !important;
+      font-size: 1.1rem !important;
+      border-radius: 10px !important;
+    }
+  }
+  @media (max-width: 360px) {
+    .shell { padding-bottom: 122px !important; }
+    #appNav { padding: 5px !important; gap: 2px !important; }
+    #appNav button { font-size: 9px !important; padding-inline: 0 !important; }
+    #appNav button .nav-icon { width: 26px !important; height: 26px !important; flex-basis: 26px !important; }
+  }
+</style>
 
 <style id="calmroot-dialog-layer-and-mobile-fix">
   /* Dialogs must sit above the fixed mobile navigation and use the whole viewport. */
