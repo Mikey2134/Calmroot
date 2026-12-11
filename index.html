@@ -1586,11 +1586,12 @@ body.modal-open #appNav, body:has([role="dialog"]:not([hidden])) #appNav {
       <article class="card"><div class="card-icon cat-icon" aria-hidden="true">🐱</div><h3>Grounding exercise</h3><p>Bring attention back to the present with a simple 5–4–3–2–1 sensory check-in.</p><button class="btn secondary" id="openGrounding" type="button">Get grounded</button></article>
       <article class="card"><div class="card-icon" aria-hidden="true">♡</div><h3>Check in with yourself</h3><p>Name what you're feeling without judging it. You don't need to make it positive.</p><button class="btn secondary" id="focusMood" type="button">Check in</button></article>
       <article class="card"><div class="card-icon" aria-hidden="true">🎮</div><h3>Calmroot Playroom</h3><p>A tiny collection of gentle mini-games for a playful little break. No pressure, just play.</p><button class="btn secondary" id="openPlayroom" type="button">Explore mini-games</button></article>
-    <section class="help-now-card" aria-labelledby="helpNowTitle">
-      <div class="help-now-mark" aria-hidden="true">♡</div>
-      <div class="help-now-copy"><p class="eyebrow">HERE WITH YOU</p><h2 id="helpNowTitle">I need help right now</h2><p>If everything feels like too much, we can find one gentle next step together.</p></div>
-      <button type="button" class="btn help-now-open" id="openHelpNow" aria-haspopup="dialog" aria-controls="helpNowDialog">Help me through this <span aria-hidden="true">→</span></button>
-    </section>
+    <article class="card help-now-card" aria-labelledby="helpNowTitle">
+      <div class="card-icon help-now-mark" aria-hidden="true">♡</div>
+      <h3 id="helpNowTitle">I need help right now</h3>
+      <p>If everything feels like too much, we can find one gentle next step together.</p>
+      <button type="button" class="btn secondary help-now-open" id="openHelpNow" aria-haspopup="dialog" aria-controls="helpNowDialog">Help me through this <span aria-hidden="true">→</span></button>
+    </article>
     </section>
 
     <div class="section-head"><div><h2>A moment for yourself</h2><p>Optional reflections stay in this browser and sync to your account when signed in.</p></div></div>
@@ -4530,6 +4531,50 @@ body[data-theme="light"] nav#appNav.app-nav > button[aria-current="page"] .nav-i
   section.grid[aria-label="Wellbeing tools"] > .help-now-card { padding:11px !important; }
   section.grid[aria-label="Wellbeing tools"] > .card h3,
   section.grid[aria-label="Wellbeing tools"] > .help-now-card .help-now-copy h2 { font-size:.88rem !important; }
+}
+</style>
+
+
+<style id="calmroot-v27-match-help-card">
+/* Make the urgent-support tile structurally and visually match its three siblings. */
+@media (max-width:700px) {
+  section.grid[aria-label="Wellbeing tools"] > article.help-now-card.card {
+    display:flex !important; flex-direction:column !important; align-items:stretch !important;
+    grid-template-columns:none !important; gap:0 !important; box-sizing:border-box !important;
+    width:100% !important; min-width:0 !important; min-height:194px !important; height:100% !important;
+    margin:0 !important; padding:14px !important; border-radius:19px !important;
+    background:var(--surface, #fff) !important; border:1px solid var(--line, #e9e0f2) !important;
+    box-shadow:var(--shadow, 0 8px 22px rgba(55,35,75,.08)) !important;
+  }
+  section.grid[aria-label="Wellbeing tools"] > article.help-now-card.card > .help-now-mark {
+    width:40px !important; height:40px !important; min-width:40px !important; min-height:40px !important;
+    flex:0 0 40px !important; margin:0 0 10px !important; padding:0 !important;
+    display:grid !important; place-items:center !important; border-radius:13px !important;
+    background:#eee3fa !important; color:#49345d !important; border:0 !important;
+  }
+  section.grid[aria-label="Wellbeing tools"] > article.help-now-card.card > h3 {
+    display:block !important; margin:0 0 7px !important; min-height:2.45em !important;
+    font:800 .94rem/1.3 inherit !important; color:var(--ink, #30253b) !important;
+    overflow-wrap:anywhere !important;
+  }
+  section.grid[aria-label="Wellbeing tools"] > article.help-now-card.card > p {
+    display:block !important; margin:0 0 12px !important; font-size:.82rem !important;
+    line-height:1.42 !important; flex:1 0 auto !important; color:var(--muted, #776e80) !important;
+  }
+  section.grid[aria-label="Wellbeing tools"] > article.help-now-card.card > .help-now-open {
+    display:flex !important; align-items:center !important; justify-content:center !important;
+    width:100% !important; min-width:0 !important; min-height:42px !important; height:auto !important;
+    margin:auto 0 0 !important; padding:9px 7px !important; box-sizing:border-box !important;
+    border:1px solid var(--line, #e9e0f2) !important; border-radius:13px !important;
+    background:#eee5f8 !important; background-image:none !important; color:#39264b !important;
+    -webkit-text-fill-color:#39264b !important; box-shadow:0 2px 7px rgba(57,38,75,.10) !important;
+    font-size:.78rem !important; line-height:1.25 !important; font-weight:700 !important;
+    white-space:normal !important; overflow-wrap:anywhere !important;
+  }
+}
+@media (max-width:370px) {
+  section.grid[aria-label="Wellbeing tools"] > article.help-now-card.card { padding:11px !important; }
+  section.grid[aria-label="Wellbeing tools"] > article.help-now-card.card > h3 { font-size:.88rem !important; }
 }
 </style>
 
