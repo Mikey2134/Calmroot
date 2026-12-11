@@ -3528,5 +3528,37 @@ body[data-theme="light"][data-current-page="reflect"] .calendar-day.today {
 }
 </style>
 
+
+<style id="calmroot-global-fixed-nav-clearance-v13">
+/* v13: reserve scroll room inside the actual app shell on every tab.
+   The fixed nav overlays the viewport, so the shell itself needs a final spacer. */
+@media (max-width: 700px) {
+  main.shell {
+    padding-bottom: calc(300px + env(safe-area-inset-bottom, 0px)) !important;
+    margin-bottom: 0 !important;
+    overflow: visible !important;
+  }
+  main.shell::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: calc(180px + env(safe-area-inset-bottom, 0px));
+    clear: both;
+    pointer-events: none;
+  }
+  main.shell > .footer,
+  main.shell footer,
+  main.shell .footer {
+    margin-bottom: 18px !important;
+  }
+  #appNav.app-nav {
+    position: fixed !important;
+    top: auto !important;
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+    z-index: 100 !important;
+  }
+}
+</style>
+
 </body>
 </html>
