@@ -1548,10 +1548,10 @@ body.modal-open #appNav, body:has([role="dialog"]:not([hidden])) #appNav {
     </header>
     <nav class="app-nav" aria-label="Main navigation" id="appNav">
       <button type="button" data-page-target="home" aria-current="page"><span class="nav-icon" aria-hidden="true">⌂</span><span>Home</span></button>
-      <button type="button" data-page-target="path"><span class="nav-icon" aria-hidden="true">🧭</span><span>Your Path</span></button>
+      <button type="button" data-page-target="path"><span class="nav-icon" aria-hidden="true">⌖</span><span>Your Path</span></button>
       <button type="button" data-page-target="reflect"><span class="nav-icon" aria-hidden="true">♡</span><span>Check-in</span></button>
       <button type="button" data-page-target="routine"><span class="nav-icon" aria-hidden="true">☀</span><span>Routines</span></button>
-      <button type="button" data-page-target="space"><span class="nav-icon" aria-hidden="true">🐾</span><span>My Space</span></button>
+      <button type="button" data-page-target="space"><span class="nav-icon" aria-hidden="true">✧</span><span>My Space</span></button>
       <button type="button" data-page-target="settings"><span class="nav-icon" aria-hidden="true">⚙</span><span>Settings</span></button>
     </nav>
     <section class="app-welcome" id="appWelcome" data-app-page="home" aria-label="Personal dashboard">
@@ -3332,5 +3332,30 @@ section.grid[aria-label="Wellbeing tools"] > .help-now-card .help-now-copy h2 {
 }
 </style>
 
+
+<style id="calmroot-lavender-navigation-icons-v8">
+/* Keep every navigation icon in the same lavender family as the home cards. */
+#appNav.app-nav > button .nav-icon {
+  color: #CDB0F5 !important;
+  background: rgba(184, 145, 231, .13) !important;
+  border: 1px solid rgba(205, 176, 245, .14) !important;
+  border-radius: 9px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+  filter: none !important;
+  text-shadow: none !important;
+}
+#appNav.app-nav > button[aria-current="page"] .nav-icon {
+  color: #69458F !important;
+  background: rgba(255, 255, 255, .45) !important;
+  border-color: rgba(105, 69, 143, .18) !important;
+}
+#appNav.app-nav > button:focus-visible .nav-icon {
+  outline: 2px solid #CDB0F5 !important;
+  outline-offset: 2px !important;
+}
+</style>
 </body>
 </html>
