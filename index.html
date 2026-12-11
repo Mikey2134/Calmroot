@@ -4116,5 +4116,170 @@ body[data-theme="light"] #journalPanel .field textarea {
 }
 </style>
 
+
+<style id="calmroot-v20-calendar-overflow-and-lavender-nav">
+/* v20: correct mobile horizontal overflow in the mood calendar and make the
+   navigation dock use the requested lavender palette rather than dark plum. */
+html, body {
+  width:100% !important;
+  max-width:100% !important;
+  overflow-x:clip !important;
+}
+*, *::before, *::after { box-sizing:border-box; }
+main.shell, .shell, .shell > *, main.shell > *, .card, .calendar-card,
+#journalPanel, #calendarGrid, .calendar-head, .calendar-head > div {
+  min-width:0 !important;
+  max-width:100% !important;
+}
+.calendar-card { width:100% !important; overflow:hidden !important; }
+.calendar-head { align-items:flex-start !important; }
+.calendar-head > div:first-child { flex:1 1 220px !important; }
+.calendar-head .hint, #moodCalendarTitle + .hint {
+  max-width:100% !important;
+  white-space:normal !important;
+  overflow-wrap:anywhere !important;
+  word-break:normal !important;
+}
+.calendar-nav { flex:0 1 auto !important; min-width:0 !important; flex-wrap:nowrap !important; }
+.calendar-month { min-width:0 !important; max-width:calc(100vw - 110px) !important; }
+.calendar-grid {
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  grid-template-columns:repeat(7,minmax(0,1fr)) !important;
+  gap:clamp(2px, .7vw, 5px) !important;
+}
+.calendar-weekday, .calendar-day {
+  min-width:0 !important;
+  width:100% !important;
+  max-width:100% !important;
+}
+.calendar-day { overflow:hidden !important; padding-left:1px !important; padding-right:1px !important; }
+.calendar-legend { display:flex !important; flex-wrap:wrap !important; gap:4px 8px !important; min-width:0 !important; }
+.calendar-legend > * { min-width:0 !important; overflow-wrap:anywhere !important; }
+@media (max-width:700px) {
+  body[data-theme="light"] main.shell,
+  body[data-theme="light"] .shell,
+  main.shell, .shell {
+    width:100% !important;
+    max-width:100% !important;
+    padding-left:12px !important;
+    padding-right:12px !important;
+    padding-bottom:calc(190px + env(safe-area-inset-bottom, 0px)) !important;
+    overflow:visible !important;
+  }
+  .footer, main.shell > footer.footer, main.shell footer.footer {
+    width:100% !important;
+    max-width:100% !important;
+    min-width:0 !important;
+    overflow-wrap:anywhere !important;
+    margin-bottom:24px !important;
+    padding-bottom:22px !important;
+    scroll-margin-bottom:calc(190px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .footer a, .footer .linkbtn, .footer button, .linkbtn {
+    color:#624282 !important;
+    -webkit-text-fill-color:#624282 !important;
+    opacity:1 !important;
+    filter:none !important;
+    text-decoration-color:#9676b6 !important;
+  }
+  /* Light lavender dock with strong plum text, including inactive tabs. */
+  #appNav.app-nav {
+    background:rgba(238,224,250,.98) !important;
+    background-color:#eee0fa !important;
+    border:1px solid #b99bd8 !important;
+    box-shadow:0 8px 26px rgba(71,48,91,.22) !important;
+    backdrop-filter:blur(18px) !important;
+  }
+  #appNav.app-nav > button,
+  #appNav.app-nav > button > span:not(.nav-icon),
+  #appNav.app-nav > button .nav-label,
+  #appNav.app-nav > button small {
+    color:#49345d !important;
+    -webkit-text-fill-color:#49345d !important;
+    opacity:1 !important;
+    filter:none !important;
+  }
+  #appNav.app-nav > button .nav-icon {
+    color:#624282 !important;
+    -webkit-text-fill-color:#624282 !important;
+    background:#e2cef5 !important;
+    border:1px solid #d1b8e9 !important;
+    opacity:1 !important;
+  }
+  #appNav.app-nav > button[aria-current="page"] {
+    background:#c8a7e8 !important;
+    border:1px solid #a77dcc !important;
+    color:#30203f !important;
+    -webkit-text-fill-color:#30203f !important;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.45) !important;
+  }
+  #appNav.app-nav > button[aria-current="page"] > span:not(.nav-icon),
+  #appNav.app-nav > button[aria-current="page"] .nav-label,
+  #appNav.app-nav > button[aria-current="page"] small {
+    color:#30203f !important;
+    -webkit-text-fill-color:#30203f !important;
+  }
+  #appNav.app-nav > button[aria-current="page"] .nav-icon {
+    background:#f8f1ff !important;
+    color:#49345d !important;
+    -webkit-text-fill-color:#49345d !important;
+    border-color:#d4bde9 !important;
+  }
+  #cottageMossBuddy, .meow-widget, #meowWidget, .moss-widget, #mossWidget {
+    bottom:calc(94px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+@media (max-width:420px) {
+  .calendar-card { padding-left:12px !important; padding-right:12px !important; }
+  .calendar-head { gap:8px !important; }
+  .calendar-head > div:first-child { flex-basis:100% !important; }
+  .calendar-nav { align-self:flex-start !important; }
+  .calendar-day { min-height:48px !important; font-size:.85rem !important; }
+}
+</style>
+
+
+<style id="calmroot-v21-privacy-safety-contrast">
+/* v21: make Privacy & Safety controls readable in the light theme.
+   Explicit IDs prevent earlier button/link rules from washing out the text. */
+body[data-theme="light"] #settingsPrivacy,
+body[data-theme="light"] #settingsEditProfile {
+  background:#eee0fa !important;
+  background-color:#eee0fa !important;
+  color:#39264b !important;
+  -webkit-text-fill-color:#39264b !important;
+  border:1px solid #c9addf !important;
+  opacity:1 !important;
+  text-shadow:none !important;
+  filter:none !important;
+}
+body[data-theme="light"] #settingsPrivacy *,
+body[data-theme="light"] #settingsEditProfile * {
+  color:#39264b !important;
+  -webkit-text-fill-color:#39264b !important;
+  opacity:1 !important;
+}
+body[data-theme="light"] #aboutBtn,
+body[data-theme="light"] .footer #aboutBtn,
+body[data-theme="light"] button#aboutBtn.linkbtn {
+  color:#593574 !important;
+  -webkit-text-fill-color:#593574 !important;
+  text-decoration:underline !important;
+  text-decoration-color:#8f6bb0 !important;
+  opacity:1 !important;
+  filter:none !important;
+  text-shadow:none !important;
+  background:transparent !important;
+  border-color:transparent !important;
+}
+body[data-theme="light"] #settingsPrivacy:focus-visible,
+body[data-theme="light"] #aboutBtn:focus-visible {
+  outline:3px solid #8f6bb0 !important;
+  outline-offset:2px !important;
+}
+</style>
+
 </body>
 </html>
