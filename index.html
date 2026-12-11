@@ -218,6 +218,61 @@
     body[data-theme="dark"][data-accent="ocean"] .app-nav button[aria-current="page"],body[data-theme="dark"][data-accent="ocean"] .app-nav button:hover{color:#b6e9f1!important}
     @media(prefers-color-scheme:dark){body[data-theme="system"]{--bg:#151a18;--surface:#202925;--ink:#edf3ee;--muted:#b2c0b5;--sage:#2c3d32;--sage2:#46614c;--green:#9cc7a5;--green-dark:#b7d8bd;--peach:#3a302d;--line:#3b4940;--focus:#b5d6a9;--shadow:0 12px 34px rgba(0,0,0,.28)}body[data-theme="system"] .hero,body[data-theme="system"] .age-experience,body[data-theme="system"] .affirmation-card,body[data-theme="system"] .cat-companion,body[data-theme="system"] .nextstep-shell,body[data-theme="system"] .moss-hero,body[data-theme="system"] .cafe-world,body[data-theme="system"] .age-lab,body[data-theme="system"] .age-activity,body[data-theme="system"] .music-panel,body[data-theme="system"] .rough-card,body[data-theme="system"] .sanctuary-card,body[data-theme="system"] .growth-card,body[data-theme="system"] .routine-card,body[data-theme="system"] .rituals-card,body[data-theme="system"] .calendar-card,body[data-theme="system"] .cafe-room-card,body[data-theme="system"] .cafe-wallet,body[data-theme="system"] .cafe-accessory,body[data-theme="system"] .cafe-room-choice{background:var(--surface)!important;color:var(--ink)!important;border-color:var(--line)!important}body[data-theme="system"] input,body[data-theme="system"] textarea,body[data-theme="system"] select{background:#1d2522;color:var(--ink);border-color:var(--line);color-scheme:dark}body[data-theme="system"] .app-nav{background:rgba(29,37,33,.96)!important;border-color:var(--line)!important}body[data-theme="system"] .age-activity,body[data-theme="system"] .age-lab .age-lab-options button,body[data-theme="system"] .cafe-room-choice,body[data-theme="system"] .cafe-accessory{background:#29312e!important;color:var(--ink)!important;border-color:var(--line)!important}}
 
+
+    /* CALMROOT — Cozy, high-contrast dark palette. Last-layer overrides fix legacy hard-coded text colours. */
+    body[data-theme="dark"]{
+      color-scheme:dark!important;
+      --bg:#171a1b;--surface:#222728;--ink:#f4f1ed;--muted:#c2c7c3;
+      --sage:#303b35;--sage2:#46564b;--green:#b5d9c0;--green-dark:#d0ead7;
+      --peach:#3c3030;--line:#42494a;--focus:#d6c2ff;--shadow:0 16px 40px rgba(0,0,0,.28);
+      background:radial-gradient(ellipse at 8% 0%,#29382f 0,transparent 38%),radial-gradient(ellipse at 96% 4%,#30283b 0,transparent 34%),var(--bg)!important;
+      color:var(--ink)!important;
+    }
+    body[data-theme="dark"][data-accent="sage"]{--green:#b5d9c0;--green-dark:#d0ead7;--focus:#b5d9c0;--sage:#303b35;--sage2:#46564b}
+    body[data-theme="dark"][data-accent="lavender"]{--bg:#1b1821;--surface:#282431;--ink:#f6f0fb;--muted:#d0c6d8;--green:#d0b8f4;--green-dark:#e5d5ff;--focus:#ddc7ff;--sage:#393144;--sage2:#57476b;--line:#494151;background:radial-gradient(ellipse at 8% 0%,#382b46 0,transparent 40%),radial-gradient(ellipse at 95% 10%,#30273a 0,transparent 34%),var(--bg)!important}
+    body[data-theme="dark"][data-accent="ocean"]{--bg:#151c20;--surface:#202a30;--ink:#eff8fa;--muted:#bfd0d5;--green:#a8dce8;--green-dark:#cef0f5;--focus:#a8e4f0;--sage:#293b41;--sage2:#3c5a63;--line:#3b4b51;background:radial-gradient(ellipse at 8% 0%,#203940 0,transparent 40%),radial-gradient(ellipse at 95% 10%,#252d3b 0,transparent 34%),var(--bg)!important}
+    body[data-theme="dark"] :where(h1,h2,h3,h4,h5,h6,p,span,label,small,strong,em,b,i,li,dt,dd,legend,summary,figcaption,blockquote,td,th,caption,div,section,article){color:var(--ink)}
+    body[data-theme="dark"] :where(p,small,.small,.muted,.subtle,.description,.helper-text,.field label,.settings-card p,.settings-status,.nextstep-footnote,.age-experience p,.cafe-room-meta,.share-note){color:var(--muted)!important}
+    body[data-theme="dark"] :where(a,.linkbtn){color:var(--green-dark)!important}
+    body[data-theme="dark"] :where(button,[role="button"],input,textarea,select,option){font:inherit;color:var(--ink)!important}
+    body[data-theme="dark"] :where(input,textarea,select,option){background-color:#1b2022!important;border-color:#515b5d!important;color-scheme:dark!important}
+    body[data-theme="dark"] :where(input,textarea)::placeholder{color:#aeb9b5!important;opacity:1}
+    body[data-theme="dark"] :where(.card,.settings-card,.modal,.auth-card,.pill,.cat-companion,.nextstep-shell,.nextstep-result,.nextstep-script,.mood,.calendar-day,.routine-habit,.game-choice,.memory-tile,.calendar-detail,.ground-steps li,.routine-date,.game-panel,.pebble-playfield,.ritual-check,.affirmation-card,.hero,.age-experience,.moss-hero,.cafe-world,.support-grid>*,.age-lab,.age-lab-result,.age-safety-note,.age-activity,.age-path-badge,.music-panel,.rough-card,.sanctuary-card,.growth-card,.routine-card,.rituals-card,.calendar-card,.cafe-room-card,.cafe-wallet,.cafe-accessory,.cafe-room-choice,.cafe-item,.cafe-station,.cafe-order-card,.cafe-tier-banner,.cafe-progress,.cafe-help,.cafe-decor-choice,.cafe-mode-row,.cafe-scene,.cafe-game-heading,.nextstep-moss,.nextstep-choice-row button,.age-lab .age-lab-options button,.cafe-room-name,.calendar-nav button){background-color:var(--surface)!important;color:var(--ink)!important;border-color:var(--line)!important;box-shadow:none}
+    body[data-theme="dark"] :where(.hero,.moss-hero,.cat-companion,.nextstep-shell,.cafe-world,.game-panel){background-image:linear-gradient(135deg,color-mix(in srgb,var(--green) 9%,var(--surface)),var(--surface))!important}
+    body[data-theme="dark"] :where(.primary,.btn.primary,.nextstep-main){background:var(--green)!important;color:#17201b!important;border-color:transparent!important;font-weight:750}
+    body[data-theme="dark"] :where(.secondary,.btn.secondary,.linkbtn,.app-nav button,.calendar-nav button){background-color:#2a3032!important;color:var(--ink)!important;border-color:var(--line)!important}
+    body[data-theme="dark"] .app-nav{background:rgba(29,34,35,.97)!important;border-color:var(--line)!important;box-shadow:0 12px 34px #0006}
+    body[data-theme="dark"] .app-nav button[aria-current="page"],body[data-theme="dark"] .app-nav button:hover{background:color-mix(in srgb,var(--green) 19%,var(--surface))!important;color:var(--green-dark)!important;border-color:var(--sage2)!important}
+    body[data-theme="dark"] :where(.eyebrow,.step-label,.nextstep-kicker,.nextstep-result-tag,.nextstep-script>span,.section-kicker){color:var(--green-dark)!important}
+    body[data-theme="dark"] :where(.notice,.alert,.error-message){background:#392a2b!important;color:#ffe5e4!important;border-color:#70474a!important}
+    body[data-theme="dark"] :where(.success,.success-message){color:#c9f0d4!important}
+    body[data-theme="dark"] .toast{background:#e2f3e8!important;color:#1a3023!important}
+    body[data-theme="dark"] :where(.modal-backdrop){background:#080b0bd9!important}
+    body[data-theme="dark"] :where(.sun-label){color:#e1e8e2!important}
+    body[data-theme="dark"] :where(.age-activity:hover,.age-lab .age-lab-options button[aria-pressed="true"],.age-lab .age-lab-options button.age-found,.nextstep-choice-row button[aria-pressed="true"],.cafe-room-choice.active,.cafe-accessory.active,.mood[aria-pressed="true"],.calendar-day.selected){background:color-mix(in srgb,var(--green) 22%,var(--surface))!important;color:var(--ink)!important;border-color:var(--green)!important}
+    body[data-theme="dark"] :where(button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible){outline:3px solid var(--focus)!important;outline-offset:2px}
+    body[data-theme="dark"] :where(.brand img,.auth-brand img,.cat-avatar){background:#303638;box-shadow:none}
+    @media(prefers-color-scheme:dark){
+      body[data-theme="system"]{color-scheme:dark!important;--bg:#171a1b;--surface:#222728;--ink:#f4f1ed;--muted:#c2c7c3;--sage:#303b35;--sage2:#46564b;--green:#b5d9c0;--green-dark:#d0ead7;--peach:#3c3030;--line:#42494a;--focus:#d6c2ff;--shadow:0 16px 40px rgba(0,0,0,.28);background:radial-gradient(ellipse at 8% 0%,#29382f 0,transparent 38%),var(--bg)!important;color:var(--ink)!important}
+      body[data-theme="system"][data-accent="lavender"]{--bg:#1b1821;--surface:#282431;--ink:#f6f0fb;--muted:#d0c6d8;--green:#d0b8f4;--green-dark:#e5d5ff;--focus:#ddc7ff;--sage:#393144;--sage2:#57476b;--line:#494151}
+      body[data-theme="system"][data-accent="ocean"]{--bg:#151c20;--surface:#202a30;--ink:#eff8fa;--muted:#bfd0d5;--green:#a8dce8;--green-dark:#cef0f5;--focus:#a8e4f0;--sage:#293b41;--sage2:#3c5a63;--line:#3b4b51}
+      body[data-theme="system"] :where(h1,h2,h3,h4,h5,h6,p,span,label,small,strong,em,b,i,li,dt,dd,legend,summary,figcaption,blockquote,td,th,caption,div,section,article){color:var(--ink)}
+      body[data-theme="system"] :where(p,small,.small,.muted,.subtle,.description,.helper-text,.field label,.settings-card p,.settings-status,.nextstep-footnote,.age-experience p,.cafe-room-meta,.share-note){color:var(--muted)!important}
+      body[data-theme="system"] :where(a,.linkbtn){color:var(--green-dark)!important}
+      body[data-theme="system"] :where(button,[role="button"],input,textarea,select,option){font:inherit;color:var(--ink)!important}
+      body[data-theme="system"] :where(input,textarea,select,option){background-color:#1b2022!important;border-color:#515b5d!important;color-scheme:dark!important}
+      body[data-theme="system"] :where(input,textarea)::placeholder{color:#aeb9b5!important;opacity:1}
+      body[data-theme="system"] :where(.card,.settings-card,.modal,.auth-card,.pill,.cat-companion,.nextstep-shell,.nextstep-result,.nextstep-script,.mood,.calendar-day,.routine-habit,.game-choice,.memory-tile,.calendar-detail,.ground-steps li,.routine-date,.game-panel,.pebble-playfield,.ritual-check,.affirmation-card,.hero,.age-experience,.moss-hero,.cafe-world,.support-grid>*,.age-lab,.age-lab-result,.age-safety-note,.age-activity,.age-path-badge,.music-panel,.rough-card,.sanctuary-card,.growth-card,.routine-card,.rituals-card,.calendar-card,.cafe-room-card,.cafe-wallet,.cafe-accessory,.cafe-room-choice,.cafe-item,.cafe-station,.cafe-order-card,.cafe-tier-banner,.cafe-progress,.cafe-help,.cafe-decor-choice,.cafe-mode-row,.cafe-scene,.cafe-game-heading,.nextstep-moss,.nextstep-choice-row button,.age-lab .age-lab-options button,.cafe-room-name,.calendar-nav button){background-color:var(--surface)!important;color:var(--ink)!important;border-color:var(--line)!important;box-shadow:none}
+      body[data-theme="system"] :where(.primary,.btn.primary,.nextstep-main){background:var(--green)!important;color:#17201b!important;border-color:transparent!important}
+      body[data-theme="system"] :where(.secondary,.btn.secondary,.linkbtn,.app-nav button,.calendar-nav button){background-color:#2a3032!important;color:var(--ink)!important;border-color:var(--line)!important}
+      body[data-theme="system"] .app-nav{background:rgba(29,34,35,.97)!important;border-color:var(--line)!important}
+      body[data-theme="system"] .app-nav button[aria-current="page"],body[data-theme="system"] .app-nav button:hover{background:color-mix(in srgb,var(--green) 19%,var(--surface))!important;color:var(--green-dark)!important}
+      body[data-theme="system"] :where(.eyebrow,.step-label,.nextstep-kicker,.nextstep-result-tag,.nextstep-script>span,.section-kicker){color:var(--green-dark)!important}
+      body[data-theme="system"] :where(.notice,.alert,.error-message){background:#392a2b!important;color:#ffe5e4!important;border-color:#70474a!important}
+      body[data-theme="system"] .toast{background:#e2f3e8!important;color:#1a3023!important}
+      body[data-theme="system"] :where(button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible){outline:3px solid var(--focus)!important;outline-offset:2px}
+    }
+
   </style>
 </head>
 <body>
