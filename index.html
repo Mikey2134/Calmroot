@@ -1086,6 +1086,73 @@ body.help-now-open{overflow:hidden!important;touch-action:none}
   }
 </style>
 
+
+<style id="calmroot-help-card-in-choice-grid">
+/* Put Help Right Now in the open fourth card slot beside Calmroot Playroom. */
+section.grid[aria-label="Wellbeing tools"] > .help-now-card {
+  margin: 0 !important;
+  min-width: 0;
+  min-height: 100%;
+  align-content: start;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  padding: 18px;
+  border-radius: 22px;
+}
+section.grid[aria-label="Wellbeing tools"] > .help-now-card .help-now-mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  font-size: 25px;
+}
+section.grid[aria-label="Wellbeing tools"] > .help-now-card .help-now-copy .eyebrow {
+  font-size: .68rem;
+  letter-spacing: .12em;
+}
+section.grid[aria-label="Wellbeing tools"] > .help-now-card .help-now-copy h2 {
+  font-size: 1.08rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+section.grid[aria-label="Wellbeing tools"] > .help-now-card .help-now-copy p:last-child {
+  font-size: .88rem;
+  line-height: 1.45;
+}
+section.grid[aria-label="Wellbeing tools"] > .help-now-card .help-now-open {
+  grid-column: 1;
+  min-height: 46px;
+  padding: 10px 12px;
+  font-size: .9rem;
+  white-space: normal;
+}
+@media (max-width: 620px) {
+  section.grid[aria-label="Wellbeing tools"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    align-items: stretch;
+  }
+  section.grid[aria-label="Wellbeing tools"] > .card,
+  section.grid[aria-label="Wellbeing tools"] > .help-now-card {
+    min-width: 0;
+    height: 100%;
+    padding: 14px !important;
+    border-radius: 18px !important;
+  }
+  section.grid[aria-label="Wellbeing tools"] > .help-now-card .help-now-copy p:last-child {
+    font-size: .82rem;
+  }
+  section.grid[aria-label="Wellbeing tools"] > .help-now-card .help-now-open {
+    font-size: .82rem;
+    min-height: 44px;
+  }
+}
+@media (max-width: 360px) {
+  section.grid[aria-label="Wellbeing tools"] {
+    grid-template-columns: 1fr !important;
+  }
+}
+</style>
+
 </head>
 <body>
 
@@ -1155,16 +1222,17 @@ body.help-now-open{overflow:hidden!important;touch-action:none}
     </section>
 
     <div class="section-head"><div><h2>Choose what you need</h2><p>No streaks. No pressure. Just support for this moment.</p></div></div>
-    <section class="help-now-card" aria-labelledby="helpNowTitle">
-      <div class="help-now-mark" aria-hidden="true">♡</div>
-      <div class="help-now-copy"><p class="eyebrow">HERE WITH YOU</p><h2 id="helpNowTitle">I need help right now</h2><p>If everything feels like too much, we can find one gentle next step together.</p></div>
-      <button type="button" class="btn help-now-open" id="openHelpNow" aria-haspopup="dialog" aria-controls="helpNowDialog">Help me through this <span aria-hidden="true">→</span></button>
-    </section>
+
 
     <section class="grid" aria-label="Wellbeing tools">
       <article class="card"><div class="card-icon cat-icon" aria-hidden="true">🐱</div><h3>Grounding exercise</h3><p>Bring attention back to the present with a simple 5–4–3–2–1 sensory check-in.</p><button class="btn secondary" id="openGrounding" type="button">Get grounded</button></article>
       <article class="card"><div class="card-icon" aria-hidden="true">♡</div><h3>Check in with yourself</h3><p>Name what you're feeling without judging it. You don't need to make it positive.</p><button class="btn secondary" id="focusMood" type="button">Check in</button></article>
       <article class="card"><div class="card-icon" aria-hidden="true">🎮</div><h3>Calmroot Playroom</h3><p>A tiny collection of gentle mini-games for a playful little break. No pressure, just play.</p><button class="btn secondary" id="openPlayroom" type="button">Explore mini-games</button></article>
+    <section class="help-now-card" aria-labelledby="helpNowTitle">
+      <div class="help-now-mark" aria-hidden="true">♡</div>
+      <div class="help-now-copy"><p class="eyebrow">HERE WITH YOU</p><h2 id="helpNowTitle">I need help right now</h2><p>If everything feels like too much, we can find one gentle next step together.</p></div>
+      <button type="button" class="btn help-now-open" id="openHelpNow" aria-haspopup="dialog" aria-controls="helpNowDialog">Help me through this <span aria-hidden="true">→</span></button>
+    </section>
     </section>
 
     <div class="section-head"><div><h2>A moment for yourself</h2><p>Optional reflections stay in this browser and sync to your account when signed in.</p></div></div>
