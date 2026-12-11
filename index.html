@@ -3154,6 +3154,88 @@ body.theme-dark .grid .help-now-card {
 
 </style>
 
+<style id="calmroot-layout-fix-v6">
+/* Match the urgent-support card to the same vertical card pattern as its siblings. */
+section.grid[aria-label="Wellbeing tools"] > .help-now-card {
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:stretch !important;
+  justify-content:flex-start !important;
+  gap:0 !important;
+  min-height:235px !important;
+  margin:0 !important;
+  padding:15px !important;
+  border-radius:21px !important;
+  background:var(--cottage-paper) !important;
+  background-image:none !important;
+  border:1px solid var(--cottage-line) !important;
+  box-shadow:var(--cottage-shadow) !important;
+}
+section.grid[aria-label="Wellbeing tools"] > .help-now-card .help-now-mark {
+  width:44px !important;
+  height:44px !important;
+  min-width:44px !important;
+  margin:0 0 12px !important;
+  border-radius:15px !important;
+  background:var(--cottage-lilac) !important;
+  color:var(--cottage-purple-dark) !important;
+}
+section.grid[aria-label="Wellbeing tools"] > .help-now-card .help-now-copy {
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:stretch !important;
+  min-width:0 !important;
+  flex:1 1 auto !important;
+}
+section.grid[aria-label="Wellbeing tools"] > .help-now-card .help-now-copy .eyebrow {
+  margin:0 0 7px !important;
+  font-size:.72rem !important;
+  line-height:1.3 !important;
+}
+section.grid[aria-label="Wellbeing tools"] > .help-now-card .help-now-copy h2 {
+  margin:0 0 7px !important;
+  font-size:1rem !important;
+  line-height:1.32 !important;
+}
+section.grid[aria-label="Wellbeing tools"] > .help-now-card .help-now-copy p:last-child {
+  margin:0 0 12px !important;
+  font-size:.88rem !important;
+  line-height:1.5 !important;
+}
+section.grid[aria-label="Wellbeing tools"] > .help-now-card .help-now-open {
+  width:100% !important;
+  min-height:46px !important;
+  margin-top:auto !important;
+  padding:11px 13px !important;
+  border-radius:15px !important;
+  background:var(--cottage-purple) !important;
+  color:#30213f !important;
+  border:1px solid transparent !important;
+  box-shadow:0 4px 12px rgba(118,82,167,.15) !important;
+}
+/* Keep Meow above the bottom navigation rather than on top of any tab. */
+#cottageMossBuddy {
+  left:auto !important;
+  right:12px !important;
+  bottom:calc(125px + env(safe-area-inset-bottom)) !important;
+  z-index:29 !important;
+}
+@media (max-width:700px) {
+  section.grid[aria-label="Wellbeing tools"] > .help-now-card {
+    min-height:235px !important;
+    padding:15px !important;
+  }
+  #cottageMossBuddy {
+    left:auto !important;
+    right:12px !important;
+    bottom:calc(125px + env(safe-area-inset-bottom)) !important;
+  }
+}
+@media (max-width:370px) {
+  section.grid[aria-label="Wellbeing tools"] > .help-now-card { min-height:0 !important; }
+  #cottageMossBuddy { right:8px !important; }
+}
+</style>
 
 <div id="cottageMossBuddy" data-open="false" aria-label="Interactive Meow companion">
   <div class="moss-buddy-bubble" id="cottageMossMessage" role="status" aria-live="polite">
