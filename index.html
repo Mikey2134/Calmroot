@@ -3392,5 +3392,97 @@ html[data-theme="light"] #appNav.app-nav > button[aria-current="page"] {
 }
 </style>
 
+
+<style id="calmroot-checkin-remove-green-v10">
+/* Check-in page: replace the remaining sage/green accents with the same lavender-plum palette. */
+body[data-current-page="reflect"] {
+  --green: #BFA0EA;
+  --green-dark: #A987D8;
+  --sage: #30263E;
+  --sage2: #8B70B2;
+  --focus: #D8C1F5;
+}
+body[data-current-page="reflect"] #moodPanel .mood,
+body[data-current-page="reflect"] #journalPanel .journal-prompt,
+body[data-current-page="reflect"] .calendar-nav button,
+body[data-current-page="reflect"] .calendar-day,
+body[data-current-page="reflect"] .routine-habit,
+body[data-current-page="reflect"] .rituals-card button,
+body[data-current-page="reflect"] .rituals-card .pill {
+  border-color: rgba(191,160,234,.28) !important;
+}
+body[data-current-page="reflect"] #moodPanel .mood,
+body[data-current-page="reflect"] #journalPanel .journal-prompt,
+body[data-current-page="reflect"] .calendar-nav button,
+body[data-current-page="reflect"] .calendar-day {
+  background: rgba(191,160,234,.08) !important;
+  color: #F1E9FF !important;
+}
+body[data-current-page="reflect"] #moodPanel .mood[aria-pressed="true"],
+body[data-current-page="reflect"] .calendar-day.selected,
+body[data-current-page="reflect"] .calendar-day.today {
+  background: rgba(191,160,234,.24) !important;
+  border-color: #BFA0EA !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 0 0 1px rgba(191,160,234,.16) !important;
+}
+body[data-current-page="reflect"] #moodPanel .btn.primary,
+body[data-current-page="reflect"] #journalPanel .btn.primary,
+body[data-current-page="reflect"] .calendar-card .btn.primary,
+body[data-current-page="reflect"] .routine-card .btn.primary,
+body[data-current-page="reflect"] .rituals-card .btn.primary {
+  background: linear-gradient(135deg,#D9C0F7,#BFA0EA) !important;
+  color: #30213F !important;
+  border-color: rgba(217,192,247,.55) !important;
+}
+body[data-current-page="reflect"] #moodPanel .btn.secondary,
+body[data-current-page="reflect"] #journalPanel .btn.secondary,
+body[data-current-page="reflect"] .calendar-card .btn.secondary,
+body[data-current-page="reflect"] .calendar-nav button,
+body[data-current-page="reflect"] .linkbtn {
+  background: rgba(191,160,234,.10) !important;
+  color: #E9DDF8 !important;
+  border-color: rgba(191,160,234,.3) !important;
+}
+body[data-current-page="reflect"] #moodPanel .field input,
+body[data-current-page="reflect"] #moodPanel .field textarea,
+body[data-current-page="reflect"] #journalPanel .field input,
+body[data-current-page="reflect"] #journalPanel .field textarea,
+body[data-current-page="reflect"] #journalPanel .field select {
+  border-color: rgba(191,160,234,.32) !important;
+  accent-color: #BFA0EA !important;
+}
+body[data-current-page="reflect"] #moodPanel .mood[aria-pressed="true"] { outline-color: #D8C1F5 !important; }
+body[data-current-page="reflect"] .calendar-legend span,
+body[data-current-page="reflect"] .calendar-detail,
+body[data-current-page="reflect"] .routine-summary,
+body[data-current-page="reflect"] .routine-habit input,
+body[data-current-page="reflect"] .rituals-card input[type="checkbox"] {
+  accent-color: #BFA0EA !important;
+}
+body[data-current-page="reflect"] .calendar-detail,
+body[data-current-page="reflect"] .routine-summary {
+  background: rgba(191,160,234,.09) !important;
+  border-color: rgba(191,160,234,.24) !important;
+}
+body[data-current-page="reflect"] .routine-habit input,
+body[data-current-page="reflect"] .rituals-card input[type="checkbox"] { accent-color: #BFA0EA !important; }
+body[data-theme="light"][data-current-page="reflect"] #moodPanel .mood,
+body[data-theme="light"][data-current-page="reflect"] #journalPanel .journal-prompt,
+body[data-theme="light"][data-current-page="reflect"] .calendar-nav button,
+body[data-theme="light"][data-current-page="reflect"] .calendar-day {
+  background: #F7F1FF !important;
+  color: #49345F !important;
+  border-color: #D8C4F0 !important;
+}
+body[data-theme="light"][data-current-page="reflect"] #moodPanel .mood[aria-pressed="true"],
+body[data-theme="light"][data-current-page="reflect"] .calendar-day.selected,
+body[data-theme="light"][data-current-page="reflect"] .calendar-day.today {
+  background: #E9DDF8 !important;
+  color: #49345F !important;
+  border-color: #A987D8 !important;
+}
+</style>
+
 </body>
 </html>
