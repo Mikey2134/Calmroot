@@ -513,6 +513,75 @@ body[data-theme="dark"] .app-nav button[aria-current="page"] {
       .app-nav { bottom:max(9px,env(safe-area-inset-bottom))!important; }
     }
 
+
+    /* CALMROOT auth screen theme repair: keep the Google action readable in dark mode. */
+    body[data-theme="dark"] .auth-shell,
+    body[data-theme="system"] .auth-shell {
+      background: radial-gradient(ellipse at 12% 8%, #29332f 0, transparent 40%),
+                  radial-gradient(ellipse at 92% 88%, #30253a 0, transparent 42%), var(--bg) !important;
+      color: var(--ink) !important;
+    }
+    body[data-theme="dark"] .auth-card,
+    body[data-theme="system"] .auth-card {
+      background: #282431 !important;
+      color: #f5f0f8 !important;
+      border-color: #453b50 !important;
+      box-shadow: 0 20px 55px rgba(0,0,0,.28) !important;
+    }
+    body[data-theme="dark"] .auth-card h1,
+    body[data-theme="system"] .auth-card h1 { color: #fbf7ff !important; }
+    body[data-theme="dark"] .auth-card > p,
+    body[data-theme="system"] .auth-card > p,
+    body[data-theme="dark"] .auth-card .small,
+    body[data-theme="system"] .auth-card .small,
+    body[data-theme="dark"] .auth-foot,
+    body[data-theme="system"] .auth-foot { color: #c9c0d1 !important; }
+    body[data-theme="dark"] .auth-card .eyebrow,
+    body[data-theme="system"] .auth-card .eyebrow,
+    body[data-theme="dark"] .auth-card .step-label,
+    body[data-theme="system"] .auth-card .step-label { color: #d7bdf6 !important; }
+    body[data-theme="dark"] #googleSignInBtn,
+    body[data-theme="system"] #googleSignInBtn {
+      appearance: none !important;
+      -webkit-appearance: none !important;
+      display: flex !important;
+      width: 100% !important;
+      min-height: 48px !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 11px !important;
+      padding: 12px 16px !important;
+      border: 1px solid #655573 !important;
+      border-radius: 15px !important;
+      background: #393044 !important;
+      color: #fffaff !important;
+      font-weight: 700 !important;
+      line-height: 1.25 !important;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 5px 14px rgba(0,0,0,.16) !important;
+      opacity: 1 !important;
+      text-shadow: none !important;
+    }
+    body[data-theme="dark"] #googleSignInBtn span,
+    body[data-theme="system"] #googleSignInBtn span { color: #8ab4f8 !important; }
+    body[data-theme="dark"] #googleSignInBtn:active,
+    body[data-theme="system"] #googleSignInBtn:active { background: #463852 !important; }
+    body[data-theme="dark"] .auth-divider,
+    body[data-theme="system"] .auth-divider { color: #bdb2c8 !important; }
+    body[data-theme="dark"] .auth-divider::before,
+    body[data-theme="dark"] .auth-divider::after,
+    body[data-theme="system"] .auth-divider::before,
+    body[data-theme="system"] .auth-divider::after { background: #51465c !important; }
+    body[data-theme="dark"] #previewBtn,
+    body[data-theme="system"] #previewBtn { background: #d0b5f4 !important; color: #271d32 !important; border-color: transparent !important; }
+    body[data-theme="dark"] .auth-card .field input,
+    body[data-theme="dark"] .auth-card .field select,
+    body[data-theme="dark"] .auth-card .field textarea,
+    body[data-theme="system"] .auth-card .field input,
+    body[data-theme="system"] .auth-card .field select,
+    body[data-theme="system"] .auth-card .field textarea { background: #1d1b23 !important; color: #f5f0f8 !important; border-color: #51465c !important; }
+    body[data-theme="dark"] .auth-card .field label,
+    body[data-theme="system"] .auth-card .field label { color: #e6deed !important; }
+
   </style>
 </head>
 <body>
