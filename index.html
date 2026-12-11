@@ -4945,5 +4945,136 @@ html body .modal-backdrop:not(.hidden) #activeGame {
 }
 </style>
 
+
+<style id="calmroot-v35-mobile-playroom-layout">
+/* Keep every modal inside the usable phone viewport; scroll its contents, not the page behind it. */
+html body .modal-backdrop:not(.hidden){
+  position:fixed!important;
+  inset:0!important;
+  width:100%!important;
+  height:100vh!important;
+  height:100dvh!important;
+  box-sizing:border-box!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  padding:12px 10px!important;
+  overflow:hidden!important;
+  overscroll-behavior:contain!important;
+  z-index:9999!important;
+}
+html body .modal-backdrop:not(.hidden) > .modal{
+  position:relative!important;
+  inset:auto!important;
+  margin:0 auto!important;
+  width:min(100%,620px)!important;
+  min-width:0!important;
+  max-width:620px!important;
+  max-height:calc(100vh - 24px)!important;
+  max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain!important;
+  -webkit-overflow-scrolling:touch!important;
+  box-sizing:border-box!important;
+  flex:0 1 auto!important;
+  transform:none!important;
+  scroll-padding-top:12px!important;
+}
+html body .modal-backdrop:not(.hidden) > .modal.playroom-modal{
+  width:min(100%,620px)!important;
+  max-width:620px!important;
+  padding:16px!important;
+}
+html body .modal-backdrop:not(.hidden) .game-panel{
+  min-width:0!important;
+  max-width:100%!important;
+  overflow:visible!important;
+}
+html body .modal-backdrop:not(.hidden) #gameStage,
+html body .modal-backdrop:not(.hidden) #activeGame{
+  min-width:0!important;
+  max-width:100%!important;
+}
+html body .modal-backdrop:not(.hidden) .modal-actions{
+  padding-bottom:2px!important;
+}
+/* Retheme the long cat-world activity for legible text on lavender surfaces. */
+html body .cafe-world{
+  color:#382748!important;
+  background:transparent!important;
+}
+html body .cafe-world .cafe-mascot,
+html body .cafe-world .cafe-room-card,
+html body .cafe-world .cafe-room-meta,
+html body .cafe-world .cafe-section-heading,
+html body .cafe-world .cafe-token-card,
+html body .cafe-world .cafe-level-card,
+html body .cafe-world .cafe-activity-card{
+  color:#382748!important;
+}
+html body .cafe-world .cafe-mascot{
+  background:linear-gradient(135deg,#f7efff,#e8d9f7)!important;
+  border:1px solid #d8c2eb!important;
+}
+html body .cafe-world .cafe-room-card,
+html body .cafe-world .cafe-token-card,
+html body .cafe-world .cafe-level-card{
+  background:#f4ecfb!important;
+  border-color:#d8c2eb!important;
+}
+html body .cafe-world .cafe-room-list,
+html body .cafe-world .cafe-decor-list,
+html body .cafe-world .cafe-item-grid,
+html body .cafe-world .cafe-activity-grid{
+  min-width:0!important;
+}
+html body .cafe-world .cafe-room-option,
+html body .cafe-world .cafe-decor-option,
+html body .cafe-world .cafe-item,
+html body .cafe-world .cafe-activity-option,
+html body .cafe-world button{
+  color:#382748!important;
+  -webkit-text-fill-color:#382748!important;
+}
+html body .cafe-world button{
+  border-color:#d4c0e6!important;
+}
+html body .cafe-world .cafe-room-option,
+html body .cafe-world .cafe-decor-option,
+html body .cafe-world .cafe-item{
+  background:#f0e6fa!important;
+}
+html body .cafe-world button:disabled{
+  opacity:1!important;
+  color:#6b5b78!important;
+  -webkit-text-fill-color:#6b5b78!important;
+}
+html body .cafe-world .small,
+html body .cafe-world small,
+html body .cafe-world .hint{
+  color:#6b5b78!important;
+}
+@media(max-width:620px){
+  html body .modal-backdrop:not(.hidden){padding:8px 8px!important}
+  html body .modal-backdrop:not(.hidden) > .modal,
+  html body .modal-backdrop:not(.hidden) > .modal.playroom-modal{
+    width:100%!important;
+    max-width:480px!important;
+    max-height:calc(100vh - 16px)!important;
+    max-height:calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;
+    padding:14px!important;
+    border-radius:20px!important;
+  }
+  html body .modal-backdrop:not(.hidden) .game-panel{padding:12px!important;margin-top:12px!important}
+  html body .cafe-world .cafe-room-list{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  html body .cafe-world .cafe-decor-list,
+  html body .cafe-world .cafe-item-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  html body .cafe-world .cafe-room-option,
+  html body .cafe-world .cafe-decor-option,
+  html body .cafe-world .cafe-item{min-width:0!important;overflow-wrap:anywhere!important}
+}
+</style>
+
 </body>
 </html>
