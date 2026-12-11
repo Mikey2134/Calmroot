@@ -4008,5 +4008,113 @@ body[data-theme="light"] .footer a { text-decoration-color:#a58ac4 !important; }
 }
 </style>
 
+
+<style id="calmroot-v19-checkin-navigation-repair">
+/* v19: fix the two remaining visible issues from the phone screenshot:
+   the footer must scroll fully above the fixed dock, and inactive controls
+   must not inherit the old low-opacity treatment. */
+body[data-theme="light"] #journalPanel .linkbtn,
+body[data-theme="light"] #journalPanel #exportData,
+body[data-theme="light"] #journalPanel #deleteData {
+  color:#624282 !important;
+  -webkit-text-fill-color:#624282 !important;
+  text-decoration-color:#9676b6 !important;
+  opacity:1 !important;
+  filter:none !important;
+}
+body[data-theme="light"] #journalPanel #saveJournal:disabled,
+body[data-theme="light"] #journalPanel button:disabled {
+  background:#eee7f4 !important;
+  color:#776982 !important;
+  -webkit-text-fill-color:#776982 !important;
+  border:1px solid #ded2e9 !important;
+  opacity:1 !important;
+  cursor:not-allowed !important;
+}
+body[data-theme="light"] #journalPanel .journal-prompt,
+body[data-theme="light"] #journalPanel .field input,
+body[data-theme="light"] #journalPanel .field textarea {
+  color:#352d3d !important;
+  -webkit-text-fill-color:#352d3d !important;
+}
+@media (max-width:700px) {
+  /* The dock is fixed to the viewport, so create real scroll room after all
+     page content rather than stacking pseudo-element spacers. */
+  html, body { overflow-x:hidden !important; }
+  main.shell, .shell {
+    padding-bottom:calc(210px + env(safe-area-inset-bottom, 0px)) !important;
+    margin-bottom:0 !important;
+    overflow:visible !important;
+  }
+  main.shell::after, .shell::after, body::after {
+    content:none !important;
+    display:none !important;
+    height:0 !important;
+  }
+  main.shell > footer.footer,
+  main.shell > .footer,
+  main.shell footer.footer {
+    position:relative !important;
+    z-index:1 !important;
+    margin-bottom:24px !important;
+    padding-bottom:18px !important;
+    scroll-margin-bottom:calc(210px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  #appNav.app-nav {
+    position:fixed !important;
+    top:auto !important;
+    left:6px !important;
+    right:6px !important;
+    bottom:max(6px, env(safe-area-inset-bottom, 0px)) !important;
+    z-index:1000 !important;
+    display:grid !important;
+    grid-template-columns:repeat(6,minmax(0,1fr)) !important;
+    gap:3px !important;
+    padding:5px !important;
+    margin:0 !important;
+  }
+  #appNav.app-nav > button,
+  #appNav.app-nav > button span,
+  #appNav.app-nav > button .nav-icon {
+    opacity:1 !important;
+    filter:none !important;
+  }
+  #appNav.app-nav > button {
+    color:#e9def5 !important;
+    -webkit-text-fill-color:#e9def5 !important;
+    min-width:0 !important;
+    min-height:58px !important;
+    padding:5px 1px !important;
+    font-size:clamp(9px,2.6vw,11px) !important;
+    line-height:1.15 !important;
+  }
+  #appNav.app-nav > button > span:not(.nav-icon) {
+    color:#e9def5 !important;
+    -webkit-text-fill-color:#e9def5 !important;
+    opacity:1 !important;
+  }
+  #appNav.app-nav > button .nav-icon {
+    color:#e9def5 !important;
+    -webkit-text-fill-color:#e9def5 !important;
+    background:#4b3a5d !important;
+  }
+  #appNav.app-nav > button[aria-current="page"] {
+    background:#e4d1f8 !important;
+    color:#352442 !important;
+    -webkit-text-fill-color:#352442 !important;
+    border-color:#c7a6e8 !important;
+  }
+  #appNav.app-nav > button[aria-current="page"] > span:not(.nav-icon),
+  #appNav.app-nav > button[aria-current="page"] .nav-icon {
+    color:#352442 !important;
+    -webkit-text-fill-color:#352442 !important;
+  }
+  #cottageMossBuddy, .meow-widget, #meowWidget, .moss-widget, #mossWidget {
+    bottom:calc(92px + env(safe-area-inset-bottom, 0px)) !important;
+    z-index:29 !important;
+  }
+}
+</style>
+
 </body>
 </html>
