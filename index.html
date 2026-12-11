@@ -1008,32 +1008,91 @@ body:has(#authShell:not(.hidden)) .shell { padding-bottom: 24px !important; }
   </section>
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
   <script type="module">
-    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
-    import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged, setPersistence, browserLocalPersistence } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js';
-    import { getFirestore, doc, getDoc, setDoc, deleteField } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js';
-    const firebaseConfig = {
-      apiKey: 'AIzaSyBDnfNLSQrib5pSOTfHKnS1LCKvY_zFlxE',
-      authDomain: 'healthy-maaoo.firebaseapp.com',
-      projectId: 'healthy-maaoo',
-      storageBucket: 'healthy-maaoo.firebasestorage.app',
-      messagingSenderId: '936888106668',
-      appId: '1:936888106668:web:b820a520fc94a02eeb6909',
-      measurementId: 'G-0N0SHTCQEJ'
-    };
+    // Load Firebase inside the guarded block so CDN/network failures are shown in the UI.
+    const statusEl = document.getElementById('googleStatus');
+    const setAuthStatus = (message) => { if (statusEl) statusEl.textContent = message; };
     try {
-      const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getFirestore(app), provider=new GoogleAuthProvider();
-      await setPersistence(auth,browserLocalPersistence);
-      const userDoc=()=>{if(!auth.currentUser)throw new Error('Sign in first');return doc(db,'users',auth.currentUser.uid)};
-      window.calmrootCloud={get user(){return auth.currentUser},signIn:async()=>{try{const r=await signInWithPopup(auth,provider);return r.user}catch(err){const fallbackCodes=['auth/popup-blocked','auth/popup-closed-by-user','auth/operation-not-supported-in-this-environment','auth/cancelled-popup-request'];if(fallbackCodes.includes(err?.code)){await signInWithRedirect(auth,provider);return null}throw err}},signOut:()=>signOut(auth),
-        loadProfile:async()=>{const s=await getDoc(userDoc());return s.exists()?s.data().profile||null:null},
-        saveProfile:async profile=>setDoc(userDoc(),{profile,updatedAt:new Date().toISOString()},{merge:true}),
-        loadData:async()=>{const s=await getDoc(userDoc());return s.exists()?s.data().appData||null:null},
-        saveData:async appData=>setDoc(userDoc(),{appData,updatedAt:new Date().toISOString()},{merge:true}),
-        deleteData:async()=>setDoc(userDoc(),{appData:{moods:[],notes:[],routines:{},sanctuary:[]},updatedAt:new Date().toISOString()},{merge:true})};
-      onAuthStateChanged(auth,async user=>{if(user){try{const snap=await getDoc(userDoc());if(snap.exists()){const d=snap.data();if(d.profile)localStorage.setItem('calmroot-profile-v1',JSON.stringify({...d.profile,email:user.email||d.profile.email,mode:'firebase'}));if(d.appData)localStorage.setItem('calmroot-v1',JSON.stringify(d.appData));window.dispatchEvent(new CustomEvent('calmroot-cloud-data-loaded',{detail:{data:d.appData||null}}))}}catch(e){console.warn('CALMROOT cloud sync:',e)}}});
-      try { const redirectResult=await getRedirectResult(auth); if(redirectResult?.user) window.dispatchEvent(new CustomEvent('calmroot-google-redirect-result',{detail:{user:redirectResult.user}})); else if(auth.currentUser) window.dispatchEvent(new CustomEvent('calmroot-google-redirect-result',{detail:{user:auth.currentUser}})); } catch(redirectError) { window.dispatchEvent(new CustomEvent('calmroot-google-redirect-result',{detail:{error:redirectError}})); }
+      const [{ initializeApp }, authMod, storeMod] = await Promise.all([
+        import('https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js'),
+        import('https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js'),
+        import('https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js')
+      ]);
+      const { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged, setPersistence, browserLocalPersistence } = authMod;
+      const { getFirestore, doc, getDoc, setDoc } = storeMod;
+      const firebaseConfig = {
+        apiKey: 'AIzaSyBDnfNLSQrib5pSOTfHKnS1LCKvY_zFlxE',
+        authDomain: 'healthy-maaoo.firebaseapp.com',
+        projectId: 'healthy-maaoo',
+        storageBucket: 'healthy-maaoo.firebasestorage.app',
+        messagingSenderId: '936888106668',
+        appId: '1:936888106668:web:b820a520fc94a02eeb6909',
+        measurementId: 'G-0N0SHTCQEJ'
+      };
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const db = getFirestore(app);
+      const provider = new GoogleAuthProvider();
+      await setPersistence(auth, browserLocalPersistence);
+      const userDoc = () => {
+        if (!auth.currentUser) throw new Error('Sign in first');
+        return doc(db, 'users', auth.currentUser.uid);
+      };
+      const mobileOrInstalled = () => /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+        window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      window.calmrootCloud = {
+        get user() { return auth.currentUser; },
+        signIn: async () => {
+          // Redirect is more reliable than popups in mobile browsers and installed PWAs.
+          if (mobileOrInstalled()) {
+            await signInWithRedirect(auth, provider);
+            return null;
+          }
+          try {
+            const result = await signInWithPopup(auth, provider);
+            return result.user;
+          } catch (err) {
+            const fallbackCodes = ['auth/popup-blocked', 'auth/popup-closed-by-user', 'auth/operation-not-supported-in-this-environment', 'auth/cancelled-popup-request'];
+            if (fallbackCodes.includes(err?.code)) {
+              await signInWithRedirect(auth, provider);
+              return null;
+            }
+            throw err;
+          }
+        },
+        signOut: () => signOut(auth),
+        loadProfile: async () => { const snap = await getDoc(userDoc()); return snap.exists() ? snap.data().profile || null : null; },
+        saveProfile: async profile => setDoc(userDoc(), { profile, updatedAt: new Date().toISOString() }, { merge: true }),
+        loadData: async () => { const snap = await getDoc(userDoc()); return snap.exists() ? snap.data().appData || null : null; },
+        saveData: async appData => setDoc(userDoc(), { appData, updatedAt: new Date().toISOString() }, { merge: true }),
+        deleteData: async () => setDoc(userDoc(), { appData: { moods: [], notes: [], routines: {}, sanctuary: [] }, updatedAt: new Date().toISOString() }, { merge: true })
+      };
+      onAuthStateChanged(auth, async user => {
+        if (!user) return;
+        try {
+          const snap = await getDoc(userDoc());
+          if (snap.exists()) {
+            const data = snap.data();
+            if (data.profile) localStorage.setItem('calmroot-profile-v1', JSON.stringify({ ...data.profile, email: user.email || data.profile.email, mode: 'firebase' }));
+            if (data.appData) localStorage.setItem('calmroot-v1', JSON.stringify(data.appData));
+            window.dispatchEvent(new CustomEvent('calmroot-cloud-data-loaded', { detail: { data: data.appData || null } }));
+          }
+        } catch (error) { console.warn('CALMROOT cloud sync:', error); }
+      });
+      try {
+        const redirectResult = await getRedirectResult(auth);
+        if (redirectResult?.user) window.dispatchEvent(new CustomEvent('calmroot-google-redirect-result', { detail: { user: redirectResult.user } }));
+        else if (auth.currentUser) window.dispatchEvent(new CustomEvent('calmroot-google-redirect-result', { detail: { user: auth.currentUser } }));
+      } catch (redirectError) {
+        window.dispatchEvent(new CustomEvent('calmroot-google-redirect-result', { detail: { error: redirectError } }));
+      }
+      setAuthStatus(auth.currentUser ? 'You are securely signed in. Loading your CALMROOT profile…' : 'Secure Google sign-in is ready.');
       window.dispatchEvent(new Event('calmroot-cloud-ready'));
-    } catch (e) { console.error('CALMROOT Firebase setup failed:',e); const status=document.getElementById('googleStatus');if(status)status.textContent='Google sign-in could not initialize'+(e?.code?' ('+e.code+')':'')+'. Check your connection, then refresh and try again.'; }
+    } catch (error) {
+      console.error('CALMROOT Firebase setup failed:', error);
+      const code = error?.code ? ' (' + error.code + ')' : '';
+      setAuthStatus('Google sign-in could not initialize' + code + '. Check your internet connection, then refresh. If this continues, share this message with support.');
+      window.dispatchEvent(new CustomEvent('calmroot-cloud-init-error', { detail: { error } }));
+    }
   </script>
   <script>
     (()=>{
