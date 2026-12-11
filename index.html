@@ -1229,6 +1229,288 @@ button { touch-action: manipulation; }
 }
 </style>
 
+
+<style id="calmroot-mobile-design-system-v3">
+/* CALMROOT mobile-first design system: consistent surfaces, type, spacing and layering */
+:root {
+  --cr-bg: #f6f3fa;
+  --cr-surface: #ffffff;
+  --cr-surface-soft: #f0ebf8;
+  --cr-text: #292438;
+  --cr-muted: #655f73;
+  --cr-border: #e4dced;
+  --cr-accent: #7655ad;
+  --cr-accent-strong: #5e3d91;
+  --cr-accent-soft: #eee5fb;
+  --cr-shadow: 0 8px 24px rgba(46, 31, 68, .08);
+  --cr-radius: 22px;
+}
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  background: var(--cr-bg);
+  color: var(--cr-text);
+  line-height: 1.55;
+  letter-spacing: .005em;
+}
+body[data-theme="dark"], html[data-theme="dark"] body,
+body.theme-dark, html.dark body {
+  --cr-bg: #171520;
+  --cr-surface: #211e2c;
+  --cr-surface-soft: #2a2538;
+  --cr-text: #f5f0fc;
+  --cr-muted: #c4bbd2;
+  --cr-border: #42384f;
+  --cr-accent: #c9b2f5;
+  --cr-accent-strong: #e2d5ff;
+  --cr-accent-soft: #362c49;
+  --cr-shadow: 0 10px 28px rgba(0, 0, 0, .24);
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme="system"] body, body[data-theme="system"] {
+    --cr-bg: #171520; --cr-surface: #211e2c; --cr-surface-soft: #2a2538;
+    --cr-text: #f5f0fc; --cr-muted: #c4bbd2; --cr-border: #42384f;
+    --cr-accent: #c9b2f5; --cr-accent-strong: #e2d5ff; --cr-accent-soft: #362c49;
+    --cr-shadow: 0 10px 28px rgba(0,0,0,.24);
+  }
+}
+button, input, select, textarea { font: inherit; }
+button { touch-action: manipulation; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--cr-accent); outline-offset: 3px;
+}
+.shell, main, .app-shell {
+  max-width: 1080px;
+  margin-inline: auto;
+}
+.shell { padding-inline: clamp(14px, 3.8vw, 28px); }
+.app-header {
+  gap: 12px;
+  padding: 14px 0;
+}
+.app-header .brand { font-size: 1.08rem; font-weight: 800; letter-spacing: .06em; }
+.app-nav {
+  border: 1px solid var(--cr-border) !important;
+  border-radius: 20px !important;
+  padding: 7px !important;
+  gap: 5px !important;
+  background: var(--cr-surface) !important;
+  box-shadow: var(--cr-shadow) !important;
+}
+.app-nav > button {
+  min-width: 0 !important;
+  min-height: 62px !important;
+  border-radius: 15px !important;
+  padding: 8px 5px !important;
+  gap: 4px !important;
+  color: var(--cr-muted) !important;
+  font-size: 12px !important;
+  font-weight: 650 !important;
+  line-height: 1.2 !important;
+}
+.app-nav > button .nav-icon {
+  width: 28px !important; height: 28px !important;
+  min-width: 28px !important; min-height: 28px !important;
+  font-size: 22px !important; line-height: 1 !important;
+  display: grid !important; place-items: center !important;
+}
+.app-nav > button[aria-current="page"] {
+  background: var(--cr-accent-soft) !important;
+  color: var(--cr-accent-strong) !important;
+  box-shadow: inset 0 0 0 1px var(--cr-border) !important;
+}
+.app-welcome, .path-welcome, #pathWelcome {
+  border-radius: 28px !important;
+  padding: clamp(20px, 4vw, 32px) !important;
+  margin-block: 18px 26px !important;
+  background: linear-gradient(135deg, var(--cr-surface), var(--cr-surface-soft)) !important;
+  border: 1px solid var(--cr-border) !important;
+  box-shadow: var(--cr-shadow) !important;
+}
+.app-welcome h1, .app-welcome h2, #pathWelcome h2 {
+  font-size: clamp(1.45rem, 4.7vw, 2.1rem) !important;
+  line-height: 1.18 !important;
+  letter-spacing: -.025em !important;
+  margin: 5px 0 10px !important;
+  color: var(--cr-text) !important;
+}
+.app-welcome p, #pathWelcome p {
+  color: var(--cr-muted) !important;
+  font-size: 1rem !important;
+  line-height: 1.6 !important;
+  max-width: 58ch;
+}
+.section-head {
+  display: flex; align-items: end; justify-content: space-between;
+  gap: 12px; margin: 28px 0 14px !important;
+}
+.section-head h2 { color: var(--cr-text) !important; font-size: clamp(1.2rem, 3.8vw, 1.5rem) !important; line-height: 1.25 !important; margin: 0 0 5px !important; letter-spacing: -.02em; }
+.section-head p { color: var(--cr-muted) !important; font-size: .95rem !important; line-height: 1.5 !important; margin: 0 !important; }
+.grid, .wide-grid, .age-activities {
+  gap: 14px !important;
+  align-items: stretch !important;
+}
+.grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+.card, .help-now-card, .wide-grid > *, .age-activities > *, .age-lab,
+#moodPanel, .routine-card, .panel {
+  min-width: 0;
+  border-radius: var(--cr-radius) !important;
+  border: 1px solid var(--cr-border) !important;
+  background: var(--cr-surface) !important;
+  box-shadow: var(--cr-shadow) !important;
+  color: var(--cr-text) !important;
+}
+.grid > .card, .grid > .help-now-card {
+  height: 100%;
+  min-height: 230px;
+  padding: clamp(16px, 3.4vw, 22px) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 10px !important;
+}
+.card-icon, .help-now-mark {
+  flex: 0 0 auto;
+  width: 46px !important; height: 46px !important;
+  min-width: 46px !important; min-height: 46px !important;
+  display: grid !important; place-items: center !important;
+  border-radius: 16px !important;
+  background: var(--cr-accent-soft) !important;
+  color: var(--cr-accent-strong) !important;
+  font-size: 24px !important;
+  margin: 0 0 2px !important;
+}
+.card h3, .help-now-copy h2, .panel-title {
+  color: var(--cr-text) !important;
+  font-size: 1.08rem !important;
+  font-weight: 750 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -.012em;
+  margin: 0 !important;
+  overflow-wrap: anywhere;
+}
+.card p, .help-now-copy p:not(.eyebrow), .hint {
+  color: var(--cr-muted) !important;
+  font-size: .94rem !important;
+  line-height: 1.55 !important;
+  margin: 0 !important;
+  overflow-wrap: anywhere;
+}
+.card .btn, .help-now-card .help-now-open {
+  width: 100% !important;
+  min-height: 48px !important;
+  margin-top: auto !important;
+  padding: 12px 14px !important;
+  border-radius: 14px !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  text-align: center !important;
+  line-height: 1.3 !important;
+  font-size: .94rem !important;
+  font-weight: 700 !important;
+}
+.btn.primary, .help-now-open {
+  background: var(--cr-accent) !important;
+  border-color: transparent !important;
+  color: #fff !important;
+}
+body[data-theme="dark"] .btn.primary, body[data-theme="dark"] .help-now-open,
+html[data-theme="dark"] .btn.primary, html[data-theme="dark"] .help-now-open {
+  color: #21172e !important;
+}
+.help-now-card {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
+  padding: clamp(16px, 3.4vw, 22px) !important;
+  min-height: 230px;
+  margin: 0 !important;
+}
+.help-now-copy { min-width: 0 !important; width: 100% !important; display: flex !important; flex-direction: column !important; gap: 8px !important; }
+.help-now-copy .eyebrow { color: var(--cr-accent-strong) !important; font-size: .72rem !important; letter-spacing: .12em !important; line-height: 1.3 !important; margin: 0 !important; }
+.help-now-open { margin-top: auto !important; }
+.wide-grid > *, #moodPanel { padding: clamp(16px, 3.5vw, 24px) !important; }
+input, select, textarea, .field, .input-wrap {
+  max-width: 100%;
+}
+input:not([type="checkbox"]):not([type="radio"]), select, textarea {
+  min-height: 46px;
+  border-radius: 14px !important;
+  font-size: 16px !important;
+}
+textarea { min-height: 100px; }
+dialog, [role="dialog"], .modal, .modal-content, .dialog, .sheet, .help-now-dialog {
+  max-width: min(560px, calc(100vw - 28px));
+}
+[role="dialog"], .modal, .dialog, .sheet {
+  border-radius: 24px !important;
+}
+body.modal-open #appNav, body:has([role="dialog"]:not([hidden])) #appNav {
+  z-index: 5 !important;
+}
+#appNav { z-index: 20 !important; }
+#helpNowDialog, dialog, [role="dialog"] {
+  z-index: 1000 !important;
+}
+@media (max-width: 700px) {
+  .shell { padding-inline: 14px !important; }
+  .app-header { align-items: center !important; }
+  .app-header > div:last-child { gap: 6px !important; }
+  .app-header .pill { min-height: 40px; padding: 8px 10px !important; font-size: 12px !important; }
+  .app-nav {
+    position: fixed !important;
+    left: 10px !important; right: 10px !important;
+    bottom: calc(8px + env(safe-area-inset-bottom)) !important;
+    width: auto !important;
+    display: grid !important;
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    gap: 3px !important;
+    padding: 6px 5px !important;
+    border-radius: 22px !important;
+    z-index: 30 !important;
+  }
+  .app-nav > button {
+    min-height: 62px !important;
+    padding: 7px 1px !important;
+    font-size: clamp(9px, 2.65vw, 11px) !important;
+    gap: 4px !important;
+    border-radius: 15px !important;
+    overflow: visible !important;
+  }
+  .app-nav > button .nav-icon {
+    width: 26px !important; height: 26px !important;
+    min-width: 26px !important; min-height: 26px !important;
+    font-size: 21px !important;
+  }
+  .shell { padding-bottom: calc(100px + env(safe-area-inset-bottom)) !important; }
+  .app-welcome, #pathWelcome { margin-block: 12px 22px !important; padding: 20px !important; border-radius: 24px !important; }
+  .section-head { margin-top: 24px !important; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; }
+  .grid > .card, .grid > .help-now-card { min-height: 245px; padding: 15px !important; border-radius: 20px !important; gap: 9px !important; }
+  .card h3, .help-now-copy h2 { font-size: 1rem !important; }
+  .card p, .help-now-copy p:not(.eyebrow) { font-size: .88rem !important; line-height: 1.48 !important; }
+  .card .btn, .help-now-open { font-size: .88rem !important; min-height: 46px !important; padding: 10px !important; }
+  .card-icon, .help-now-mark { width: 40px !important; height: 40px !important; min-width: 40px !important; min-height: 40px !important; border-radius: 14px !important; font-size: 21px !important; }
+  .wide-grid { grid-template-columns: 1fr !important; }
+  .moods { gap: 8px !important; }
+  .mood { min-height: 70px; }
+  .app-welcome h2, #pathWelcome h2 { font-size: 1.55rem !important; }
+}
+@media (max-width: 370px) {
+  .shell { padding-inline: 11px !important; }
+  .grid { grid-template-columns: 1fr !important; }
+  .grid > .card, .grid > .help-now-card { min-height: 0; }
+  .app-nav { left: 6px !important; right: 6px !important; }
+  .app-nav > button { font-size: 9px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+</style>
+
 </head>
 <body>
 
