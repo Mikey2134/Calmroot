@@ -3501,5 +3501,32 @@ body[data-theme="light"][data-current-page="reflect"] .calendar-day.today {
   body { scroll-padding-bottom: calc(184px + env(safe-area-inset-bottom)); }
 }
 </style>
+
+<style id="calmroot-mobile-nav-overlap-hard-fix-v12">
+/* v12: add a real document-level scroll runway after the app shell. This works even if
+   app-level padding rules are overridden by other responsive styles. */
+@media (max-width: 700px) {
+  html, body { min-height: 100%; overflow-x: clip; }
+  body::after {
+    content: "";
+    display: block;
+    height: calc(240px + env(safe-area-inset-bottom, 0px));
+    width: 100%;
+    pointer-events: none;
+  }
+  main.shell {
+    padding-bottom: calc(250px + env(safe-area-inset-bottom, 0px)) !important;
+    overflow: visible !important;
+  }
+  main.shell > footer.footer {
+    margin-bottom: 24px !important;
+    padding-bottom: 12px !important;
+  }
+  #appNav.app-nav {
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+</style>
+
 </body>
 </html>
