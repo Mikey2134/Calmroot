@@ -317,6 +317,111 @@
       body[data-theme="system"] :where(input,textarea,select,option){background:#1d1a24!important;color:#f4eff8!important;border-color:#51485d!important;color-scheme:dark}
     }
 
+
+
+    /* Final targeted dark-theme repair for Your Personal Path and age activity lab */
+    body[data-theme="dark"] #ageExperience,
+    body[data-theme="dark"] #ageActivityLab,
+    body[data-theme="dark"] #ageActivities,
+    body[data-theme="dark"] #ageExperience .age-lab,
+    body[data-theme="dark"] #ageActivityLab .teen-prompt,
+    body[data-theme="dark"] #ageActivityLab .teen-extra,
+    body[data-theme="dark"] #ageActivityLab .age-lab-result,
+    body[data-theme="dark"] #ageActivityLab .teen-result,
+    body[data-theme="dark"] #ageActivityLab .teen-result p,
+    body[data-theme="dark"] #ageActivityLab .teen-result strong,
+    body[data-theme="dark"] #ageActivityLab .teen-quest-top,
+    body[data-theme="dark"] #ageActivityLab .teen-step,
+    body[data-theme="dark"] #ageActivityLab .teen-quest-tag {
+      background-color:#292431!important;
+      background-image:none!important;
+      color:#f4eff8!important;
+      border-color:#494052!important;
+      box-shadow:none!important;
+    }
+    body[data-theme="dark"] #ageActivityLab .teen-step,
+    body[data-theme="dark"] #ageActivityLab .teen-quest-tag {
+      background:#342d3d!important;
+      color:#e5d5ff!important;
+    }
+    body[data-theme="dark"] #ageActivityLab p,
+    body[data-theme="dark"] #ageActivityLab small,
+    body[data-theme="dark"] #ageActivityLab label,
+    body[data-theme="dark"] #ageActivityLab .small,
+    body[data-theme="dark"] #ageExperience p,
+    body[data-theme="dark"] #ageActivities small {
+      color:#c9c0d2!important;
+    }
+    body[data-theme="dark"] #ageActivityLab button,
+    body[data-theme="dark"] #ageActivities button,
+    body[data-theme="dark"] #ageActivityLab .btn.secondary,
+    body[data-theme="dark"] #ageActivityLab .age-lab-options button {
+      background:#302b38!important;
+      color:#f6f0fb!important;
+      border:1px solid #51465c!important;
+      box-shadow:none!important;
+    }
+    body[data-theme="dark"] #ageActivityLab button[aria-pressed="true"],
+    body[data-theme="dark"] #ageActivities button[aria-pressed="true"] {
+      background:#453650!important;
+      color:#fff8ff!important;
+      border-color:#c5a9ee!important;
+      box-shadow:0 0 0 1px #c5a9ee inset!important;
+    }
+    body[data-theme="dark"] #ageActivityLab .btn.primary {
+      background:#c5a9ee!important;
+      color:#211a2a!important;
+      border-color:#c5a9ee!important;
+    }
+    body[data-theme="dark"] #ageActivityLab input,
+    body[data-theme="dark"] #ageActivityLab textarea,
+    body[data-theme="dark"] #ageActivityLab select {
+      background:#1d1a23!important;
+      color:#f6f0fb!important;
+      border:1px solid #51465c!important;
+      color-scheme:dark!important;
+    }
+    body[data-theme="dark"] #ageActivityLab input::placeholder,
+    body[data-theme="dark"] #ageActivityLab textarea::placeholder {
+      color:#b8adbf!important;opacity:1!important;
+    }
+    body[data-theme="dark"] #ageActivityLab .age-lab-result:empty,
+    body[data-theme="dark"] #ageActivityLab .teen-result:empty,
+    body[data-theme="dark"] #ageActivityLab .teen-extra:empty,
+    body[data-theme="dark"] #ageActivityLab .teen-prompt:empty {
+      display:none!important;
+    }
+    body[data-theme="dark"][data-accent="sage"] #ageActivityLab .btn.primary {background:#b6d9c0!important;color:#17241b!important}
+    body[data-theme="dark"][data-accent="ocean"] #ageActivityLab .btn.primary {background:#a8dce8!important;color:#15262b!important}
+    @media(prefers-color-scheme:dark){
+      body[data-theme="system"] #ageExperience,
+      body[data-theme="system"] #ageActivityLab,
+      body[data-theme="system"] #ageActivities,
+      body[data-theme="system"] #ageExperience .age-lab,
+      body[data-theme="system"] #ageActivityLab .teen-prompt,
+      body[data-theme="system"] #ageActivityLab .teen-extra,
+      body[data-theme="system"] #ageActivityLab .age-lab-result,
+      body[data-theme="system"] #ageActivityLab .teen-result,
+      body[data-theme="system"] #ageActivityLab .teen-result p,
+      body[data-theme="system"] #ageActivityLab .teen-result strong,
+      body[data-theme="system"] #ageActivityLab .teen-step,
+      body[data-theme="system"] #ageActivityLab .teen-quest-tag {background:#292431!important;background-image:none!important;color:#f4eff8!important;border-color:#494052!important;box-shadow:none!important}
+      body[data-theme="system"] #ageActivityLab p,
+      body[data-theme="system"] #ageActivityLab small,
+      body[data-theme="system"] #ageActivityLab label,
+      body[data-theme="system"] #ageActivityLab .small,
+      body[data-theme="system"] #ageExperience p,
+      body[data-theme="system"] #ageActivities small {color:#c9c0d2!important}
+      body[data-theme="system"] #ageActivityLab button,
+      body[data-theme="system"] #ageActivities button {background:#302b38!important;color:#f6f0fb!important;border:1px solid #51465c!important;box-shadow:none!important}
+      body[data-theme="system"] #ageActivityLab button[aria-pressed="true"],
+      body[data-theme="system"] #ageActivities button[aria-pressed="true"] {background:#453650!important;color:#fff8ff!important;border-color:#c5a9ee!important}
+      body[data-theme="system"] #ageActivityLab .btn.primary {background:#c5a9ee!important;color:#211a2a!important}
+      body[data-theme="system"] #ageActivityLab input,
+      body[data-theme="system"] #ageActivityLab textarea,
+      body[data-theme="system"] #ageActivityLab select {background:#1d1a23!important;color:#f6f0fb!important;border:1px solid #51465c!important;color-scheme:dark!important}
+    }
+
   </style>
 </head>
 <body>
