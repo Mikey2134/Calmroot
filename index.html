@@ -1760,8 +1760,7 @@ body.modal-open #appNav, body:has([role="dialog"]:not([hidden])) #appNav {
     <section id="settingsPage" aria-labelledby="settingsTitle">
       <div class="app-page-title"><div><div class="eyebrow">MAKE THIS SPACE YOURS</div><h2 id="settingsTitle">Settings</h2><p>Personalise how CALMROOT looks and manage your own data.</p></div></div>
       <div class="settings-grid">
-        <article class="settings-card"><h3>Appearance</h3><p>Choose a gentle accent palette. This preference stays on this device.</p>
-          <div class="field"><label for="settingAccent">Colour theme</label><select id="settingAccent"><option value="lavender">Lavender dusk</option><option value="ocean">Quiet ocean</option></select></div>
+        <article class="settings-card"><h3>Appearance</h3><p>Adjust the display and readability to suit you.</p>
           <div class="field"><label for="settingThemeMode">Display mode</label><select id="settingThemeMode"><option value="light">Light theme</option><option value="dark">Dark theme</option><option value="system">Use device setting</option></select><p class="small">Choose a light, dark, or device-matched appearance.</p></div>
           <div class="field"><label for="settingTextSize">Text size</label><select id="settingTextSize"><option value="normal">Standard</option><option value="large">Comfortable</option></select></div>
           <label class="setting-toggle"><input id="settingReduceMotion" type="checkbox"><span><strong>Reduce motion</strong><br><span class="small">Reduce transitions and animations where possible.</span></span></label>
@@ -1798,6 +1797,7 @@ body.modal-open #appNav, body:has([role="dialog"]:not([hidden])) #appNav {
         <button class="game-choice" type="button" data-game="cafe"><span class="game-emoji">🐱</span><strong>Tidy the Cat Café</strong><small>Help a sleepy kitten sort toys, snacks, and cosy things into the right places.</small></button>
         <button class="game-choice" type="button" data-game="match"><span class="game-emoji">🌙</span><strong>Moonlight Match</strong><small>Find matching pairs in a gentle memory game.</small></button>
         <button class="game-choice" type="button" data-game="stars"><span class="game-emoji">✨</span><strong>Catch the Calm</strong><small>Tap glowing stars and collect a little night sky.</small></button>
+        <button class="game-choice" type="button" data-game="puzzle"><span class="game-emoji">🧩</span><strong>Little Lavender Puzzle</strong><small>Slide the tiles into order, one gentle move at a time.</small></button>
       </div>
       <div id="gameStage" class="hidden"></div>
       <div class="modal-actions"><button class="btn secondary closePlayroom" type="button">Back to CALMROOT</button></div>
@@ -1996,6 +1996,41 @@ body.modal-open #appNav, body:has([role="dialog"]:not([hidden])) #appNav {
         function renderServe(){roundCompleted=false;const tier=getCafeTier();const treats=shuffle([{emoji:'🐟',name:'fish'},{emoji:'🥛',name:'milk'},{emoji:'🍪',name:'biscuit'},{emoji:'🍤',name:'shrimp'},{emoji:'🐠',name:'tuna'},{emoji:'🦐',name:'prawn'},{emoji:'🧁',name:'cupcake'}]);const sequenceLength=tier.serveCount;let serveSequence=shuffle(treats).slice(0,sequenceLength),serveIndex=0;area.innerHTML=`${tierBanner()}<div class="cafe-order-card"><div class="cafe-big-emoji">😺</div><strong>Miso’s little order</strong><p>Tap “Show my order”, remember the treats, then serve them in sequence.</p><div id="servePreview" class="cafe-order-sequence">${Array(sequenceLength).fill('❔').join('　')}</div><button class="btn secondary" id="showOrder" type="button">Show my order</button></div><p class="cafe-help" id="serveMessage" aria-live="polite">Ready when you are.</p><div class="cafe-items" id="serveChoices"></div><div class="cafe-progress"><span id="serveProgressBar"></span></div><div class="game-topline"><span>${sequenceLength} treats to remember</span><span class="small">Level ${tier.level}</span></div><div class="cafe-action-row"><button class="btn secondary" id="newServeOrder" type="button">New order</button></div>`;const preview=$('servePreview'),message=$('serveMessage'),choices=$('serveChoices');function drawChoices(){choices.innerHTML='';treats.forEach(t=>{const b=document.createElement('button');b.type='button';b.className='cafe-item';b.innerHTML=`${t.emoji}<span>${t.name}</span>`;b.addEventListener('click',()=>{if(serveIndex>=sequenceLength)return;if(t.name===serveSequence[serveIndex].name){b.classList.add('sorted');b.disabled=true;serveIndex++;$('serveProgressBar').style.width=(serveIndex/sequenceLength*100)+'%';message.textContent=serveIndex===sequenceLength?'Mrrrow! You remembered the whole order! 🐾':'Correct! What comes next?';if(serveIndex===sequenceLength){preview.textContent=serveSequence.map(x=>x.emoji).join('  ');choices.querySelectorAll('button').forEach(x=>x.disabled=true);completeCafeRound('serve')}}else{message.textContent='Miso gives a tiny hint: try another treat. You can do this.';b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),350)}});choices.appendChild(b)})}function showOrder(){preview.textContent=serveSequence.map(x=>x.emoji).join('  ');message.textContent='Take a moment to remember, then tap the treats in that order.';setTimeout(()=>{if(preview.isConnected&&serveIndex===0)preview.textContent=Array(sequenceLength).fill('❔').join('　')},tier.level>=3?1800:2500)}$('showOrder').addEventListener('click',showOrder);$('newServeOrder').addEventListener('click',renderServe);drawChoices()}
         function renderOrder(){roundCompleted=false;const tier=getCafeTier();const toyPool=[{emoji:'🧸',name:'Tiny teddy',size:1},{emoji:'🐭',name:'Little mouse',size:2},{emoji:'🧶',name:'Yarn ball',size:3},{emoji:'🪀',name:'Small yo-yo',size:4},{emoji:'🪁',name:'Kite',size:5},{emoji:'🛋️',name:'Big cushion',size:6},{emoji:'🧺',name:'Huge basket',size:7}];const orderCount=tier.orderCount;let orderItems=shuffle(toyPool.slice(0,orderCount));let orderSelected=[];area.innerHTML=`${tierBanner()}<p class="cafe-help" id="orderMessage" aria-live="polite">Put the café toys in order from smallest to biggest. Tap them in the right order.</p><div class="cafe-items" id="orderChoices"></div><div class="cafe-order-card"><strong>Your size order · ${orderCount} toys</strong><div class="cafe-order-sequence" id="orderSlots">${Array(orderCount).fill('⬜').join('　')}</div></div><div class="cafe-action-row"><button class="btn secondary" id="undoOrder" type="button">Undo last</button><button class="btn secondary" id="newOrderRound" type="button">Shuffle toys</button></div><div id="orderDone" class="cafe-complete hidden"><div style="font-size:2.4rem">🎉🐈</div><h4>Perfectly ordered!</h4><p class="small">Miso loves a neat little toy shelf.</p><button class="btn primary" id="orderAgain" type="button">Play again</button></div>`;const choices=$('orderChoices'),slots=$('orderSlots'),message=$('orderMessage');function draw(){choices.innerHTML='';orderItems.forEach(item=>{const b=document.createElement('button');b.type='button';b.className='cafe-item'+(orderSelected.includes(item)?' sorted':'');b.disabled=orderSelected.includes(item);b.innerHTML=`${item.emoji}<span>${item.name}</span>`;b.addEventListener('click',()=>{if(item.size===orderSelected.length+1){orderSelected.push(item);message.textContent=orderSelected.length===orderCount?'Every toy is in order!':orderSelected.length>=4?'Great focus—keep finding the next-smallest toy.':['Nice choice!','That’s the next size.','You’re getting it!'][Math.min(orderSelected.length-1,2)];slots.textContent=orderSelected.map(x=>x.emoji).join('  ')+'　'.repeat(orderCount-orderSelected.length);b.classList.add('sorted');b.disabled=true;if(orderSelected.length===orderCount){$('orderDone').classList.remove('hidden');completeCafeRound('order')}}else{message.textContent='Look for the next-smallest toy. You can try again.';b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),350)}});choices.appendChild(b)})}function restart(){orderItems=shuffle(toyPool.slice(0,orderCount));orderSelected=[];roundCompleted=false;$('orderDone').classList.add('hidden');message.textContent='Put the toys in order from smallest to biggest.';slots.textContent=Array(orderCount).fill('⬜').join('　');draw()}$('undoOrder').addEventListener('click',()=>{if(orderSelected.length){orderSelected.pop();roundCompleted=false;$('orderDone').classList.add('hidden');slots.textContent=orderSelected.map(x=>x.emoji).join('  ')+'　'.repeat(orderCount-orderSelected.length);message.textContent='Last toy removed. Choose the next smallest.';draw()}});$('newOrderRound').addEventListener('click',restart);$('orderAgain').addEventListener('click',restart);draw()}
         a.querySelectorAll('[data-cafe-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.cafeMode)));renderRoomWorld();setMode('tidy');
+      } if(which==='puzzle'){
+        prepareGame('Little Lavender Puzzle','Slide the numbered tiles into order. Tap a tile beside the empty space to move it. There is no timer.');
+        const a=$('activeGame');
+        a.innerHTML='<div class="puzzle-wrap"><div class="game-topline"><span class="game-status" id="puzzleStatus" aria-live="polite">Put the tiles in order from 1 to 8.</span><span class="game-status" id="puzzleMoves">Moves: 0</span></div><div class="puzzle-board" id="puzzleBoard" aria-label="Sliding number puzzle"></div><div class="puzzle-actions"><button class="btn secondary" id="shufflePuzzle" type="button">Shuffle again</button><button class="btn secondary" id="resetPuzzle" type="button">Start over</button></div></div>';
+        const board=$('puzzleBoard');let tiles=[],moves=0,finished=false;
+        function solved(){return tiles.every((v,i)=>v===(i===8?0:i+1))}
+        function drawPuzzle(){
+          board.innerHTML='';
+          tiles.forEach((value,index)=>{
+            const tile=document.createElement('button');tile.type='button';tile.className='puzzle-tile'+(value===0?' puzzle-empty':'');
+            tile.textContent=value===0?'':String(value);tile.setAttribute('aria-label',value===0?'Empty space':'Tile '+value);
+            tile.disabled=value===0||finished;
+            tile.addEventListener('click',()=>{
+              if(finished||value===0)return;
+              const blank=tiles.indexOf(0), adjacent=(Math.abs(Math.floor(index/3)-Math.floor(blank/3))+Math.abs(index%3-blank%3))===1;
+              if(!adjacent)return;
+              [tiles[index],tiles[blank]]=[tiles[blank],tiles[index]];moves++;$('puzzleMoves').textContent='Moves: '+moves;
+              if(solved()){finished=true;$('puzzleStatus').textContent='Puzzle complete. Nicely done—take a calm breath.'}
+              drawPuzzle();
+            });
+            board.appendChild(tile);
+          });
+        }
+        function shufflePuzzle(){
+          tiles=[1,2,3,4,5,6,7,8,0];let blank=8,previous=-1;
+          for(let step=0;step<100;step++){
+            const choices=[];
+            [blank-3,blank+3,blank%3?blank-1:-1,blank%3<2?blank+1:-1].forEach(n=>{if(n>=0&&n<9&&n!==previous)choices.push(n)});
+            const next=choices[Math.floor(Math.random()*choices.length)];
+            [tiles[blank],tiles[next]]=[tiles[next],tiles[blank]];previous=blank;blank=next;
+          }
+          moves=0;finished=false;$('puzzleMoves').textContent='Moves: 0';$('puzzleStatus').textContent='Put the tiles in order from 1 to 8.';drawPuzzle();
+        }
+        function resetPuzzle(){tiles=[1,2,3,4,5,6,7,8,0];moves=0;finished=false;$('puzzleMoves').textContent='Moves: 0';$('puzzleStatus').textContent='Board reset. Move a tile next to the empty space.';drawPuzzle()}
+        $('shufflePuzzle').addEventListener('click',shufflePuzzle);$('resetPuzzle').addEventListener('click',resetPuzzle);shufflePuzzle();
       } if(which==='match'){prepareGame('Moonlight Match','Turn over two tiles at a time and find all six pairs. Take your time.');const symbols=['🌙','⭐','🌿','☁️','🌼','🍄'];memoryDeck=[...symbols,...symbols].sort(()=>Math.random()-.5);memoryOpen=[];memoryMatched=0;let locked=false;const a=$('activeGame');a.innerHTML='<div class="game-topline"><span class="game-status" id="matchStatus">Find all 6 pairs</span><button class="btn secondary" id="restartMatch" type="button">Restart</button></div><div class="game-board" id="memoryBoard"></div>';function renderBoard(){const board=$('memoryBoard');board.innerHTML='';memoryDeck.forEach((sym,i)=>{const tile=document.createElement('button');tile.className='memory-tile';tile.type='button';tile.textContent=(memoryMatched&(1<<i))||memoryOpen.includes(i)?sym:'✦';tile.setAttribute('aria-label',(memoryMatched&(1<<i))||memoryOpen.includes(i)?sym:'Hidden tile');tile.disabled=Boolean(memoryMatched&(1<<i))||memoryOpen.includes(i)||locked;tile.addEventListener('click',()=>{if(locked||memoryOpen.length===2)return;memoryOpen.push(i);renderBoard();if(memoryOpen.length===2){const [x,y]=memoryOpen;if(memoryDeck[x]===memoryDeck[y]){memoryMatched|=(1<<x)|(1<<y);memoryOpen=[];$('matchStatus').textContent='A pair found. Nice!';renderBoard();if(memoryMatched===((1<<memoryDeck.length)-1))$('matchStatus').textContent='All pairs found. Lovely work.'}else{locked=true;$('matchStatus').textContent='Not a pair. Try another two.';setTimeout(()=>{memoryOpen=[];locked=false;renderBoard()},700)}}});board.appendChild(tile)})}function resetMatch(){memoryDeck=[...symbols,...symbols].sort(()=>Math.random()-.5);memoryOpen=[];memoryMatched=0;locked=false;$('matchStatus').textContent='Find all 6 pairs';renderBoard()}$('restartMatch').addEventListener('click',resetMatch);renderBoard()}
       if(which==='stars'){starCount=0;starSeconds=15;prepareGame('Catch the Calm','Tap the glowing stars as they appear. You have 15 seconds, but there is no high score to beat.');const a=$('activeGame');a.innerHTML='<div class="game-topline"><span class="game-status" id="starStatus">Stars collected: 0</span><span class="game-status" id="starClock">15 seconds</span></div><div class="star-field" id="starField" aria-label="Star catching play area"></div><button class="btn primary" id="startStars" type="button">Start collecting</button><p class="game-status" id="starMessage">Ready when you are.</p>';function spawnStar(){const field=$('starField');if(!field||starSeconds<=0)return;field.innerHTML='';const star=document.createElement('button');star.type='button';star.className='star-target';star.textContent=['✨','⭐','🌟'][Math.floor(Math.random()*3)];star.style.left=(10+Math.random()*80)+'%';star.style.top=(15+Math.random()*70)+'%';star.setAttribute('aria-label','Collect star');star.addEventListener('click',()=>{starCount++;$('starStatus').textContent='Stars collected: '+starCount;$('starMessage').textContent=['A little sparkle for you.','One moment at a time.','You found another.'][starCount%3];spawnStar()});field.appendChild(star)}$('startStars').addEventListener('click',()=>{stopPlayTimers();starCount=0;starSeconds=15;$('starStatus').textContent='Stars collected: 0';$('starClock').textContent='15 seconds';$('starMessage').textContent='Go at your own pace.';$('startStars').disabled=true;spawnStar();starTicker=setInterval(()=>{starSeconds--;$('starClock').textContent=starSeconds+' seconds';if(starSeconds<=0){stopPlayTimers();$('starField').innerHTML='';$('starMessage').textContent='You collected '+starCount+' '+(starCount===1?'star':'stars')+'. Thanks for taking a little break.';$('startStars').disabled=false;$('startStars').textContent='Play again'}},1000)});}
       }
@@ -2541,25 +2576,24 @@ body.modal-open #appNav, body:has([role="dialog"]:not([hidden])) #appNav {
   $('saveGrowth')?.addEventListener('click',()=>showPage('space',false));
   // Appearance preferences are stored locally and applied consistently across the app.
   const PREF_KEY='calmroot-preferences-v1';
-  const accent=$('settingAccent'), themeMode=$('settingThemeMode'), textSize=$('settingTextSize'), reduceMotion=$('settingReduceMotion');
+  const themeMode=$('settingThemeMode'), textSize=$('settingTextSize'), reduceMotion=$('settingReduceMotion');
   function readPrefs(){try{return JSON.parse(localStorage.getItem(PREF_KEY)||'{}')}catch(e){return {}}}
   function applyPrefs(persist=false){
-    const prefs={accent:['lavender','ocean'].includes(accent?.value)?accent.value:'lavender',theme:['light','dark','system'].includes(themeMode?.value)?themeMode.value:'light',textSize:textSize?.value==='large'?'large':'normal',reduceMotion:!!reduceMotion?.checked};
+    const prefs={accent:'lavender',theme:['light','dark','system'].includes(themeMode?.value)?themeMode.value:'light',textSize:textSize?.value==='large'?'large':'normal',reduceMotion:!!reduceMotion?.checked};
     document.body.dataset.accent=prefs.accent;document.body.dataset.theme=prefs.theme;document.body.dataset.textSize=prefs.textSize;
     document.documentElement.style.colorScheme=prefs.theme==='dark'?'dark':prefs.theme==='light'?'light':'light dark';
     document.body.classList.toggle('reduce-motion',prefs.reduceMotion);
     document.body.style.fontSize=prefs.textSize==='large'?'17px':'16px';
     document.documentElement.style.setProperty('--app-font-scale',prefs.textSize==='large'?'1.04':'1');
-    const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=prefs.theme==='dark'?'#15191b':prefs.accent==='ocean'?'#f0f7fa':'#f7f3fc';
+    const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=prefs.theme==='dark'?'#15191b':'#f7f3fc';
     if(persist){try{localStorage.setItem(PREF_KEY,JSON.stringify(prefs));if($('settingsAppearanceStatus'))$('settingsAppearanceStatus').textContent='Your appearance preferences are saved on this device.'}catch(e){if($('settingsAppearanceStatus'))$('settingsAppearanceStatus').textContent='Could not save preferences in this browser.'}}
   }
   const savedPrefs=readPrefs();
-  if(accent)accent.value=['lavender','ocean'].includes(savedPrefs.accent)?savedPrefs.accent:'lavender';
   if(themeMode)themeMode.value=['light','dark','system'].includes(savedPrefs.theme)?savedPrefs.theme:'light';
   if(textSize)textSize.value=savedPrefs.textSize==='large'?'large':'normal';
   if(reduceMotion)reduceMotion.checked=!!savedPrefs.reduceMotion;
   applyPrefs(false);
-  [accent,themeMode,textSize,reduceMotion].forEach(el=>el?.addEventListener('change',()=>applyPrefs(true)));
+  [themeMode,textSize,reduceMotion].forEach(el=>el?.addEventListener('change',()=>applyPrefs(true)));
   $('settingsEditProfile')?.addEventListener('click',()=>{showPage('home',false);$('editProfileBtn')?.click()});
   $('settingsPrivacy')?.addEventListener('click',()=>{$('privacyBtn')?.click()});
   $('settingsSync')?.addEventListener('click',()=>{$('syncAccountBtn')?.click()});
@@ -4699,6 +4733,19 @@ button, input, textarea, select { max-width: 100%; }
   html { scroll-behavior: auto !important; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+</style>
+
+
+<style id="calmroot-v30-puzzle-and-settings">
+  .puzzle-wrap{margin-top:12px}
+  .puzzle-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:min(100%,360px);margin:16px auto}
+  .puzzle-tile{aspect-ratio:1;min-width:0;border:1px solid #d8c3ec;border-radius:14px;background:linear-gradient(145deg,#f5edfc,#e8d9f7);color:#39264b;font-size:clamp(1.2rem,6vw,2rem);font-weight:750;box-shadow:0 2px 7px rgba(57,38,75,.09);touch-action:manipulation}
+  .puzzle-tile:not(:disabled){cursor:pointer}
+  .puzzle-tile:focus-visible{outline:3px solid #a77bd2;outline-offset:2px}
+  .puzzle-tile.puzzle-empty{background:rgba(224,211,239,.34);border:1px dashed #cdb5e3;box-shadow:none}
+  .puzzle-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .puzzle-actions .btn{min-height:42px}
+  @media(max-width:620px){.puzzle-board{gap:7px;width:min(100%,320px)}.puzzle-tile{border-radius:12px}.puzzle-actions .btn{flex:1;min-width:0}}
 </style>
 
 </body>
