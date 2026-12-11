@@ -3357,5 +3357,40 @@ section.grid[aria-label="Wellbeing tools"] > .help-now-card .help-now-copy h2 {
   outline-offset: 2px !important;
 }
 </style>
+
+<style id="calmroot-navigation-remove-green-v9">
+/* Replace the green tint on the navigation tab surfaces with coordinated lavender-plum tones. */
+#appNav.app-nav > button {
+  background: rgba(118, 82, 167, .10) !important;
+  color: #E9DDF8 !important;
+  border: 1px solid rgba(205, 176, 245, .12) !important;
+}
+#appNav.app-nav > button .nav-icon {
+  color: #D8C1F5 !important;
+  background: rgba(184, 145, 231, .16) !important;
+  border-color: rgba(205, 176, 245, .22) !important;
+}
+#appNav.app-nav > button[aria-current="page"] {
+  background: linear-gradient(145deg, rgba(205,176,245,.34), rgba(154,116,199,.28)) !important;
+  color: #F7F0FF !important;
+  border-color: rgba(205,176,245,.42) !important;
+}
+#appNav.app-nav > button[aria-current="page"] .nav-icon {
+  color: #69458F !important;
+  background: rgba(255,255,255,.68) !important;
+  border-color: rgba(105,69,143,.22) !important;
+}
+body[data-theme="light"] #appNav.app-nav > button,
+html[data-theme="light"] #appNav.app-nav > button {
+  background: rgba(184,145,231,.12) !important;
+  color: #59416F !important;
+}
+body[data-theme="light"] #appNav.app-nav > button[aria-current="page"],
+html[data-theme="light"] #appNav.app-nav > button[aria-current="page"] {
+  background: linear-gradient(145deg, #E9DDF8, #DCC8F2) !important;
+  color: #51356F !important;
+}
+</style>
+
 </body>
 </html>
