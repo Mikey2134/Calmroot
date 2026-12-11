@@ -625,6 +625,76 @@ body[data-theme="dark"] .app-nav button[aria-current="page"] {
   .account-danger-zone { margin-top:10px; }
 }
 
+
+
+/* Focused repair: Moss companion controls were retaining pale light-theme styles in dark mode. */
+body[data-theme="dark"] .cat-companion .moss-bond-pill,
+body[data-theme="dark"] .cat-companion .moss-reward,
+body[data-theme="dark"] .cat-companion .moss-room-items button,
+body[data-theme="dark"] .cat-companion .moss-room-items button[aria-pressed="true"],
+body[data-theme="dark"] .cat-companion .moss-actions .btn.secondary,
+body[data-theme="system"] .cat-companion .moss-bond-pill,
+body[data-theme="system"] .cat-companion .moss-reward,
+body[data-theme="system"] .cat-companion .moss-room-items button,
+body[data-theme="system"] .cat-companion .moss-room-items button[aria-pressed="true"],
+body[data-theme="system"] .cat-companion .moss-actions .btn.secondary {
+  background: #302b39 !important;
+  background-image: none !important;
+  color: #f0eaf6 !important;
+  border-color: #51465d !important;
+  box-shadow: none !important;
+}
+body[data-theme="dark"] .cat-companion .moss-reward,
+body[data-theme="system"] .cat-companion .moss-reward {
+  border-style: solid !important;
+  color: #e2d8eb !important;
+}
+body[data-theme="dark"] .cat-companion .moss-room-items button[aria-pressed="true"],
+body[data-theme="system"] .cat-companion .moss-room-items button[aria-pressed="true"] {
+  background: #3b3248 !important;
+  border-color: #a78bc9 !important;
+  color: #f7f0ff !important;
+}
+body[data-theme="dark"] .cat-companion .moss-actions .btn.primary,
+body[data-theme="system"] .cat-companion .moss-actions .btn.primary {
+  background: #d0b5f4 !important;
+  color: #271d32 !important;
+  border: 1px solid #d0b5f4 !important;
+}
+body[data-theme="dark"] .cat-companion .moss-actions .btn.secondary:hover,
+body[data-theme="dark"] .cat-companion .moss-room-items button:hover,
+body[data-theme="system"] .cat-companion .moss-actions .btn.secondary:hover,
+body[data-theme="system"] .cat-companion .moss-room-items button:hover {
+  background: #40364d !important;
+  border-color: #88749e !important;
+}
+body[data-theme="dark"] .cat-companion .cat-avatar,
+body[data-theme="system"] .cat-companion .cat-avatar {
+  background: #303a34 !important;
+  color: #f5f0f8 !important;
+  border: 1px solid #51465d !important;
+  box-shadow: none !important;
+}
+body[data-theme="dark"] .cat-companion .share-note,
+body[data-theme="system"] .cat-companion .share-note {
+  color: #c8bdcf !important;
+}
+@media (prefers-color-scheme: dark) {
+  body[data-theme="system"] .cat-companion .moss-bond-pill,
+  body[data-theme="system"] .cat-companion .moss-reward,
+  body[data-theme="system"] .cat-companion .moss-room-items button,
+  body[data-theme="system"] .cat-companion .moss-actions .btn.secondary {
+    background: #302b39 !important;
+    color: #f0eaf6 !important;
+    border-color: #51465d !important;
+  }
+  body[data-theme="system"] .cat-companion .moss-room-items button[aria-pressed="true"] {
+    background: #3b3248 !important;
+    color: #f7f0ff !important;
+    border-color: #a78bc9 !important;
+  }
+}
+
 </style>
 </head>
 <body>
