@@ -1061,6 +1061,31 @@ body.help-now-open{overflow:hidden!important;touch-action:none}
   }
 </style>
 
+
+<style id="calmroot-navigation-readable-labels-v2">
+  /* Final navigation readability override: keep six tabs legible even on narrow phones. */
+  @media (max-width: 700px), (max-device-width: 760px), (pointer:coarse) and (max-width: 900px) {
+    #appNav.app-nav { min-height: 98px !important; padding: 7px !important; gap: 3px !important; }
+    #appNav.app-nav > button {
+      min-height: 80px !important; padding: 7px 1px !important; gap: 5px !important;
+      font-size: clamp(11px, 3.15vw, 13px) !important; font-weight: 700 !important;
+      line-height: 1.15 !important; letter-spacing: 0 !important;
+      overflow-wrap: normal !important; word-break: normal !important;
+    }
+    #appNav.app-nav > button .nav-icon {
+      width: 33px !important; height: 33px !important; min-width: 33px !important;
+      min-height: 33px !important; flex-basis: 33px !important; font-size: 1.25rem !important;
+    }
+    .shell { padding-bottom: calc(158px + env(safe-area-inset-bottom)) !important; }
+  }
+  @media (max-width: 370px), (max-device-width: 370px) {
+    #appNav.app-nav { min-height: 94px !important; padding: 5px !important; gap: 1px !important; }
+    #appNav.app-nav > button { min-height: 82px !important; font-size: 10px !important; padding: 6px 0 !important; gap: 5px !important; }
+    #appNav.app-nav > button .nav-icon { width: 30px !important; height: 30px !important; min-width: 30px !important; min-height: 30px !important; flex-basis: 30px !important; }
+    .shell { padding-bottom: calc(154px + env(safe-area-inset-bottom)) !important; }
+  }
+</style>
+
 </head>
 <body>
 
