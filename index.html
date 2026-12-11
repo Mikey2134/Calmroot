@@ -3292,5 +3292,45 @@ section.grid[aria-label="Wellbeing tools"] > .help-now-card .help-now-open {
 })();
 </script>
 
+
+<style id="calmroot-consistency-fix-v7">
+/* Make every Choose what you need icon use the same lavender treatment. */
+section.grid[aria-label="Wellbeing tools"] > .card .card-icon,
+section.grid[aria-label="Wellbeing tools"] > .help-now-card .help-now-mark {
+  background: var(--cottage-lilac) !important;
+  background-image: none !important;
+  color: var(--cottage-purple-dark) !important;
+  border: 1px solid var(--cottage-line) !important;
+  box-shadow: none !important;
+}
+/* Match the urgent-support title to the other card headings. */
+section.grid[aria-label="Wellbeing tools"] > .help-now-card .help-now-copy h2 {
+  font-family: inherit !important;
+  font-size: .95rem !important;
+  font-weight: 800 !important;
+  line-height: 1.35 !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+  color: var(--cottage-ink) !important;
+}
+/* Lift Meow higher and keep it to the right, clear of all bottom-nav tabs. */
+#cottageMossBuddy {
+  left: auto !important;
+  right: 12px !important;
+  bottom: calc(170px + env(safe-area-inset-bottom)) !important;
+  z-index: 29 !important;
+}
+@media (max-width: 700px) {
+  #cottageMossBuddy {
+    left: auto !important;
+    right: 12px !important;
+    bottom: calc(170px + env(safe-area-inset-bottom)) !important;
+  }
+}
+@media (max-width: 370px) {
+  #cottageMossBuddy { right: 8px !important; bottom: calc(170px + env(safe-area-inset-bottom)) !important; }
+}
+</style>
+
 </body>
 </html>
