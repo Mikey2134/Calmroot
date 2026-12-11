@@ -4402,5 +4402,57 @@ body[data-theme="light"] #aboutBtn:focus-visible {
 }
 </style>
 
+
+<style id="calmroot-v24-light-navigation-hard-override">
+/* v24: hard override for Light mode only. This is intentionally the final
+   stylesheet block so older v18/v22 navigation rules cannot win the cascade. */
+body[data-theme="light"] #appNav,
+body[data-theme="light"] nav#appNav.app-nav {
+  background: #eee0fa !important;
+  background-color: #eee0fa !important;
+  background-image: none !important;
+  border: 2px solid #b99bd8 !important;
+  box-shadow: 0 8px 24px rgba(71,48,91,.20) !important;
+  opacity: 1 !important; filter: none !important;
+  color: #39264b !important; -webkit-text-fill-color: #39264b !important;
+}
+body[data-theme="light"] #appNav > button,
+body[data-theme="light"] nav#appNav.app-nav > button {
+  background: transparent !important; background-color: transparent !important;
+  background-image: none !important; color: #39264b !important;
+  -webkit-text-fill-color: #39264b !important; border: 1px solid transparent !important;
+  box-shadow: none !important; opacity: 1 !important; filter: none !important;
+}
+body[data-theme="light"] #appNav > button *,
+body[data-theme="light"] nav#appNav.app-nav > button * {
+  color: #39264b !important; -webkit-text-fill-color: #39264b !important;
+  opacity: 1 !important; text-shadow: none !important; filter: none !important;
+}
+body[data-theme="light"] #appNav > button .nav-icon,
+body[data-theme="light"] nav#appNav.app-nav > button .nav-icon {
+  background: #e2cef5 !important; background-color: #e2cef5 !important;
+  color: #49345d !important; -webkit-text-fill-color: #49345d !important;
+  border: 1px solid #c9addf !important; opacity: 1 !important;
+}
+body[data-theme="light"] #appNav > button[aria-current="page"],
+body[data-theme="light"] nav#appNav.app-nav > button[aria-current="page"] {
+  background: #c8a7e8 !important; background-color: #c8a7e8 !important;
+  color: #30203f !important; -webkit-text-fill-color: #30203f !important;
+  border: 1px solid #9d72c6 !important;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.55) !important;
+}
+body[data-theme="light"] #appNav > button[aria-current="page"] *,
+body[data-theme="light"] nav#appNav.app-nav > button[aria-current="page"] * {
+  color: #30203f !important; -webkit-text-fill-color: #30203f !important; opacity: 1 !important;
+}
+body[data-theme="light"] #appNav > button[aria-current="page"] .nav-icon,
+body[data-theme="light"] nav#appNav.app-nav > button[aria-current="page"] .nav-icon {
+  background: #f8f1ff !important; background-color: #f8f1ff !important;
+  color: #39264b !important; -webkit-text-fill-color: #39264b !important;
+  border-color: #b99bd8 !important;
+}
+/* Leave explicit Dark mode untouched. Device-matched mode follows its own OS rules. */
+</style>
+
 </body>
 </html>
