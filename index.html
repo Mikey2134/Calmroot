@@ -3484,5 +3484,22 @@ body[data-theme="light"][data-current-page="reflect"] .calendar-day.today {
 }
 </style>
 
+
+<style id="calmroot-mobile-bottom-nav-clearance-v11">
+/* Reserve enough scroll space so the fixed mobile navigation never covers the footer or last controls. */
+@media (max-width: 620px) {
+  .shell {
+    padding-bottom: calc(176px + env(safe-area-inset-bottom)) !important;
+  }
+  body { scroll-padding-bottom: calc(176px + env(safe-area-inset-bottom)); }
+  #appNav.app-nav {
+    bottom: max(8px, env(safe-area-inset-bottom)) !important;
+  }
+}
+@media (max-width: 360px) {
+  .shell { padding-bottom: calc(184px + env(safe-area-inset-bottom)) !important; }
+  body { scroll-padding-bottom: calc(184px + env(safe-area-inset-bottom)); }
+}
+</style>
 </body>
 </html>
