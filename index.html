@@ -766,6 +766,46 @@ body[data-theme="system"] .cat-companion .share-note {
   @media(prefers-reduced-motion:reduce) { .moss-hero-gif { animation:none !important; } }
 </style>
 
+
+<style id="calmroot-navigation-finish-fix">
+  /* Keep the app navigation behind the full-screen sign-in/profile overlay.
+     The fixed bottom bar should only appear once the user enters the app. */
+  #authShell { z-index: 1000 !important; }
+  #appNav { z-index: 100 !important; }
+  @media (max-width: 620px) {
+    #appNav {
+      left: 8px !important; right: 8px !important;
+      bottom: max(7px, env(safe-area-inset-bottom)) !important;
+      padding: 5px !important; gap: 3px !important;
+      grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+      border-radius: 18px !important;
+      background: rgba(36, 31, 45, .97) !important;
+      border: 1px solid #51465f !important;
+      box-shadow: 0 8px 26px rgba(0,0,0,.32) !important;
+      backdrop-filter: blur(18px);
+    }
+    #appNav button {
+      min-width: 0 !important; min-height: 53px !important;
+      padding: 4px 1px !important; gap: 3px !important;
+      font-size: clamp(9px, 2.5vw, 11px) !important;
+      line-height: 1.1 !important; white-space: normal !important;
+      border-radius: 12px !important;
+    }
+    #appNav button .nav-icon {
+      width: 24px !important; height: 24px !important;
+      flex: 0 0 24px !important; border-radius: 8px !important;
+    }
+    #appNav button[aria-current="page"] {
+      background: #4b3b5d !important; color: #fff8ff !important;
+      border: 1px solid #806a98 !important;
+      box-shadow: inset 0 0 0 1px rgba(216,195,244,.18) !important;
+    }
+    #appNav button[aria-current="page"] .nav-icon {
+      background: #d8c3f4 !important; color: #2a2034 !important;
+    }
+  }
+</style>
+
 </head>
 <body>
 
