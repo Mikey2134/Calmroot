@@ -858,6 +858,97 @@ body.help-now-open{overflow:hidden!important;touch-action:none}
   @media (prefers-reduced-motion:reduce) { .modal-backdrop { -webkit-backdrop-filter:none; backdrop-filter:none; } }
 </style>
 
+
+<style id="calmroot-help-now-contrast-repair-v2">
+/* Keep the Help Right Now sheet readable even when global light-theme/modal rules leak in. */
+#helpNowDialog.help-now-backdrop {
+  background: rgba(12, 9, 18, .78) !important;
+  backdrop-filter: blur(9px) !important;
+  -webkit-backdrop-filter: blur(9px) !important;
+}
+#helpNowDialog .help-now-dialog {
+  background: #292332 !important;
+  color: #f7f1fb !important;
+  border: 1px solid #51465e !important;
+  box-shadow: 0 24px 80px rgba(0,0,0,.42) !important;
+  color-scheme: dark;
+}
+#helpNowDialog .help-now-dialog :is(h2,h3,p,label,strong,span,small,li) {
+  color: #f2ebf7 !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+#helpNowDialog .help-now-dialog .eyebrow {
+  color: #cbb5e6 !important;
+  letter-spacing: .13em !important;
+}
+#helpNowDialog .help-now-dialog .help-now-intro,
+#helpNowDialog .help-now-dialog .help-now-foot,
+#helpNowDialog .help-now-dialog .help-now-toast {
+  color: #d3c9dc !important;
+}
+#helpNowDialog .help-now-dialog .help-now-close {
+  background: #373040 !important;
+  color: #fff9ff !important;
+  border-color: #665773 !important;
+  -webkit-text-fill-color: #fff9ff !important;
+}
+#helpNowDialog .help-now-dialog .help-now-option {
+  background: #342d3d !important;
+  color: #f5eff9 !important;
+  border: 1px solid #51465e !important;
+  -webkit-text-fill-color: #f5eff9 !important;
+  box-shadow: none !important;
+}
+#helpNowDialog .help-now-dialog .help-now-option[aria-pressed="true"] {
+  background: #dfc9f8 !important;
+  border-color: #dfc9f8 !important;
+  color: #2b2035 !important;
+  -webkit-text-fill-color: #2b2035 !important;
+}
+#helpNowDialog .help-now-dialog .help-now-result {
+  background: #303b34 !important;
+  border-color: #5a7764 !important;
+  color: #f4f8f4 !important;
+}
+#helpNowDialog .help-now-dialog .help-now-result :is(h3,p) {
+  color: #f4f8f4 !important;
+  -webkit-text-fill-color: #f4f8f4 !important;
+}
+#helpNowDialog .help-now-dialog .help-now-action {
+  background: #393241 !important;
+  color: #f8f2fb !important;
+  border-color: #665773 !important;
+  -webkit-text-fill-color: #f8f2fb !important;
+}
+#helpNowDialog .help-now-dialog .help-now-action.primary {
+  background: #d7baf4 !important;
+  color: #2b2035 !important;
+  border-color: #d7baf4 !important;
+  -webkit-text-fill-color: #2b2035 !important;
+}
+#helpNowDialog .help-now-dialog .help-now-safety {
+  background: #40302f !important;
+  border-color: #77534c !important;
+  color: #f7e8e2 !important;
+}
+#helpNowDialog .help-now-dialog .help-now-safety :is(strong,a) {
+  color: #fff3ed !important;
+  -webkit-text-fill-color: #fff3ed !important;
+}
+#helpNowDialog .help-now-dialog button { opacity: 1 !important; }
+#helpNowDialog .help-now-dialog button:focus-visible {
+  outline: 3px solid #ead7ff !important;
+  outline-offset: 3px !important;
+}
+@media (max-width: 480px) {
+  #helpNowDialog.help-now-backdrop { align-items: center !important; padding: 12px !important; padding-top: max(12px, env(safe-area-inset-top)) !important; padding-bottom: max(12px, env(safe-area-inset-bottom)) !important; }
+  #helpNowDialog .help-now-dialog { width: 100% !important; max-width: 440px !important; max-height: calc(100dvh - 24px) !important; overflow-y: auto !important; border-radius: 23px !important; padding: 19px 16px !important; }
+  #helpNowDialog .help-now-options { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
+  #helpNowDialog .help-now-option { min-height: 58px !important; font-size: .9rem !important; }
+}
+</style>
+
 </head>
 <body>
 
