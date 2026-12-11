@@ -4,7 +4,7 @@
   <meta name="google-site-verification" content="xGjYJKbHb10SUV3MdPcuyLxdwvguf-JOzfkWK7I_sq0" />
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#211d29">
+  <meta name="theme-color" content="#211b28">
   <meta name="description" content="CALMROOT is a gentle, private toolkit for breathing, grounding, and reflecting. It is not a medical service.">
   <title>CALMROOT — a softer moment</title>
   <link rel="manifest" href="manifest.webmanifest">
@@ -3748,6 +3748,163 @@ body[data-theme="light"] .footer strong {color:#352e40!important}
   main.shell > footer.footer {margin-bottom:calc(120px + env(safe-area-inset-bottom, 0px)) !important;padding-bottom:28px !important;position:relative !important;z-index:1 !important}
   #appNav.app-nav {position:fixed !important;bottom:calc(8px + env(safe-area-inset-bottom, 0px)) !important;z-index:1000 !important}
   .meow-widget, #meowWidget, .moss-widget, #mossWidget {bottom:calc(94px + env(safe-area-inset-bottom, 0px)) !important}
+}
+</style>
+
+
+
+<style id="calmroot-final-repair-v17">
+/* CALMROOT v17 — unified lavender palette, consistent Settings controls, and a single mobile safe-area layout. */
+:root {
+  color-scheme: dark;
+  --bg:#1b1821;
+  --surface:#282431;
+  --ink:#f2edf8;
+  --muted:#c1b6ce;
+  --line:#494151;
+  --sage:#393144;
+  --sage2:#57476b;
+  --green:#c7acef;
+  --green-dark:#e5d5ff;
+  --peach:#3b2c3b;
+  --focus:#ddc7ff;
+  --shadow:0 12px 34px rgba(0,0,0,.24);
+}
+body, body[data-accent], body[data-theme="dark"], body[data-theme="system"] {
+  --green:#c7acef !important;
+  --green-dark:#e5d5ff !important;
+  --sage:#393144 !important;
+  --sage2:#57476b !important;
+  --focus:#ddc7ff !important;
+}
+body[data-accent="sage"], body[data-accent="ocean"] {
+  --bg:#1b1821 !important; --surface:#282431 !important;
+  --ink:#f2edf8 !important; --muted:#c1b6ce !important;
+  --line:#494151 !important; --sage:#393144 !important;
+  --sage2:#57476b !important; --green:#c7acef !important;
+  --green-dark:#e5d5ff !important; --focus:#ddc7ff !important;
+}
+body[data-theme="dark"], body[data-theme="system"] {
+  --bg:#1b1821 !important; --surface:#282431 !important;
+  --line:#494151 !important;
+}
+body {
+  background:radial-gradient(ellipse at 8% 0%,#30253b 0,transparent 42%),
+             radial-gradient(ellipse at 100% 12%,#282132 0,transparent 38%),var(--bg) !important;
+  color:var(--ink);
+}
+/* Remove legacy green-tinted component fills without flattening the distinct card layouts. */
+.settings-card, .card, .rough-card, .rituals-card, .routine-card,
+.growth-card, .age-experience, .age-lab, .music-panel {
+  border-color:var(--line) !important;
+}
+.settings-card, .settings-grid .settings-card {
+  background:var(--surface) !important;
+  color:var(--ink) !important;
+}
+.settings-card p, .settings-status, .settings-card .small,
+.settings-card label, .settings-card .field label { color:var(--muted) !important; }
+.settings-card input:not([type="checkbox"]),
+.settings-card select, .settings-card textarea {
+  background:#211d29 !important; color:var(--ink) !important;
+  border:1px solid #51465e !important; color-scheme:dark;
+}
+.settings-card .btn.secondary, .settings-actions .btn.secondary,
+body .btn.secondary, body button.secondary {
+  background:#30283a !important;
+  color:#f0e7ff !important;
+  border:1px solid #514363 !important;
+  box-shadow:none !important;
+}
+.settings-card .btn.secondary:hover, body .btn.secondary:hover {
+  background:#3a2f49 !important; border-color:#8b70b2 !important;
+}
+body .btn.primary, body .primary, body .nextstep-main {
+  background:linear-gradient(135deg,#ddc8fa,#b99ae4) !important;
+  border-color:#b99ae4 !important; color:#2c2038 !important;
+}
+.app-nav, #appNav.app-nav {
+  background:rgba(39,31,49,.97) !important;
+  border:1px solid #514363 !important;
+  box-shadow:0 10px 30px rgba(0,0,0,.32) !important;
+  backdrop-filter:blur(18px);
+}
+.app-nav button, #appNav.app-nav > button {
+  color:#d1c5df !important;
+  min-width:0 !important;
+}
+.app-nav button .nav-icon, #appNav.app-nav > button .nav-icon {
+  background:#352b42 !important; color:#e0d1f4 !important;
+}
+.app-nav button[aria-current="page"], #appNav.app-nav > button[aria-current="page"] {
+  background:#49375d !important; color:#fff7ff !important;
+  border-color:#80649f !important; box-shadow:inset 0 0 0 1px #80649f !important;
+}
+.app-nav button:hover, #appNav.app-nav > button:hover {
+  background:#382d46 !important; color:#fff7ff !important;
+}
+.footer, .footer span { color:var(--muted) !important; border-color:var(--line) !important; }
+.footer strong { color:var(--ink) !important; }
+.linkbtn, a { text-decoration-color:#b99ae4; }
+.linkbtn { color:#ddc8fa !important; }
+input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color:#b99ae4 !important; }
+/* Retire the Sage Garden visuals even if old saved data or a legacy selector survives. */
+.garden-hero, .garden-stat, .garden-plant, .growth-tag,
+.cafe-world, .cafe-room-art, .cafe-wallet, .cafe-accessory,
+.cafe-room-choice, .cafe-decor-choice, .cafe-station, .cafe-mode,
+.cafe-complete, .cafe-order-card {
+  border-color:#514363 !important;
+}
+.garden-hero, .garden-stat, .growth-tag {
+  background:#30283a !important; color:#eee5fa !important;
+}
+.garden-stat strong, .growth-tag { color:#e5d5ff !important; }
+/* Mobile: one fixed navigation bar, a measured content runway, and no stacked spacer hacks. */
+@media (max-width:700px) {
+  html, body { min-height:100%; overflow-x:hidden; }
+  body::after { content:none !important; display:none !important; height:0 !important; }
+  main.shell, .shell {
+    padding-bottom:calc(124px + env(safe-area-inset-bottom, 0px)) !important;
+    margin-bottom:0 !important; overflow:visible !important;
+  }
+  main.shell::after, .shell::after { content:none !important; display:none !important; height:0 !important; }
+  main.shell > footer.footer, main.shell > .footer, main.shell footer.footer {
+    display:grid !important; position:relative !important; z-index:1 !important;
+    margin-bottom:12px !important; padding-bottom:12px !important;
+    scroll-margin-bottom:calc(112px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  #appNav.app-nav {
+    position:fixed !important; left:8px !important; right:8px !important;
+    top:auto !important; bottom:max(6px, env(safe-area-inset-bottom, 0px)) !important;
+    z-index:1000 !important; display:grid !important;
+    grid-template-columns:repeat(6,minmax(0,1fr)) !important;
+    gap:3px !important; padding:5px !important; margin:0 !important;
+    min-height:0 !important; border-radius:19px !important;
+  }
+  #appNav.app-nav > button {
+    display:flex !important; flex-direction:column !important; align-items:center !important;
+    justify-content:center !important; min-width:0 !important; min-height:58px !important;
+    height:auto !important; padding:5px 1px !important; gap:3px !important;
+    white-space:normal !important; line-height:1.1 !important;
+    font-size:clamp(9px,2.5vw,11px) !important; letter-spacing:0 !important;
+    border-radius:13px !important; overflow-wrap:anywhere !important;
+  }
+  #appNav.app-nav > button .nav-icon {
+    width:26px !important; height:26px !important; min-width:26px !important;
+    min-height:26px !important; flex:0 0 26px !important; font-size:19px !important;
+  }
+  #cottageMossBuddy {
+    left:auto !important; right:10px !important;
+    bottom:calc(88px + env(safe-area-inset-bottom, 0px)) !important;
+    z-index:29 !important;
+  }
+}
+@media (max-width:360px) {
+  #appNav.app-nav { left:5px !important; right:5px !important; gap:2px !important; padding:4px !important; }
+  #appNav.app-nav > button { font-size:8px !important; }
+}
+@media (prefers-reduced-motion:reduce) {
+  *, *::before, *::after { scroll-behavior:auto !important; animation:none !important; transition:none !important; }
 }
 </style>
 
