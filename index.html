@@ -214,6 +214,7 @@
     </header>
     <nav class="app-nav" aria-label="Main navigation" id="appNav">
       <button type="button" data-page-target="home" aria-current="page"><span class="nav-icon" aria-hidden="true">⌂</span><span>Home</span></button>
+      <button type="button" data-page-target="path"><span class="nav-icon" aria-hidden="true">🧭</span><span>Your Path</span></button>
       <button type="button" data-page-target="reflect"><span class="nav-icon" aria-hidden="true">♡</span><span>Check-in</span></button>
       <button type="button" data-page-target="routine"><span class="nav-icon" aria-hidden="true">☀</span><span>Routines</span></button>
       <button type="button" data-page-target="space"><span class="nav-icon" aria-hidden="true">🐾</span><span>My space</span></button>
@@ -233,6 +234,10 @@
       <div class="hero-art moss-hero" aria-label="Moss the sleepy cat, here to keep you company"><div class="moss-halo"><span class="moss-stars">✦　·　✧</span><span class="moss-cat" aria-hidden="true">🐈</span><span class="moss-sparkle">✿</span></div><div class="sun-label">one purr at a time</div></div>
     </section>
 
+    <section class="app-welcome" id="pathWelcome" aria-label="Your Personal Path introduction">
+      <div><div class="eyebrow">YOUR PERSONAL PATH</div><h2>Your pace. Your season. Your next small step.</h2><p>Choose an activity that fits your stage of life and what you need today. This is a guide, not a test—skip anything that does not feel right.</p></div>
+      <div class="welcome-date" aria-hidden="true"><div>WITH MOSS</div><strong>🐾</strong></div>
+    </section>
     <section class="age-experience" id="ageExperience" data-age="general" aria-labelledby="ageExperienceTitle">
       <div class="age-experience-head"><div><div class="eyebrow" id="ageExperienceEyebrow">YOUR PERSONAL PATH</div><h2 id="ageExperienceTitle">A calm space that fits your stage of life</h2><p id="ageExperienceDescription">Choose a small activity that suits you today. You can change your age range or skip personalization at any time.</p></div><span class="age-path-badge" id="ageExperienceBadge">Personalized gently</span></div>
       <div class="age-activities" id="ageActivities" aria-live="polite"></div>
@@ -792,13 +797,14 @@
   const $ = (id)=>document.getElementById(id);
   const nav=document.getElementById('appNav');
   if(!nav) return;
-  const pages={home:[],reflect:[],routine:[],space:[],settings:[]};
+  const pages={home:[],path:[],reflect:[],routine:[],space:[],settings:[]};
   const add=(page,el)=>{if(el){el.dataset.appPage=page;el.classList.add('app-page');pages[page].push(el)}};
   const shell=document.querySelector('.shell');
   const directHeads=[...shell.querySelectorAll(':scope > .section-head')];
   add('home',$('appWelcome'));
   add('home',shell.querySelector('.hero'));
-  add('home',$('ageExperience'));
+  add('path',$('pathWelcome'));
+  add('path',$('ageExperience'));
   if(directHeads[0]) add('home',directHeads[0]);
   add('home',shell.querySelector('.grid'));
   if(directHeads[1]) add('reflect',directHeads[1]);
