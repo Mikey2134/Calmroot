@@ -180,6 +180,22 @@
     body.reduce-motion *,body.reduce-motion *::before,body.reduce-motion *::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
     @media(max-width:680px){.settings-grid{grid-template-columns:1fr}.settings-card{padding:17px}}
 
+
+    /* Appearance preferences: palettes and dark mode are applied app-wide. */
+    body[data-accent="sage"]{--bg:#fbf7f0;--surface:#fffdf9;--ink:#403a3a;--muted:#837978;--sage:#e4eee2;--sage2:#cbdcc7;--green:#66866c;--green-dark:#4e6b55;--peach:#f6e5dc;--line:#eee3da;--focus:#b17a70;--shadow:0 12px 34px rgba(109,83,74,.08)}
+    body[data-accent="lavender"]{--bg:#f7f3fc;--surface:#fffaff;--ink:#352e40;--muted:#766c82;--sage:#e9e0f5;--sage2:#d4c4e9;--green:#8267a7;--green-dark:#60477f;--peach:#f4e5f0;--line:#e7ddef;--focus:#9b78bf;--shadow:0 12px 34px rgba(86,63,116,.09)}
+    body[data-accent="ocean"]{--bg:#f0f7fa;--surface:#fbfeff;--ink:#293a43;--muted:#687d87;--sage:#dceef2;--sage2:#bddde5;--green:#4f8495;--green-dark:#356575;--peach:#e2f0f3;--line:#d9e8ed;--focus:#4d8da5;--shadow:0 12px 34px rgba(48,91,107,.09)}
+    body[data-accent="lavender"] .hero{background:linear-gradient(135deg,#eee5f8,#faf3fb,#e7eefa);border-color:var(--line)}body[data-accent="ocean"] .hero{background:linear-gradient(135deg,#dceef3,#f2f8fa,#e0f0eb);border-color:var(--line)}
+    body[data-accent="lavender"] .cat-companion,body[data-accent="lavender"] .nextstep-shell{background:linear-gradient(120deg,#f4ecfa,#f9f3fb);border-color:var(--line)}body[data-accent="ocean"] .cat-companion,body[data-accent="ocean"] .nextstep-shell{background:linear-gradient(120deg,#e4f2f6,#edf7f5);border-color:var(--line)}
+    body[data-theme="dark"]{color-scheme:dark;--bg:#15191b;--surface:#202629;--ink:#edf2ef;--muted:#b1bfba;--sage:#2d3d39;--sage2:#425c54;--green:#91bda7;--green-dark:#b2d5c2;--peach:#3c3030;--line:#394447;--focus:#c5a9ee;--shadow:0 12px 34px rgba(0,0,0,.25);background:radial-gradient(ellipse at 8% 0%,#293432 0,transparent 36%),radial-gradient(ellipse at 100% 15%,#292536 0,transparent 35%),var(--bg);color:var(--ink)}
+    body[data-theme="dark"] .hero{background:linear-gradient(135deg,#293a34,#292b31 52%,#342b35);border-color:var(--line);box-shadow:var(--shadow)}
+    body[data-theme="dark"] .hero h1,body[data-theme="dark"] .section-head h2,body[data-theme="dark"] .auth-card h1,body[data-theme="dark"] .modal h2,body[data-theme="dark"] .hero p,body[data-theme="dark"] .cat-companion p,body[data-theme="dark"] .nextstep-shell h3,body[data-theme="dark"] .nextstep-intro,body[data-theme="dark"] .nextstep-label>span,body[data-theme="dark"] .nextstep-result h4,body[data-theme="dark"] .nextstep-result p,body[data-theme="dark"] .nextstep-script p{color:var(--ink)}
+    body[data-theme="dark"] .card,body[data-theme="dark"] .settings-card,body[data-theme="dark"] .modal,body[data-theme="dark"] .auth-card,body[data-theme="dark"] .pill,body[data-theme="dark"] .cat-companion,body[data-theme="dark"] .nextstep-shell,body[data-theme="dark"] .nextstep-result,body[data-theme="dark"] .nextstep-script,body[data-theme="dark"] .nextstep-shell select,body[data-theme="dark"] .nextstep-shell input,body[data-theme="dark"] .field input,body[data-theme="dark"] .field textarea,body[data-theme="dark"] .field select,body[data-theme="dark"] .mood,body[data-theme="dark"] .calendar-day,body[data-theme="dark"] .routine-habit,body[data-theme="dark"] .game-choice,body[data-theme="dark"] .memory-tile,body[data-theme="dark"] .calendar-detail,body[data-theme="dark"] .ground-steps li,body[data-theme="dark"] .routine-date,body[data-theme="dark"] .game-panel,body[data-theme="dark"] .pebble-playfield,body[data-theme="dark"] .ritual-check,body[data-theme="dark"] .affirmation-card{background:var(--surface);color:var(--ink);border-color:var(--line)}
+    body[data-theme="dark"] .primary{background:var(--green);color:#15211b;box-shadow:none}body[data-theme="dark"] .primary:hover{filter:brightness(1.08)}body[data-theme="dark"] .secondary,body[data-theme="dark"] .linkbtn{background:#293235;color:var(--ink);border-color:var(--line)}body[data-theme="dark"] .eyebrow,body[data-theme="dark"] .step-label{color:#b4d6c2}body[data-theme="dark"] .sun{background:#514550;box-shadow:0 0 0 18px #c5a9ee18,0 0 0 38px #c5a9ee0d}body[data-theme="dark"] .sun:before{border-color:#b2a4b8}body[data-theme="dark"] .leaf{background:#6c9b81;box-shadow:42px -27px 0 -6px #527d69,82px 7px 0 -9px #456b59}body[data-theme="dark"] .leaf:after{background:#b9d4c1}body[data-theme="dark"] .sun-label{color:#c5d4ca}body[data-theme="dark"] .breath-orb{background:radial-gradient(circle at 35% 30%,#62556a,#344d48);box-shadow:0 0 0 12px #2d3936}
+    body[data-theme="dark"] .notice{background:#332c29;border-color:#51413a;color:#f0ddd0}body[data-theme="dark"] .toast{background:#e1eee6;color:#1b2a22}body[data-theme="dark"] .modal-backdrop{background:#050808c9}body[data-theme="dark"] .auth-shell{background:radial-gradient(ellipse at top left,#293432 0,transparent 45%),var(--bg)}body[data-theme="dark"] .brand img,body[data-theme="dark"] .auth-brand img,body[data-theme="dark"] .cat-avatar{background:#303a38;box-shadow:none}body[data-theme="dark"] .game-panel,body[data-theme="dark"] .pebble-playfield{background:linear-gradient(145deg,#26332f,#252c31)}body[data-theme="dark"] .mood[aria-pressed="true"],body[data-theme="dark"] .calendar-day.selected{background:#30443a;border-color:var(--green)}body[data-theme="dark"] .routine-habit input,body[data-theme="dark"] .setting-toggle input{accent-color:var(--green)}body[data-theme="dark"] .footer{border-color:var(--line)}
+    body[data-theme="dark"] .cat-companion,body[data-theme="dark"] .nextstep-moss{background:linear-gradient(120deg,#293a34,#2b2b32);border-color:var(--line);color:var(--ink)}body[data-theme="dark"] .nextstep-moss{background:#2d4036}body[data-theme="dark"] .nextstep-result-tag,body[data-theme="dark"] .nextstep-script>span{color:#b4d6c2}body[data-theme="dark"] .calendar-nav button{background:var(--surface);color:var(--ink);border-color:var(--line)}
+    @media(prefers-color-scheme:dark){body[data-theme="system"]{color-scheme:dark;--bg:#15191b;--surface:#202629;--ink:#edf2ef;--muted:#b1bfba;--sage:#2d3d39;--sage2:#425c54;--green:#91bda7;--green-dark:#b2d5c2;--peach:#3c3030;--line:#394447;--focus:#c5a9ee;--shadow:0 12px 34px rgba(0,0,0,.25);background:radial-gradient(ellipse at 8% 0%,#293432 0,transparent 36%),var(--bg);color:var(--ink)}body[data-theme="system"] .card,body[data-theme="system"] .settings-card,body[data-theme="system"] .modal,body[data-theme="system"] .auth-card,body[data-theme="system"] .field input,body[data-theme="system"] .field textarea,body[data-theme="system"] .field select{background:var(--surface);color:var(--ink);border-color:var(--line)}}
+
   </style>
 </head>
 <body>
@@ -424,6 +440,7 @@
       <div class="settings-grid">
         <article class="settings-card"><h3>Appearance</h3><p>Choose a gentle accent palette. This preference stays on this device.</p>
           <div class="field"><label for="settingAccent">Colour theme</label><select id="settingAccent"><option value="sage">Sage garden</option><option value="lavender">Lavender dusk</option><option value="ocean">Quiet ocean</option></select></div>
+          <div class="field"><label for="settingThemeMode">Display mode</label><select id="settingThemeMode"><option value="light">Light theme</option><option value="dark">Dark theme</option><option value="system">Use device setting</option></select><p class="small">Choose a light, dark, or device-matched appearance.</p></div>
           <div class="field"><label for="settingTextSize">Text size</label><select id="settingTextSize"><option value="normal">Standard</option><option value="large">Large</option><option value="larger">Extra large</option></select></div>
           <label class="setting-toggle"><input id="settingReduceMotion" type="checkbox"><span><strong>Reduce motion</strong><br><span class="small">Reduce transitions and animations where possible.</span></span></label>
           <div class="settings-status" id="settingsAppearanceStatus" aria-live="polite">Preferences are saved on this device only.</div>
@@ -1177,24 +1194,26 @@
   $('saveNightRitual')?.addEventListener('click',()=>showPage('routine',false));
   $('saveSanctuary')?.addEventListener('click',()=>showPage('space',false));
   $('saveGrowth')?.addEventListener('click',()=>showPage('space',false));
-  // Appearance settings are intentionally stored separately from app content and never synced to Firestore.
+  // Appearance preferences are stored locally and applied consistently across the app.
   const PREF_KEY='calmroot-preferences-v1';
-  const accent=$('settingAccent'), textSize=$('settingTextSize'), reduceMotion=$('settingReduceMotion');
+  const accent=$('settingAccent'), themeMode=$('settingThemeMode'), textSize=$('settingTextSize'), reduceMotion=$('settingReduceMotion');
   function readPrefs(){try{return JSON.parse(localStorage.getItem(PREF_KEY)||'{}')}catch(e){return {}}}
   function applyPrefs(persist=false){
-    const prefs={accent:accent?.value||'sage',textSize:textSize?.value||'normal',reduceMotion:!!reduceMotion?.checked};
-    document.body.dataset.accent=['sage','lavender','ocean'].includes(prefs.accent)?prefs.accent:'sage';
+    const prefs={accent:['sage','lavender','ocean'].includes(accent?.value)?accent.value:'sage',theme:['light','dark','system'].includes(themeMode?.value)?themeMode.value:'light',textSize:['normal','large','larger'].includes(textSize?.value)?textSize.value:'normal',reduceMotion:!!reduceMotion?.checked};
+    document.body.dataset.accent=prefs.accent;document.body.dataset.theme=prefs.theme;
+    document.documentElement.style.colorScheme=prefs.theme==='dark'?'dark':prefs.theme==='light'?'light':'light dark';
     document.body.classList.toggle('reduce-motion',prefs.reduceMotion);
     document.body.style.fontSize=prefs.textSize==='large'?'17px':prefs.textSize==='larger'?'18px':'16px';
-    const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=prefs.accent==='lavender'?'#eee7f7':prefs.accent==='ocean'?'#e5f2f6':'#e8eee5';
+    const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=prefs.theme==='dark'?'#15191b':prefs.accent==='lavender'?'#f7f3fc':prefs.accent==='ocean'?'#f0f7fa':'#fbf7f0';
     if(persist){try{localStorage.setItem(PREF_KEY,JSON.stringify(prefs));if($('settingsAppearanceStatus'))$('settingsAppearanceStatus').textContent='Your appearance preferences are saved on this device.'}catch(e){if($('settingsAppearanceStatus'))$('settingsAppearanceStatus').textContent='Could not save preferences in this browser.'}}
   }
   const savedPrefs=readPrefs();
   if(accent)accent.value=['sage','lavender','ocean'].includes(savedPrefs.accent)?savedPrefs.accent:'sage';
+  if(themeMode)themeMode.value=['light','dark','system'].includes(savedPrefs.theme)?savedPrefs.theme:'light';
   if(textSize)textSize.value=['normal','large','larger'].includes(savedPrefs.textSize)?savedPrefs.textSize:'normal';
   if(reduceMotion)reduceMotion.checked=!!savedPrefs.reduceMotion;
   applyPrefs(false);
-  [accent,textSize,reduceMotion].forEach(el=>el?.addEventListener('change',()=>applyPrefs(true)));
+  [accent,themeMode,textSize,reduceMotion].forEach(el=>el?.addEventListener('change',()=>applyPrefs(true)));
   $('settingsEditProfile')?.addEventListener('click',()=>{showPage('home',false);$('editProfileBtn')?.click()});
   $('settingsPrivacy')?.addEventListener('click',()=>{$('privacyBtn')?.click()});
   $('settingsSync')?.addEventListener('click',()=>{$('syncAccountBtn')?.click()});
