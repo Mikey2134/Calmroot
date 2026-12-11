@@ -422,7 +422,43 @@
       body[data-theme="system"] #ageActivityLab select {background:#1d1a23!important;color:#f6f0fb!important;border:1px solid #51465c!important;color-scheme:dark!important}
     }
 
-  </style>
+  
+/* Final visual polish: remove pale decorative blobs and white active-nav icon tiles in dark mode. */
+body[data-theme="dark"] .card,
+body[data-theme="dark"] .app-welcome,
+body[data-theme="dark"] .age-experience,
+body[data-theme="dark"] .age-lab {
+  overflow: hidden;
+}
+body[data-theme="dark"] .card:before {
+  background: #35313f !important;
+  opacity: .38 !important;
+}
+body[data-theme="dark"] .app-nav button[aria-current="page"] .nav-icon {
+  background: #3b4942 !important;
+  color: #d8eadf !important;
+  box-shadow: inset 0 0 0 1px rgba(190,220,202,.22) !important;
+}
+body[data-theme="dark"] .app-nav button .nav-icon {
+  color: #d4ddd7;
+}
+body[data-theme="dark"] .card-icon,
+body[data-theme="dark"] .card-icon.cat-icon {
+  background: #303a34 !important;
+  color: #e5eee8 !important;
+  border: 1px solid #46544b;
+}
+body[data-theme="dark"] .footer a,
+body[data-theme="dark"] .footer a:visited {
+  color: #d8c5f3 !important;
+  background: transparent !important;
+  text-decoration-color: #9e89bd !important;
+}
+body[data-theme="dark"] .app-nav button[aria-current="page"] {
+  color: #e8f3ec !important;
+}
+
+</style>
 </head>
 <body>
 
