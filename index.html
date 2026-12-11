@@ -2000,11 +2000,11 @@ body.modal-open #appNav, body:has([role="dialog"]:not([hidden])) #appNav {
         prepareGame('Little Lavender Puzzle','Choose a picture, then slide the picture tiles into place. No numbers, no timer.');
         const a=$('activeGame');
         a.innerHTML='<div class="puzzle-wrap"><div class="puzzle-levels" id="puzzleLevels" role="group" aria-label="Puzzle level">'+
-          '<button type="button" class="puzzle-level active" data-level="0">1 · Garden</button>'+
-          '<button type="button" class="puzzle-level" data-level="1">2 · Rainy Day</button>'+
-          '<button type="button" class="puzzle-level" data-level="2">3 · Moon Cat</button>'+
-          '<button type="button" class="puzzle-level" data-level="3">4 · Cat Café</button></div>'+
-          '<div class="puzzle-preview" id="puzzlePreview"><span>Level 1 · Lavender Garden</span></div>'+
+          '<button type="button" class="puzzle-level active" data-level="0"><span class="level-number">LEVEL 1</span><span class="level-name">Lavender Garden</span></button>'+
+          '<button type="button" class="puzzle-level" data-level="1"><span class="level-number">LEVEL 2</span><span class="level-name">Rainy Day</span></button>'+
+          '<button type="button" class="puzzle-level" data-level="2"><span class="level-number">LEVEL 3</span><span class="level-name">Moon Cat</span></button>'+
+          '<button type="button" class="puzzle-level" data-level="3"><span class="level-number">LEVEL 4</span><span class="level-name">Cat Café</span></button></div>'+
+          '<div class="puzzle-preview" id="puzzlePreview"><div class="puzzle-preview-art"><img id="puzzleSolvedImage" alt="Completed Lavender Garden puzzle picture"></div><div class="puzzle-preview-copy"><strong id="puzzleSolvedTitle">Finished picture</strong><span>Match the tiles to recreate this picture.</span></div></div>'+
           '<div class="game-topline"><span class="game-status" id="puzzleStatus" aria-live="polite">Rebuild the picture.</span><span class="game-status" id="puzzleMoves">Moves: 0</span></div>'+
           '<div class="puzzle-board" id="puzzleBoard" aria-label="Sliding picture puzzle"></div>'+
           '<div class="puzzle-actions"><button class="btn secondary" id="shufflePuzzle" type="button">Shuffle again</button><button class="btn secondary" id="resetPuzzle" type="button">Show solved picture</button></div></div>';
@@ -2016,16 +2016,18 @@ body.modal-open #appNav, body:has([role="dialog"]:not([hidden])) #appNav {
           {name:'Cat Café',emoji:'☕',bg:'#f5dfd1',cat:'#fff7fc',accent:'#d6a17e',sky:'#fff0e5',scene:'cafe'}
         ];
         function puzzleSvg(p){
-          const dark=p.scene==='moon';
-          const decor=p.scene==='garden'
-            ? '<path d="M30 210 Q45 165 55 210 M40 210 Q65 175 73 210" stroke="#6c9b79" stroke-width="5" fill="none"/><circle cx="38" cy="166" r="12" fill="#c9a6ee"/><circle cx="62" cy="155" r="11" fill="#f5aeca"/><circle cx="78" cy="176" r="10" fill="#f6d37d"/>'
-            : p.scene==='rain'
-            ? '<path d="M35 35l-8 18m65-22l-8 18m180-8l-8 18m-50-4l-8 18" stroke="#8ba7db" stroke-width="4" stroke-linecap="round"/><rect x="218" y="34" width="48" height="92" rx="5" fill="#b7c8ec" stroke="#fff" stroke-width="5"/><path d="M242 35v90m-24-45h48" stroke="#fff" stroke-width="4"/>'
-            : p.scene==='moon'
-            ? '<circle cx="235" cy="48" r="25" fill="#ffe9a7"/><circle cx="245" cy="38" r="23" fill="#302b5d"/><g fill="#fff3c6"><circle cx="50" cy="48" r="3"/><circle cx="90" cy="82" r="3"/><circle cx="262" cy="142" r="3"/><circle cx="198" cy="35" r="2"/></g>'
-            : '<rect x="26" y="36" width="78" height="88" rx="7" fill="#d5b09a" stroke="#fff7ef" stroke-width="6"/><path d="M65 37v86M28 80h74" stroke="#fff7ef" stroke-width="4"/><rect x="212" y="40" width="48" height="35" rx="7" fill="#c58c69"/><path d="M236 75v20" stroke="#9d6c50" stroke-width="5"/>';
-          const ground=dark?'#4a447a':p.scene==='rain'?'#c8d7f0':p.scene==='cafe'?'#e8c4ad':'#d6c1eb';
-          return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><rect width="300" height="300" rx="24" fill="${p.sky}"/><circle cx="42" cy="42" r="24" fill="${dark?'#464070':'#fff'}" opacity=".55"/>${decor}<path d="M0 218 Q65 192 130 220 T300 210 V300 H0Z" fill="${ground}"/><ellipse cx="150" cy="245" rx="83" ry="17" fill="#59446d" opacity=".15"/><path d="M92 203 Q80 164 99 135 L113 91 Q118 76 132 100 L147 116 Q161 111 176 118 L197 91 Q209 77 212 98 L216 143 Q232 174 209 205 Q190 226 151 225 Q110 225 92 203Z" fill="${p.cat}" stroke="#d7b8df" stroke-width="4"/><path d="M111 117L121 94L137 126Z" fill="#f1a9c5"/><path d="M185 125L205 95L205 143Z" fill="#f1a9c5"/><path d="M119 166q10 12 20 0m23 0q10 12 20 0" fill="none" stroke="#5d4a66" stroke-width="5" stroke-linecap="round"/><path d="M149 179l6 5 6-5" fill="#dc8aa9"/><path d="M142 187q13 12 26 0" fill="none" stroke="#9b6689" stroke-width="3" stroke-linecap="round"/><circle cx="150" cy="209" r="10" fill="${p.accent}"/><circle cx="150" cy="209" r="4" fill="#ffe6a4"/><path d="M205 206q42 1 33 30q-8 18-30 2" fill="none" stroke="${p.cat}" stroke-width="19" stroke-linecap="round"/><path d="M205 206q42 1 33 30q-8 18-30 2" fill="none" stroke="#d7b8df" stroke-width="3" stroke-linecap="round"/><path d="M113 222q-9 18 8 24m42-24q-7 18 9 24" fill="none" stroke="#d7b8df" stroke-width="5" stroke-linecap="round"/><path d="M95 185l-24-5m24 14l-24 5m110-14l24-5m-24 14l24 5" stroke="#bd91c8" stroke-width="3" stroke-linecap="round"/><text x="150" y="277" text-anchor="middle" font-size="12" font-family="sans-serif" font-weight="700" fill="${dark?'#fff':'#6c557b'}">${p.name.toUpperCase()}</text></svg>`;
+          const commonCat=`<ellipse cx="150" cy="245" rx="75" ry="15" fill="#59446d" opacity=".14"/><path d="M92 203 Q80 164 99 135 L113 91 Q118 76 132 100 L147 116 Q161 111 176 118 L197 91 Q209 77 212 98 L216 143 Q232 174 209 205 Q190 226 151 225 Q110 225 92 203Z" fill="#fff9ff" stroke="#d7b8df" stroke-width="4"/><path d="M111 117L121 94L137 126Z" fill="#f1a9c5"/><path d="M185 125L205 95L205 143Z" fill="#f1a9c5"/><path d="M119 166q10 12 20 0m23 0q10 12 20 0" fill="none" stroke="#5d4a66" stroke-width="5" stroke-linecap="round"/><path d="M149 179l6 5 6-5" fill="#dc8aa9"/><path d="M142 187q13 12 26 0" fill="none" stroke="#9b6689" stroke-width="3" stroke-linecap="round"/>`;
+          let scene='';
+          if(p.scene==='garden'){
+            scene=`<rect width="300" height="300" fill="#f8efff"/><circle cx="238" cy="52" r="25" fill="#ffe5a5"/><path d="M0 208Q65 174 130 210T300 200V300H0Z" fill="#d8c2ed"/><path d="M27 246Q40 200 52 245M48 250Q70 195 82 247M223 248Q238 193 251 246M244 251Q266 207 280 247" stroke="#75a887" stroke-width="6" fill="none" stroke-linecap="round"/><g><circle cx="35" cy="190" r="12" fill="#d3a7f2"/><circle cx="52" cy="190" r="12" fill="#f4b8d3"/><circle cx="43" cy="176" r="12" fill="#f9d5e6"/><circle cx="43" cy="190" r="5" fill="#f9d77b"/><circle cx="256" cy="183" r="12" fill="#d3a7f2"/><circle cx="273" cy="183" r="12" fill="#f4b8d3"/><circle cx="265" cy="169" r="12" fill="#f9d5e6"/><circle cx="265" cy="183" r="5" fill="#f9d77b"/></g>${commonCat}<path d="M110 202Q85 215 101 238Q116 250 131 231" fill="none" stroke="#fff9ff" stroke-width="16" stroke-linecap="round"/><path d="M110 202Q85 215 101 238Q116 250 131 231" fill="none" stroke="#d7b8df" stroke-width="3"/><path d="M117 211Q150 236 183 211L176 229Q150 249 124 229Z" fill="#b88add"/><circle cx="150" cy="230" r="8" fill="#ffe39c"/>`;
+          } else if(p.scene==='rain'){
+            scene=`<rect width="300" height="300" fill="#e8f1ff"/><rect x="28" y="25" width="244" height="180" rx="16" fill="#b9cbea" stroke="#fff" stroke-width="8"/><path d="M150 29V201M32 116H268" stroke="#fff" stroke-width="7"/><path d="M50 53l-8 20m43-32l-8 20m150 5l-8 20m31 36l-8 20m-155 2l-8 20" stroke="#7d9fd7" stroke-width="5" stroke-linecap="round"/><path d="M0 224Q75 204 150 226T300 220V300H0Z" fill="#c6d8f3"/><ellipse cx="150" cy="240" rx="82" ry="16" fill="#718dbd" opacity=".2"/>${commonCat}<path d="M87 137Q150 54 220 137Z" fill="#8ea5db" stroke="#7186bb" stroke-width="4"/><path d="M150 72V139" stroke="#fff" stroke-width="4"/><path d="M150 137L123 151M150 137L178 151" stroke="#7186bb" stroke-width="4"/><path d="M115 220q35 20 70 0" fill="none" stroke="#8ea5db" stroke-width="8" stroke-linecap="round"/>`;
+          } else if(p.scene==='moon'){
+            scene=`<rect width="300" height="300" fill="#302b5d"/><circle cx="231" cy="53" r="36" fill="#ffe8a3"/><circle cx="247" cy="40" r="34" fill="#302b5d"/><g fill="#fff1c7"><path d="M50 40l4 10 10 4-10 4-4 10-4-10-10-4 10-4Z"/><path d="M83 95l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/><path d="M255 145l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/><circle cx="210" cy="95" r="3"/><circle cx="42" cy="135" r="3"/></g><path d="M0 223Q70 194 150 225T300 215V300H0Z" fill="#4b447b"/><path d="M65 260Q150 215 235 260" fill="none" stroke="#b9a5ed" stroke-width="4" stroke-linecap="round"/>${commonCat}<path d="M102 151Q118 139 130 153M171 153Q185 139 198 151" stroke="#a99ae9" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M111 207Q150 226 189 207L178 228Q150 240 122 228Z" fill="#8c7bd2"/><circle cx="150" cy="226" r="8" fill="#ffe8a3"/>`;
+          } else {
+            scene=`<rect width="300" height="300" fill="#fff0e5"/><rect x="22" y="25" width="91" height="95" rx="9" fill="#d7ad93" stroke="#fffaf4" stroke-width="7"/><path d="M67 28V117M26 72H109" stroke="#fffaf4" stroke-width="5"/><rect x="219" y="39" width="49" height="40" rx="8" fill="#bd8666"/><path d="M243 79v24" stroke="#8f634d" stroke-width="6"/><path d="M0 222Q75 198 150 224T300 216V300H0Z" fill="#e8c5ad"/><rect x="36" y="218" width="228" height="18" rx="9" fill="#c18c70" opacity=".6"/>${commonCat}<path d="M110 205Q150 225 190 205L180 226Q150 244 120 226Z" fill="#d6a17e"/><circle cx="150" cy="225" r="10" fill="#ffe3a0"/><path d="M202 208Q246 204 237 236Q228 253 210 237" fill="none" stroke="#fff9ff" stroke-width="18" stroke-linecap="round" stroke="#fff9ff"/><path d="M202 208Q246 204 237 236Q228 253 210 237" fill="none" stroke="#d7b8df" stroke-width="3" stroke-linecap="round"/><rect x="26" y="246" width="58" height="24" rx="8" fill="#c18c70"/><path d="M84 251q16 0 16 9q0 10-16 10" fill="none" stroke="#c18c70" stroke-width="5"/>`;
+          }
+          return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">${scene}</svg>`;
         }
         const puzzleImages=puzzlePictures.map(p=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(puzzleSvg(p)));
         let level=0,tiles=[],moves=0,finished=false;
@@ -2065,7 +2067,18 @@ body.modal-open #appNav, body:has([role="dialog"]:not([hidden])) #appNav {
           moves=0;finished=false;$('puzzleMoves').textContent='Moves: 0';updatePuzzleStatus('Rebuild the picture.');drawPuzzle();
         }
         function resetPuzzle(){tiles=[1,2,3,4,5,6,7,8,0];moves=0;finished=false;$('puzzleMoves').textContent='Moves: 0';updatePuzzleStatus('Solved picture. Shuffle when you are ready.');drawPuzzle()}
-        function setPuzzleLevel(next){level=next;document.querySelectorAll('#puzzleLevels [data-level]').forEach(b=>b.classList.toggle('active',Number(b.dataset.level)===level));$('puzzlePreview').innerHTML='<span>Level '+(level+1)+' · '+puzzlePictures[level].name+'</span>';shufflePuzzle()}
+        function setPuzzleLevel(next){
+          level=next;
+          document.querySelectorAll('#puzzleLevels [data-level]').forEach(b=>{
+            const active=Number(b.dataset.level)===level;
+            b.classList.toggle('active',active);
+            b.setAttribute('aria-pressed',active?'true':'false');
+          });
+          $('puzzleSolvedImage').src=puzzleImages[level];
+          $('puzzleSolvedImage').alt='Completed picture for level '+(level+1)+': '+puzzlePictures[level].name;
+          $('puzzleSolvedTitle').textContent='Level '+(level+1)+' · '+puzzlePictures[level].name;
+          shufflePuzzle();
+        }
         document.querySelectorAll('#puzzleLevels [data-level]').forEach(b=>b.addEventListener('click',()=>setPuzzleLevel(Number(b.dataset.level))));
         $('shufflePuzzle').addEventListener('click',shufflePuzzle);$('resetPuzzle').addEventListener('click',resetPuzzle);setPuzzleLevel(0);
       } if(which==='match'){prepareGame('Moonlight Match','Turn over two tiles at a time and find all six pairs. Take your time.');const symbols=['🌙','⭐','🌿','☁️','🌼','🍄'];memoryDeck=[...symbols,...symbols].sort(()=>Math.random()-.5);memoryOpen=[];memoryMatched=0;let locked=false;const a=$('activeGame');a.innerHTML='<div class="game-topline"><span class="game-status" id="matchStatus">Find all 6 pairs</span><button class="btn secondary" id="restartMatch" type="button">Restart</button></div><div class="game-board" id="memoryBoard"></div>';function renderBoard(){const board=$('memoryBoard');board.innerHTML='';memoryDeck.forEach((sym,i)=>{const tile=document.createElement('button');tile.className='memory-tile';tile.type='button';tile.textContent=(memoryMatched&(1<<i))||memoryOpen.includes(i)?sym:'✦';tile.setAttribute('aria-label',(memoryMatched&(1<<i))||memoryOpen.includes(i)?sym:'Hidden tile');tile.disabled=Boolean(memoryMatched&(1<<i))||memoryOpen.includes(i)||locked;tile.addEventListener('click',()=>{if(locked||memoryOpen.length===2)return;memoryOpen.push(i);renderBoard();if(memoryOpen.length===2){const [x,y]=memoryOpen;if(memoryDeck[x]===memoryDeck[y]){memoryMatched|=(1<<x)|(1<<y);memoryOpen=[];$('matchStatus').textContent='A pair found. Nice!';renderBoard();if(memoryMatched===((1<<memoryDeck.length)-1))$('matchStatus').textContent='All pairs found. Lovely work.'}else{locked=true;$('matchStatus').textContent='Not a pair. Try another two.';setTimeout(()=>{memoryOpen=[];locked=false;renderBoard()},700)}}});board.appendChild(tile)})}function resetMatch(){memoryDeck=[...symbols,...symbols].sort(()=>Math.random()-.5);memoryOpen=[];memoryMatched=0;locked=false;$('matchStatus').textContent='Find all 6 pairs';renderBoard()}$('restartMatch').addEventListener('click',resetMatch);renderBoard()}
@@ -4867,6 +4880,49 @@ html body .modal-backdrop:not(.hidden) #activeGame {
 .puzzle-tile.puzzle-picture-tile:not(.puzzle-empty){box-shadow:inset 0 0 0 1px rgba(255,255,255,.72),0 2px 7px rgba(57,38,75,.12)!important}
 .puzzle-tile.puzzle-empty{background:rgba(224,211,239,.38)!important;border:1px dashed #cdb5e3!important}
 .puzzle-board{touch-action:manipulation}
+</style>
+
+
+<style id="calmroot-v33-puzzle-ui-fix">
+.puzzle-levels{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;
+ margin:12px 0 14px!important;width:100%!important;
+}
+#activeGame .puzzle-levels .puzzle-level{
+ display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;
+ gap:3px!important;min-width:0!important;min-height:58px!important;width:100%!important;padding:9px 12px!important;
+ border:1px solid #d7c2eb!important;border-radius:13px!important;background:#f7f1fc!important;
+ color:#49345d!important;-webkit-text-fill-color:#49345d!important;opacity:1!important;
+ font-size:14px!important;line-height:1.2!important;font-weight:700!important;text-align:left!important;
+ text-indent:0!important;visibility:visible!important;white-space:normal!important;
+}
+#activeGame .puzzle-levels .puzzle-level .level-number,
+#activeGame .puzzle-levels .puzzle-level .level-name{
+ display:block!important;visibility:visible!important;opacity:1!important;color:#49345d!important;
+ -webkit-text-fill-color:#49345d!important;font-size:inherit!important;line-height:1.2!important;
+}
+#activeGame .puzzle-levels .puzzle-level .level-number{font-size:10px!important;letter-spacing:.12em!important;font-weight:800!important;color:#795b95!important;-webkit-text-fill-color:#795b95!important}
+#activeGame .puzzle-levels .puzzle-level.active{background:#e4d0f7!important;border-color:#b78bdc!important;box-shadow:0 0 0 2px rgba(183,139,220,.18)!important}
+#activeGame .puzzle-levels .puzzle-level.active .level-number,
+#activeGame .puzzle-levels .puzzle-level.active .level-name{color:#39264b!important;-webkit-text-fill-color:#39264b!important}
+.puzzle-preview{
+ display:flex!important;align-items:center!important;gap:12px!important;justify-content:flex-start!important;
+ min-height:100px!important;padding:10px!important;margin:0 0 12px!important;
+ border:1px solid #ded0eb!important;border-radius:15px!important;background:rgba(255,255,255,.55)!important;
+ color:#49345d!important;box-sizing:border-box!important;
+}
+.puzzle-preview-art{width:104px!important;flex:0 0 104px!important;aspect-ratio:1!important;border-radius:12px!important;overflow:hidden!important;background:#eee5f8!important;box-shadow:0 2px 8px rgba(57,38,75,.12)!important}
+.puzzle-preview-art img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important}
+.puzzle-preview-copy{display:flex!important;flex-direction:column!important;gap:5px!important;min-width:0!important;font-size:12px!important;line-height:1.4!important}
+.puzzle-preview-copy strong{font-size:14px!important;color:#39264b!important}
+.puzzle-preview-copy span{color:#75677e!important}
+.puzzle-board{margin:12px auto!important}
+@media(max-width:620px){
+ #activeGame .puzzle-levels .puzzle-level{min-height:54px!important;padding:8px 10px!important}
+ .puzzle-preview{min-height:88px!important;gap:10px!important}
+ .puzzle-preview-art{width:88px!important;flex-basis:88px!important}
+ .puzzle-preview-copy{font-size:11px!important}
+}
 </style>
 
 </body>
