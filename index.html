@@ -2276,13 +2276,23 @@ body.modal-open #appNav, body:has([role="dialog"]:not([hidden])) #appNav {
   add('settings',$('settingsPage'));
   function showPage(name,updateHash=true){
     if(!pages[name]) name='home';
-    Object.entries(pages).forEach(([page,els])=>els.forEach(el=>el.classList.toggle('app-page-hidden',page!==name)));
+    // Enforce visibility inline: several mobile-specific rules in this long stylesheet
+    // use !important display declarations, which can defeat a class-only hide rule.
+    Object.entries(pages).forEach(([page,els])=>els.forEach(el=>{
+      const hidden = page !== name;
+      el.classList.toggle('app-page-hidden', hidden);
+      if (hidden) el.style.setProperty('display','none','important');
+      else el.style.removeProperty('display');
+      el.setAttribute('aria-hidden', String(hidden));
+    }));
     nav.querySelectorAll('[data-page-target]').forEach(btn=>{if(btn.dataset.pageTarget===name)btn.setAttribute('aria-current','page');else btn.removeAttribute('aria-current')});
     document.body.dataset.currentPage=name;
     if(updateHash){try{history.replaceState(null,'','#'+name)}catch(e){}}
     window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
   }
   nav.addEventListener('click',e=>{const btn=e.target.closest('[data-page-target]');if(btn)showPage(btn.dataset.pageTarget)});
+  // Start in a clean Home state on every load, including installed PWAs restored from cache.
+  showPage('home', false);
   const date=new Date();
   if($('todayDate')) $('todayDate').textContent=date.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
   const profile=(()=>{try{return JSON.parse(localStorage.getItem('calmroot-profile-v1')||'null')}catch(e){return null}})();
