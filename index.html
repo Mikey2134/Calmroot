@@ -1547,6 +1547,11 @@ body.modal-open #appNav, body:has([role="dialog"]:not([hidden])) #appNav {
   #myJournalPage .journal-date-button small { display:block; margin-top:4px; opacity:.78; }
   #myJournalPage .journal-day-detail { margin-top:18px; padding-top:16px; border-top:1px solid var(--line,rgba(220,200,245,.25)); }
   #myJournalPage .journal-day-detail .entry + .entry { margin-top:12px; }
+  #myJournalPage .journal-subject-list { display:grid; gap:9px; margin-top:12px; }
+  #myJournalPage .journal-subject-button { width:100%; text-align:left; padding:14px 16px; border:1px solid rgba(199,165,239,.35); border-radius:14px; background:rgba(190,155,225,.08); color:inherit; font:inherit; cursor:pointer; overflow-wrap:anywhere; }
+  #myJournalPage .journal-subject-button[aria-pressed="true"] { border-color:#c7a5ef; background:rgba(190,155,225,.2); }
+  #myJournalPage .journal-reflection-detail { margin-top:16px; padding:16px; border-radius:14px; background:rgba(190,155,225,.07); overflow-wrap:anywhere; }
+  #myJournalPage .journal-reflection-detail p { white-space:pre-wrap; }
   #myJournalPage .entry { overflow-wrap: anywhere; }
   #myJournalPage .journal-entry-subject { margin: 8px 0 4px; font-size: 1.05rem; line-height: 1.4; }
   #myJournalPage .journal-back { margin-bottom: 12px; }
@@ -1682,7 +1687,7 @@ body.modal-open #appNav, body:has([role="dialog"]:not([hidden])) #appNav {
         <div id="myJournalDates" class="journal-date-list" aria-live="polite"></div>
       </div>
       <div id="myJournalDayDetail" class="journal-day-detail" aria-live="polite">
-        <p class="empty">Choose a date above to see what you wrote.</p>
+        <p class="empty">Choose a date above to see your journal subjects.</p>
       </div>
     </section>
 
@@ -2341,14 +2346,13 @@ body.modal-open #appNav, body:has([role="dialog"]:not([hidden])) #appNav {
   add('journal',$('myJournalPage'));
   const journalEscape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   let selectedJournalDate='';
+  let selectedJournalSubjectIndex=-1;
   function journalDateKey(value){
     const d=new Date(value);
     if(Number.isNaN(d.getTime()))return '';
     return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
   }
-  function renderMyJournal(){
-    const dateList=$('myJournalDates'), detail=$('myJournalDayDetail');
-    if(!dateList||!detail)return;
+  function getMyJournalGroups(){
     let data={};
     try{data=JSON.parse(localStorage.getItem('calmroot-v1')||'{"moods":[],"notes":[]}')}catch(e){data={moods:[],notes:[]}}
     const items=[
@@ -2359,6 +2363,12 @@ body.modal-open #appNav, body:has([role="dialog"]:not([hidden])) #appNav {
      .sort((a,b)=>new Date(b.date||0).getTime()-new Date(a.date||0).getTime());
     const grouped={};
     items.forEach(item=>(grouped[item.dayKey]||(grouped[item.dayKey]=[])).push(item));
+    return grouped;
+  }
+  function renderMyJournal(){
+    const dateList=$('myJournalDates'), detail=$('myJournalDayDetail');
+    if(!dateList||!detail)return;
+    const grouped=getMyJournalGroups();
     const dates=Object.keys(grouped).sort((a,b)=>b.localeCompare(a));
     const picker=$('myJournalDatePicker');
     if(!selectedJournalDate)selectedJournalDate=journalDateKey(new Date());
@@ -2368,20 +2378,36 @@ body.modal-open #appNav, body:has([role="dialog"]:not([hidden])) #appNav {
     }
     if(!dates.length){
       dateList.innerHTML='';
-      detail.innerHTML='<p class="empty">No entries have been saved yet. Once you save a reflection or check-in, choose its date here to read it.</p>';
+      detail.innerHTML='<p class="empty">No journal entries have been saved yet. Once you save a reflection, choose its date here.</p>';
+      selectedJournalSubjectIndex=-1;
       return;
     }
-    const chosen=grouped[selectedJournalDate]||[];
+    const chosen=(grouped[selectedJournalDate]||[]).filter(x=>x.type==='note');
     const chosenLabel=new Date(selectedJournalDate+'T12:00:00').toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
-    detail.innerHTML='<h3 class="panel-title">'+journalEscape(chosenLabel)+'</h3>'+(chosen.length?chosen.map(x=>
-      '<article class="entry"><time>'+journalEscape(x.date?new Date(x.date).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}):'')+' · '+(x.type==='mood'?'Mood check-in':'Journal reflection')+'</time>'+
-      (x.type==='note'&&x.subject?'<h3 class="journal-entry-subject">'+journalEscape(x.subject)+'</h3>':'')+
-      '<p>'+(x.type==='mood'?'Feeling: '+journalEscape(x.mood)+(x.note?' — '+journalEscape(x.note):''):journalEscape(x.text||''))+'</p>'+
-      (x.type==='note'&&x.tags?.length?'<div class="small">Tags: '+x.tags.map(journalEscape).join(' · ')+'</div>':'')+'</article>'
-    ).join(''):'<p class="empty">No journal entries or check-ins were saved on this date.</p>');
+    if(!chosen.length){
+      detail.innerHTML='<h3 class="panel-title">'+journalEscape(chosenLabel)+'</h3><p class="empty">No journal reflections were saved on this date. Choose another date.</p>';
+      selectedJournalSubjectIndex=-1;
+      return;
+    }
+    // Show subjects only for the selected date. Selecting a subject reveals its reflection.
+    const subjectItems=chosen.map((x,index)=>({...x,originalIndex:index,displaySubject:(x.subject||'Untitled journal entry').trim()}));
+    dateList.innerHTML='';
+    const subjectsHtml='<h3 class="panel-title">'+journalEscape(chosenLabel)+'</h3><p class="hint">Choose a subject or topic to read its reflection.</p><div class="journal-subject-list">'+subjectItems.map((x,index)=>
+      '<button type="button" class="journal-subject-button" data-journal-subject="'+index+'" aria-pressed="'+(index===selectedJournalSubjectIndex?'true':'false')+'">'+journalEscape(x.displaySubject)+'</button>'
+    ).join('')+'</div>';
+    const selected=subjectItems[selectedJournalSubjectIndex];
+    const reflectionHtml=selected?'<section class="journal-reflection-detail"><div class="small">'+journalEscape(selected.date?new Date(selected.date).toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"}):"")+'</div><h3 class="journal-entry-subject">'+journalEscape(selected.displaySubject)+'</h3><p>'+journalEscape(selected.text||'')+'</p>'+(selected.tags?.length?'<div class="small">Tags: '+selected.tags.map(journalEscape).join(' · ')+'</div>':'')+'</section>':'<p class="empty">Select a subject above to read the reflection.</p>';
+    detail.innerHTML=subjectsHtml+reflectionHtml;
   }
   $('myJournalDatePicker')?.addEventListener('change',()=>{
     selectedJournalDate=$('myJournalDatePicker').value;
+    selectedJournalSubjectIndex=-1;
+    renderMyJournal();
+  });
+  $('myJournalDayDetail')?.addEventListener('click',e=>{
+    const button=e.target.closest('[data-journal-subject]');
+    if(!button)return;
+    selectedJournalSubjectIndex=Number(button.dataset.journalSubject);
     renderMyJournal();
   });
   $('openMyJournal')?.addEventListener('click',()=>{showPage('journal');renderMyJournal()});
