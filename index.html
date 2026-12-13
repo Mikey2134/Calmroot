@@ -1540,6 +1540,8 @@ body.modal-open #appNav, body:has([role="dialog"]:not([hidden])) #appNav {
   }
   #myJournalPage .journal-page-list { display: grid; gap: 12px; }
   #myJournalPage .journal-date-list { display: grid; gap: 8px; }
+  #myJournalPage #myJournalDatePicker { width:100%; min-height:52px; padding:12px 14px; border:1px solid rgba(199,165,239,.45); border-radius:14px; background:rgba(35,27,45,.9); color:inherit; color-scheme:dark; font:inherit; }
+  #myJournalPage #myJournalDatePicker:focus-visible { outline:2px solid #c7a5ef; outline-offset:2px; }
   #myJournalPage .journal-date-button { width:100%; text-align:left; padding:14px 16px; border:1px solid var(--line,rgba(220,200,245,.25)); border-radius:14px; background:rgba(190,155,225,.08); color:inherit; font:inherit; cursor:pointer; }
   #myJournalPage .journal-date-button[aria-pressed="true"] { border-color:#c7a5ef; background:rgba(190,155,225,.2); box-shadow:0 0 0 1px rgba(199,165,239,.25); }
   #myJournalPage .journal-date-button small { display:block; margin-top:4px; opacity:.78; }
@@ -1674,11 +1676,10 @@ body.modal-open #appNav, body:has([role="dialog"]:not([hidden])) #appNav {
         </div>
       </div>
       <div class="field">
-        <label>Choose a date</label>
-        <p class="hint">Select a date to read the journal entries and check-ins saved on that day.</p>
-        <div id="myJournalDates" class="journal-date-list" aria-live="polite">
-          <p class="empty">Loading your saved dates…</p>
-        </div>
+        <label for="myJournalDatePicker">Choose a date</label>
+        <p class="hint">Pick any date to see the journal entries and check-ins saved on that day.</p>
+        <input id="myJournalDatePicker" type="date" aria-label="Choose a journal date"/>
+        <div id="myJournalDates" class="journal-date-list" aria-live="polite"></div>
       </div>
       <div id="myJournalDayDetail" class="journal-day-detail" aria-live="polite">
         <p class="empty">Choose a date above to see what you wrote.</p>
@@ -2359,31 +2360,28 @@ body.modal-open #appNav, body:has([role="dialog"]:not([hidden])) #appNav {
     const grouped={};
     items.forEach(item=>(grouped[item.dayKey]||(grouped[item.dayKey]=[])).push(item));
     const dates=Object.keys(grouped).sort((a,b)=>b.localeCompare(a));
+    const picker=$('myJournalDatePicker');
+    if(!selectedJournalDate)selectedJournalDate=journalDateKey(new Date());
+    if(picker){
+      picker.value=selectedJournalDate;
+      picker.max=journalDateKey(new Date());
+    }
     if(!dates.length){
-      dateList.innerHTML='<p class="empty">Your journal is empty for now. Saved reflections and check-ins will appear here.</p>';
-      detail.innerHTML='<p class="empty">When you save an entry, its date will appear here.</p>';
-      selectedJournalDate='';
+      dateList.innerHTML='';
+      detail.innerHTML='<p class="empty">No entries have been saved yet. Once you save a reflection or check-in, choose its date here to read it.</p>';
       return;
     }
-    if(!selectedJournalDate||!grouped[selectedJournalDate])selectedJournalDate=dates[0];
-    dateList.innerHTML=dates.map(day=>{
-      const count=grouped[day].length;
-      const label=new Date(day+'T12:00:00').toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
-      return '<button type="button" class="journal-date-button" data-journal-date="'+day+'" aria-pressed="'+(day===selectedJournalDate?'true':'false')+'">'+journalEscape(label)+'<small>'+count+' saved '+(count===1?'entry':'entries')+'</small></button>';
-    }).join('');
     const chosen=grouped[selectedJournalDate]||[];
     const chosenLabel=new Date(selectedJournalDate+'T12:00:00').toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
-    detail.innerHTML='<h3 class="panel-title">'+journalEscape(chosenLabel)+'</h3>'+chosen.map(x=>
+    detail.innerHTML='<h3 class="panel-title">'+journalEscape(chosenLabel)+'</h3>'+(chosen.length?chosen.map(x=>
       '<article class="entry"><time>'+journalEscape(x.date?new Date(x.date).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}):'')+' · '+(x.type==='mood'?'Mood check-in':'Journal reflection')+'</time>'+
       (x.type==='note'&&x.subject?'<h3 class="journal-entry-subject">'+journalEscape(x.subject)+'</h3>':'')+
       '<p>'+(x.type==='mood'?'Feeling: '+journalEscape(x.mood)+(x.note?' — '+journalEscape(x.note):''):journalEscape(x.text||''))+'</p>'+
       (x.type==='note'&&x.tags?.length?'<div class="small">Tags: '+x.tags.map(journalEscape).join(' · ')+'</div>':'')+'</article>'
-    ).join('');
+    ).join(''):'<p class="empty">No journal entries or check-ins were saved on this date.</p>');
   }
-  $('myJournalDates')?.addEventListener('click',e=>{
-    const button=e.target.closest('[data-journal-date]');
-    if(!button)return;
-    selectedJournalDate=button.dataset.journalDate;
+  $('myJournalDatePicker')?.addEventListener('change',()=>{
+    selectedJournalDate=$('myJournalDatePicker').value;
     renderMyJournal();
   });
   $('openMyJournal')?.addEventListener('click',()=>{showPage('journal');renderMyJournal()});
