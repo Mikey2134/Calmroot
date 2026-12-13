@@ -712,6 +712,11 @@ body[data-theme="system"] .cat-companion .share-note {
 @media(prefers-reduced-motion:reduce){.help-now-dialog{animation:none}.help-now-option{transition:none}}
 body.help-now-open{overflow:hidden!important;touch-action:none}
 
+
+    #journalPanel .journal-history-toggle{width:100%;margin:4px 0 18px;min-height:48px;white-space:normal}
+    #journalPanel .journal-data-actions{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding-top:12px;margin-top:2px;border-top:1px solid var(--line)}
+    #journalPanel .journal-data-actions .linkbtn{min-height:36px;max-width:100%;text-align:left;overflow-wrap:anywhere}
+    @media(max-width:480px){#journalPanel .journal-data-actions{display:grid;grid-template-columns:1fr;gap:6px}#journalPanel .journal-data-actions .linkbtn{width:100%;padding:8px 0}}
 </style>
 
 <style id="moss-white-cat-replacement">
@@ -1511,20 +1516,6 @@ body.modal-open #appNav, body:has([role="dialog"]:not([hidden])) #appNav {
 }
 </style>
 
-<style id="calmroot-journal-history-v1">
-/* Isolated Journal History presentation; existing journal styles and data flows are preserved. */
-.journal-history-panel{margin-top:14px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
-.journal-history-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.journal-history-head h4{margin:0;font-size:1rem}
-.journal-history-meta{color:var(--muted);font-size:.82rem;margin:4px 0 10px}
-.journal-history-search{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit}
-.journal-history-item{padding:13px 0;border-top:1px solid var(--line)}
-.journal-history-item:first-child{border-top:0}
-.journal-history-item time{font-size:.78rem;color:var(--muted)}
-.journal-history-item p{margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}
-.journal-history-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.journal-history-tag{font-size:.75rem;padding:3px 8px;border-radius:999px;background:var(--sage);color:var(--green-dark)}
-</style>
 </head>
 <body>
 
@@ -1630,16 +1621,9 @@ body.modal-open #appNav, body:has([role="dialog"]:not([hidden])) #appNav {
         <div class="field"><label for="journalTags">Tags (optional)</label><input id="journalTags" maxlength="120" placeholder="e.g. work, relationships, self-care"/><span class="small">Separate tags with commas. Tags help you search your entries later.</span></div>
         <button class="btn secondary" id="saveJournal" type="button">Save private reflection</button>
         <div class="field"><label for="entrySearch">Search saved reflections and check-ins</label><input id="entrySearch" type="search" placeholder="Search words, tags, or moods…" autocomplete="off"/></div>
-        <div class="field"><label for="entryList">Recent check-ins and notes</label><div id="entryList" aria-live="polite"><p class="empty">Nothing saved yet. That's okay.</p></div></div>
-        <button class="btn secondary" id="toggleJournalHistory" type="button" aria-expanded="false" aria-controls="journalHistoryPanel">View full journal history</button>
-        <section class="journal-history-panel hidden" id="journalHistoryPanel" aria-label="Full journal history">
-          <div class="journal-history-head"><h4>Your saved reflections</h4><span class="small" id="journalHistoryCount">0 reflections</span></div>
-          <p class="journal-history-meta">Browse all saved journal reflections, newest first. Your existing entries remain unchanged.</p>
-          <label class="small" for="journalHistorySearch">Search journal history</label>
-          <input class="journal-history-search" id="journalHistorySearch" type="search" placeholder="Search reflections or tags…" autocomplete="off"/>
-          <div id="journalHistoryList" aria-live="polite"><p class="empty">No reflections saved yet.</p></div>
-        </section>
-        <button class="linkbtn" id="exportData" type="button">Export my data</button> <button class="linkbtn" id="deleteData" type="button">Delete all saved data</button>
+        <div class="field"><label for="entryList">Saved check-ins and reflections</label><div id="entryList" aria-live="polite"><p class="empty">Nothing saved yet. That's okay.</p></div></div>
+        <button class="btn secondary journal-history-toggle" id="journalHistoryToggle" type="button" aria-expanded="false">View full journal history</button>
+        <div class="journal-data-actions"><button class="linkbtn" id="exportData" type="button">Export my data</button><button class="linkbtn" id="deleteData" type="button">Delete all saved data</button></div>
       </article>
     </section>
 
@@ -2154,42 +2138,12 @@ body.modal-open #appNav, body:has([role="dialog"]:not([hidden])) #appNav {
       function renderGrowthGarden(){const wins=getData().growthWins||[],total=wins.length,days=new Set(wins.map(x=>x.date?localDateKey(x.date):'')).size;const stages=[{n:0,plant:'🌱',title:'A little seed',message:'Every small moment counts. One small thing is enough.'},{n:1,plant:'🌟',title:'First steps',message:'You noticed a moment that mattered. That counts.'},{n:3,plant:'✨',title:'Building gently',message:'Small moments are adding up, one at a time.'},{n:7,plant:'🌙',title:'Finding your rhythm',message:'Your memories show that growth can be quiet and gradual.'},{n:15,plant:'🌷',title:'A collection of your moments',message:'Look at the moments you chose to notice. Your path is your own.'},{n:30,plant:'⭐',title:'Steady progress',message:'You have collected many reminders of your own effort and care.'}];let stage=stages[0];stages.forEach(x=>{if(total>=x.n)stage=x});$('gardenPlant').textContent=stage.plant;$('gardenPlant').setAttribute('aria-label',stage.title);$('gardenStage').textContent=stage.title;$('gardenMessage').textContent=stage.message;$('gardenTotal').textContent=total;$('gardenDays').textContent=days;const el=$('growthEntries');if(!wins.length){el.innerHTML="<p class='empty'>Your first small win can go here whenever you're ready.</p>";return}el.innerHTML=wins.slice(0,30).map(x=>`<article class="growth-entry"><div class="growth-entry-head"><span class="growth-tag">${escapeHTML(growthLabels[x.kind]||'A moment worth keeping')}</span><time>${escapeHTML(new Date(x.date).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}))}</time></div><p>${escapeHTML(x.text)}</p><button class="linkbtn" type="button" data-delete-growth="${Number(x.id)}">Remove memory</button></article>`).join('');el.querySelectorAll('[data-delete-growth]').forEach(b=>b.addEventListener('click',()=>{if(!confirm('Remove this saved moment?'))return;const d=getData();d.growthWins=(d.growthWins||[]).filter(x=>Number(x.id)!==Number(b.dataset.deleteGrowth));if(putData(d)){renderGrowthGarden();toast('Saved moment removed.')}}))}
       renderGrowthGarden();window.addEventListener('calmroot-cloud-data-loaded',renderGrowthGarden);
 
+      let showFullJournalHistory=false;
       $('entrySearch').addEventListener('input',renderEntries);
+      $('journalHistoryToggle').addEventListener('click',()=>{showFullJournalHistory=!showFullJournalHistory;$('journalHistoryToggle').setAttribute('aria-expanded',String(showFullJournalHistory));$('journalHistoryToggle').textContent=showFullJournalHistory?'Show recent entries':'View full journal history';renderEntries()});
       $('saveJournal').addEventListener('click',()=>{const value=$('journalText').value.trim();if(!value){toast('Write a few words first, or choose a prompt.');return}const tags=$('journalTags').value.split(',').map(t=>t.trim()).filter(Boolean).slice(0,10);const d=getData();d.notes.unshift({id:Date.now(),text:value,date:new Date().toISOString(),tags});d.notes=d.notes.slice(0,100);if(putData(d)){$('journalText').value='';$('journalTags').value='';updateJournalCount();renderEntries();toast(window.calmrootCloud?.user?'Reflection saved and syncing to your account.':'Reflection saved on this device. Preview mode does not sync.')}});
-      function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-      function renderEntries(){const d=getData(),el=$('entryList'),query=($('entrySearch')?.value||'').trim().toLocaleLowerCase();let items=[...(d.moods||[]).map(x=>({...x,type:'mood'})),...(d.notes||[]).map(x=>({...x,type:'note'}))].sort((a,b)=>(b.id||0)-(a.id||0));if(query)items=items.filter(x=>[x.type,x.mood,x.note,x.text,...(x.tags||[])].filter(Boolean).join(' ').toLocaleLowerCase().includes(query));items=items.slice(0,30);if(!items.length){el.innerHTML='<p class="empty">'+(query?'No entries match that search. Try another word or tag.':'Nothing saved yet. That\'s okay.')+'</p>';return}el.innerHTML=items.map(x=>`<div class="entry"><time>${new Date(x.date).toLocaleString()} · ${x.type==='mood'?'Check-in':'Journal reflection'}</time><p>${x.type==='mood'?'Feeling: '+escapeHTML(x.mood)+(x.note?' — '+escapeHTML(x.note):''):escapeHTML(x.text)}</p>${x.type==='note'&&x.tags?.length?'<div class="small">Tags: '+x.tags.map(escapeHTML).join(' · ')+'</div>':''}</div>`).join('')}
-
-      // Read-only history view using the existing notes array; does not change saving or authentication.
-      function renderJournalHistory(){
-        const list=$('journalHistoryList'),count=$('journalHistoryCount');
-        if(!list||!count)return;
-        const query=($('journalHistorySearch')?.value||'').trim().toLocaleLowerCase();
-        const notes=(getData().notes||[]).slice().sort((a,b)=>{
-          const at=Number(a.id)||new Date(a.date||0).getTime();
-          const bt=Number(b.id)||new Date(b.date||0).getTime();
-          return bt-at;
-        });
-        const filtered=notes.filter(note=>[note.text,...(Array.isArray(note.tags)?note.tags:[])].filter(Boolean).join(' ').toLocaleLowerCase().includes(query));
-        count.textContent=filtered.length+' reflection'+(filtered.length===1?'':'s');
-        if(!filtered.length){list.innerHTML='<p class="empty">'+(query?'No reflections match that search. Try another word or tag.':'No reflections saved yet. Your journal history will appear here after you save a reflection.')+'</p>';return;}
-        list.innerHTML=filtered.map(note=>{
-          const date=note.date?new Date(note.date):null;
-          const dateLabel=date&&!Number.isNaN(date.getTime())?date.toLocaleString():'Date unavailable';
-          const tags=Array.isArray(note.tags)?note.tags.filter(Boolean):[];
-          return '<article class="journal-history-item"><time>'+escapeHTML(dateLabel)+'</time><p>'+escapeHTML(note.text||'')+'</p>'+(tags.length?'<div class="journal-history-tags">'+tags.map(tag=>'<span class="journal-history-tag">'+escapeHTML(tag)+'</span>').join('')+'</div>':'')+'</article>';
-        }).join('');
-      }
-      $('toggleJournalHistory')?.addEventListener('click',()=>{
-        const panel=$('journalHistoryPanel'),button=$('toggleJournalHistory');
-        const opening=panel.classList.contains('hidden');
-        panel.classList.toggle('hidden',!opening);
-        button.setAttribute('aria-expanded',String(opening));
-        button.textContent=opening?'Hide journal history':'View full journal history';
-        if(opening){renderJournalHistory();panel.scrollIntoView({behavior:'smooth',block:'nearest'});}
-      });
-      $('journalHistorySearch')?.addEventListener('input',renderJournalHistory);
-      $('saveJournal')?.addEventListener('click',renderJournalHistory);
-      window.addEventListener('calmroot-cloud-data-loaded',renderJournalHistory);
+      function escapeHTML(s){return String(s??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]))}
+      function renderEntries(){const d=getData(),el=$('entryList'),query=($('entrySearch')?.value||'').trim().toLocaleLowerCase();let items=[...(d.moods||[]).map(x=>({...x,type:'mood'})),...(d.notes||[]).map(x=>({...x,type:'note'}))].sort((a,b)=>(b.id||0)-(a.id||0));if(query)items=items.filter(x=>[x.type,x.mood,x.note,x.text,...(x.tags||[])].filter(Boolean).join(' ').toLocaleLowerCase().includes(query));const limit=(showFullJournalHistory||query)?items.length:30;if(!items.length){el.innerHTML='<p class="empty">'+(query?'No entries match that search. Try another word or tag.':"Nothing saved yet. That's okay.")+'</p>';return}el.innerHTML=items.slice(0,limit).map(x=>`<div class="entry"><time>${escapeHTML(new Date(x.date).toLocaleString())} · ${x.type==='mood'?'Check-in':'Journal reflection'}</time><p>${x.type==='mood'?'Feeling: '+escapeHTML(x.mood)+(x.note?' — '+escapeHTML(x.note):''):escapeHTML(x.text)}</p>${x.type==='note'&&x.tags?.length?'<div class="small">Tags: '+x.tags.map(escapeHTML).join(' · ')+'</div>':''}</div>`).join('')}
       let calendarMonthDate=new Date();calendarMonthDate=new Date(calendarMonthDate.getFullYear(),calendarMonthDate.getMonth(),1);
       let selectedCalendarDate=localDateKey(new Date());
       const moodIcons={Calm:'🌿',Okay:'☁️',Anxious:'🌧️',Low:'🌙',Overwhelmed:'🍃'};
