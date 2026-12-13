@@ -1526,7 +1526,7 @@ body.modal-open #appNav, body:has([role="dialog"]:not([hidden])) #appNav {
     box-sizing: border-box;
   }
 </style>
-\n
+
 <style id="calmroot-my-journal-page-style">
   /* Keep legacy elements available to the existing journal code, but move their visible experience to My Journal. */
   #journalPanel > .field:has(#entrySearch),
@@ -1555,6 +1555,76 @@ body.modal-open #appNav, body:has([role="dialog"]:not([hidden])) #appNav {
   #myJournalPage .entry { overflow-wrap: anywhere; }
   #myJournalPage .journal-entry-subject { margin: 8px 0 4px; font-size: 1.05rem; line-height: 1.4; }
   #myJournalPage .journal-back { margin-bottom: 12px; }
+</style>
+
+
+<style id="calmroot-journal-interface-cleanup">
+  /* Consistent spacing and legible data actions in the Check-in journal. */
+  #journalPanel { min-width:0; }
+  #journalPanel .journal-save-button,
+  #journalPanel .journal-open-button {
+    display:flex !important;
+    width:100% !important;
+    min-height:52px;
+    box-sizing:border-box;
+    align-items:center;
+    justify-content:center;
+    margin:14px 0 0 !important;
+    padding:13px 16px !important;
+    line-height:1.35;
+    white-space:normal;
+    text-align:center;
+  }
+  #journalPanel .journal-open-button { margin-top:12px !important; }
+  #journalPanel .journal-data-actions {
+    display:flex !important;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:6px 18px;
+    margin-top:14px;
+    padding-top:12px;
+    border-top:1px solid var(--line, rgba(220,200,245,.22));
+  }
+  #journalPanel .journal-data-actions .linkbtn,
+  #journalPanel .journal-data-actions #exportData,
+  #journalPanel .journal-data-actions #deleteData {
+    display:inline-flex !important;
+    width:auto !important;
+    min-height:40px;
+    align-items:center;
+    padding:7px 0 !important;
+    margin:0 !important;
+    border:0 !important;
+    border-radius:0 !important;
+    box-shadow:none !important;
+    background:transparent !important;
+    opacity:1 !important;
+    filter:none !important;
+    font:inherit;
+    text-align:left;
+    text-decoration:underline !important;
+    text-underline-offset:3px;
+    overflow-wrap:anywhere;
+  }
+  body:not([data-theme="light"]) #journalPanel .journal-data-actions .linkbtn {
+    color:#e2d0ff !important;
+    -webkit-text-fill-color:#e2d0ff !important;
+    text-decoration-color:#bfa0ef !important;
+  }
+  body[data-theme="light"] #journalPanel .journal-data-actions .linkbtn {
+    color:#624282 !important;
+    -webkit-text-fill-color:#624282 !important;
+    text-decoration-color:#9676b6 !important;
+  }
+  #journalPanel .journal-data-actions .linkbtn:focus-visible {
+    outline:2px solid #c7a5ef !important;
+    outline-offset:3px;
+    border-radius:4px !important;
+  }
+  @media (max-width:480px) {
+    #journalPanel .journal-data-actions { display:grid !important; grid-template-columns:1fr; gap:2px; }
+    #journalPanel .journal-data-actions .linkbtn { width:100% !important; }
+  }
 </style>
 
 </head>
@@ -1661,11 +1731,14 @@ body.modal-open #appNav, body:has([role="dialog"]:not([hidden])) #appNav {
         <div class="field"><label for="journalSubject">Subject or topic <span aria-hidden="true">*</span></label><input id="journalSubject" type="text" maxlength="120" placeholder="Enter a subject for this journal entry" autocomplete="off" required aria-describedby="journalSubjectHelp"/><span class="small" id="journalSubjectHelp">Add a clear subject so you can recognise and find this reflection later.</span></div>
         <div class="field"><label for="journalText">Your reflection</label><textarea id="journalText" maxlength="4000" placeholder="You can start anywhere. There is no right way to journal…"></textarea><div class="small" id="journalCount" aria-live="polite">0 / 4000 characters</div></div>
         <div class="field"><label for="journalTags">Tags (optional)</label><input id="journalTags" maxlength="120" placeholder="e.g. work, relationships, self-care"/><span class="small">Separate tags with commas. Tags help you search your entries later.</span></div>
-        <button class="btn secondary" id="saveJournal" type="button">Save private reflection</button>
+        <button class="btn secondary journal-save-button" id="saveJournal" type="button">Save private reflection</button>
         <div class="field"><label for="entrySearch">Search saved reflections and check-ins</label><input id="entrySearch" type="search" placeholder="Search words, tags, or moods…" autocomplete="off"/></div>
         <div class="field"><label for="entryList">Recent check-ins and notes</label><div id="entryList" aria-live="polite"><p class="empty">Nothing saved yet. That's okay.</p></div></div>
-        <button class="btn secondary" id="openMyJournal" type="button" style="width:100%;margin-top:8px">📖 My Journal</button>
-        <button class="linkbtn" id="exportData" type="button">Export my data</button> <button class="linkbtn" id="deleteData" type="button">Delete all saved data</button>
+        <button class="btn secondary journal-open-button" id="openMyJournal" type="button">📖 My Journal</button>
+        <div class="journal-data-actions" aria-label="Journal data controls">
+          <button class="linkbtn" id="exportData" type="button">Export my data</button>
+          <button class="linkbtn" id="deleteData" type="button">Delete all saved data</button>
+        </div>
       </article>
     </section>
 
