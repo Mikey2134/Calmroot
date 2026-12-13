@@ -1511,6 +1511,25 @@ body.modal-open #appNav, body:has([role="dialog"]:not([hidden])) #appNav {
 }
 </style>
 
+
+<style id="calmroot-journal-history-polish">
+  /* Dedicated journal history page; leaves the existing journal editor unchanged. */
+  #journalHistoryPage { width:100%; min-width:0; margin:0 0 24px; }
+  #journalHistoryPage .section-head { margin-bottom:14px; }
+  #journalHistoryBack { margin:0 0 16px; }
+  #journalHistoryList { display:grid; gap:10px; min-width:0; }
+  #journalHistoryList .journal-history-item { box-sizing:border-box; min-width:0; white-space:normal; border-radius:16px; padding:14px 16px; }
+  #journalHistoryList .journal-history-item time { display:block; margin-bottom:7px; font-size:.82rem; color:var(--muted); }
+  #journalHistoryList .journal-history-item p { margin:0 0 6px; overflow-wrap:anywhere; line-height:1.55; }
+  #journalEntryDetail { min-width:0; }
+  #journalEntryText { margin-top:14px; line-height:1.75; overflow-wrap:anywhere; }
+  @media(max-width:600px) {
+    #journalHistoryPage { padding:16px; }
+    #journalHistoryList .journal-history-item { padding:13px; }
+    #journalHistoryPage .field input { width:100%; min-width:0; }
+  }
+</style>
+
 </head>
 <body>
 
@@ -1615,8 +1634,7 @@ body.modal-open #appNav, body:has([role="dialog"]:not([hidden])) #appNav {
         <div class="field"><label for="journalText">Your reflection</label><textarea id="journalText" maxlength="4000" placeholder="You can start anywhere. There is no right way to journal…"></textarea><div class="small" id="journalCount" aria-live="polite">0 / 4000 characters</div></div>
         <div class="field"><label for="journalTags">Tags (optional)</label><input id="journalTags" maxlength="120" placeholder="e.g. work, relationships, self-care"/><span class="small">Separate tags with commas. Tags help you search your entries later.</span></div>
         <button class="btn secondary" id="saveJournal" type="button">Save private reflection</button>
-        <div class="field"><label for="entrySearch">Search saved reflections and check-ins</label><input id="entrySearch" type="search" placeholder="Search words, tags, or moods…" autocomplete="off"/></div>
-        <div class="field"><label for="entryList">Recent check-ins and notes</label><div id="entryList" aria-live="polite"><p class="empty">Nothing saved yet. That's okay.</p></div></div>
+        <button class="btn secondary" id="showJournalHistory" type="button">📖 Show journal</button>
         <button class="linkbtn" id="exportData" type="button">Export my data</button> <button class="linkbtn" id="deleteData" type="button">Delete all saved data</button>
       </article>
     </section>
@@ -1782,6 +1800,21 @@ body.modal-open #appNav, body:has([role="dialog"]:not([hidden])) #appNav {
       </div>
     </section>
     <footer class="footer"><div><strong>CALMROOT</strong><br>Made for small moments of steadiness. You deserve care, even on difficult days.</div><div><button class="linkbtn" id="aboutBtn" type="button">Privacy & safety</button><br><span>Works in a modern browser. Installable on supported Android devices.</span></div></footer>
+  <section id="journalHistoryPage" class="card" aria-labelledby="journalHistoryTitle" style="display:none">
+    <div class="section-head"><div><h2 id="journalHistoryTitle">My Journal</h2><p class="hint">Your reflections, saved in one quiet place.</p></div></div>
+    <button class="btn secondary" id="journalHistoryBack" type="button">← Back to journal</button>
+    <div id="journalHistoryListView">
+      <div class="field"><label for="journalHistorySearch">Search your journal</label><input id="journalHistorySearch" type="search" placeholder="Search entries or tags…" autocomplete="off"></div>
+      <div id="journalHistoryList" aria-live="polite"><p class="empty">No journal entries yet. Your saved reflections will appear here.</p></div>
+    </div>
+    <article id="journalEntryDetail" hidden>
+      <button class="linkbtn" id="journalEntryBack" type="button">← All journal entries</button>
+      <p class="small" id="journalEntryDate"></p><h3 id="journalEntryHeading">Your reflection</h3>
+      <div id="journalEntryText" class="journal-entry-full" style="white-space:pre-wrap;overflow-wrap:anywhere"></div>
+      <p class="small" id="journalEntryTags"></p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button class="btn secondary" id="journalEntryEdit" type="button">Edit entry</button><button class="btn secondary" id="journalEntryDelete" type="button">Delete entry</button></div>
+    </article>
+  </section>
   </main>
 
   <section id="breathDialog" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="breathTitle">
@@ -2136,6 +2169,17 @@ body.modal-open #appNav, body:has([role="dialog"]:not([hidden])) #appNav {
       $('saveJournal').addEventListener('click',()=>{const value=$('journalText').value.trim();if(!value){toast('Write a few words first, or choose a prompt.');return}const tags=$('journalTags').value.split(',').map(t=>t.trim()).filter(Boolean).slice(0,10);const d=getData();d.notes.unshift({id:Date.now(),text:value,date:new Date().toISOString(),tags});d.notes=d.notes.slice(0,100);if(putData(d)){$('journalText').value='';$('journalTags').value='';updateJournalCount();renderEntries();toast(window.calmrootCloud?.user?'Reflection saved and syncing to your account.':'Reflection saved on this device. Preview mode does not sync.')}});
       function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
       function renderEntries(){const d=getData(),el=$('entryList'),query=($('entrySearch')?.value||'').trim().toLocaleLowerCase();let items=[...(d.moods||[]).map(x=>({...x,type:'mood'})),...(d.notes||[]).map(x=>({...x,type:'note'}))].sort((a,b)=>(b.id||0)-(a.id||0));if(query)items=items.filter(x=>[x.type,x.mood,x.note,x.text,...(x.tags||[])].filter(Boolean).join(' ').toLocaleLowerCase().includes(query));items=items.slice(0,30);if(!items.length){el.innerHTML='<p class="empty">'+(query?'No entries match that search. Try another word or tag.':'Nothing saved yet. That\'s okay.')+'</p>';return}el.innerHTML=items.map(x=>`<div class="entry"><time>${new Date(x.date).toLocaleString()} · ${x.type==='mood'?'Check-in':'Journal reflection'}</time><p>${x.type==='mood'?'Feeling: '+escapeHTML(x.mood)+(x.note?' — '+escapeHTML(x.note):''):escapeHTML(x.text)}</p>${x.type==='note'&&x.tags?.length?'<div class="small">Tags: '+x.tags.map(escapeHTML).join(' · ')+'</div>':''}</div>`).join('')}
+      function renderJournalHistory(){const list=$('journalHistoryList');if(!list)return;const query=($('journalHistorySearch')?.value||'').trim().toLocaleLowerCase();let notes=[...(getData().notes||[])].sort((a,b)=>new Date(b.date)-new Date(a.date));if(query)notes=notes.filter(n=>[n.text,...(n.tags||[])].filter(Boolean).join(' ').toLocaleLowerCase().includes(query));if(!notes.length){list.innerHTML='<p class="empty">'+(query?'No journal entries match that search.':'No journal entries yet. Save a reflection and it will appear here.')+'</p>';return}list.innerHTML=notes.map(n=>`<button type="button" class="entry journal-history-item" data-journal-id="${String(n.id)}" style="display:block;width:100%;text-align:left;cursor:pointer"><time>${new Date(n.date).toLocaleString()}</time><p>${escapeHTML((n.text||'').slice(0,180))}${(n.text||'').length>180?'…':''}</p>${n.tags?.length?'<div class="small">Tags: '+n.tags.map(escapeHTML).join(' · ')+'</div>':''}</button>`).join('');list.querySelectorAll('[data-journal-id]').forEach(btn=>btn.addEventListener('click',()=>openJournalEntry(btn.dataset.journalId)))}
+      let activeJournalId=null;
+      function openJournalEntry(id){const n=(getData().notes||[]).find(x=>String(x.id)===String(id));if(!n)return;activeJournalId=n.id;$('journalHistoryListView').hidden=true;$('journalEntryDetail').hidden=false;$('journalEntryDate').textContent=new Date(n.date).toLocaleString();$('journalEntryText').textContent=n.text||'';$('journalEntryTags').textContent=n.tags?.length?'Tags: '+n.tags.join(' · '):'';$('journalEntryHeading').textContent='Your reflection';showPage('journalHistory');}
+      function closeJournalEntry(){$('journalHistoryListView').hidden=false;$('journalEntryDetail').hidden=true;activeJournalId=null;renderJournalHistory()}
+      $('showJournalHistory')?.addEventListener('click',()=>{renderJournalHistory();closeJournalEntry();showPage('journalHistory')});
+      $('journalHistoryBack')?.addEventListener('click',()=>showPage('reflect'));
+      $('journalEntryBack')?.addEventListener('click',closeJournalEntry);
+      $('journalHistorySearch')?.addEventListener('input',renderJournalHistory);
+      $('journalEntryEdit')?.addEventListener('click',()=>{const n=(getData().notes||[]).find(x=>String(x.id)===String(activeJournalId));if(!n)return;$('journalText').value=n.text||'';$('journalTags').value=(n.tags||[]).join(', ');updateJournalCount();showPage('reflect');$('journalText').focus();toast('Entry loaded into the editor. Saving creates a new entry; the original remains saved.')});
+      $('journalEntryDelete')?.addEventListener('click',()=>{if(activeJournalId==null||!confirm('Delete this journal entry? This cannot be undone.'))return;const d=getData();d.notes=(d.notes||[]).filter(x=>String(x.id)!==String(activeJournalId));if(putData(d)){closeJournalEntry();renderEntries();toast('Journal entry deleted.')}});
+
       let calendarMonthDate=new Date();calendarMonthDate=new Date(calendarMonthDate.getFullYear(),calendarMonthDate.getMonth(),1);
       let selectedCalendarDate=localDateKey(new Date());
       const moodIcons={Calm:'🌿',Okay:'☁️',Anxious:'🌧️',Low:'🌙',Overwhelmed:'🍃'};
@@ -2237,7 +2281,7 @@ body.modal-open #appNav, body:has([role="dialog"]:not([hidden])) #appNav {
   const $ = (id)=>document.getElementById(id);
   const nav=document.getElementById('appNav');
   if(!nav) return;
-  const pages={home:[],path:[],reflect:[],routine:[],space:[],settings:[]};
+  const pages={home:[],path:[],reflect:[],routine:[],space:[],settings:[],journalHistory:[]};
   const shell=document.querySelector('.shell');
   // Treat every direct child of the app shell as Home content by default, then
   // explicitly move the known sections to their own tabs below. This prevents
@@ -2274,6 +2318,7 @@ body.modal-open #appNav, body:has([role="dialog"]:not([hidden])) #appNav {
   add('space',confidenceHead);
   add('space',shell.querySelector('.notice'));
   add('settings',$('settingsPage'));
+  add('journalHistory',$('journalHistoryPage'));
   function showPage(name,updateHash=true){
     if(!pages[name]) name='home';
     // Enforce visibility inline: several mobile-specific rules in this long stylesheet
