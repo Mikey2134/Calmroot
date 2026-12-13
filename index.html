@@ -2238,8 +2238,21 @@ body.modal-open #appNav, body:has([role="dialog"]:not([hidden])) #appNav {
   const nav=document.getElementById('appNav');
   if(!nav) return;
   const pages={home:[],path:[],reflect:[],routine:[],space:[],settings:[]};
-  const add=(page,el)=>{if(el){el.dataset.appPage=page;el.classList.add('app-page');pages[page].push(el)}};
   const shell=document.querySelector('.shell');
+  // Treat every direct child of the app shell as Home content by default, then
+  // explicitly move the known sections to their own tabs below. This prevents
+  // unregistered Home sections from remaining visible on every tab in an
+  // installed PWA or when the browser restores an older page state.
+  const add=(page,el)=>{
+    if(!el) return;
+    Object.keys(pages).forEach(key=>{pages[key]=pages[key].filter(item=>item!==el)});
+    el.dataset.appPage=page;
+    el.classList.add('app-page');
+    pages[page].push(el);
+  };
+  [...shell.children].forEach(el=>{
+    if(!el.matches('.topbar, #appNav')) add('home',el);
+  });
   const directHeads=[...shell.querySelectorAll(':scope > .section-head')];
   add('home',$('appWelcome'));
   add('home',shell.querySelector('.hero'));
