@@ -1526,7 +1526,25 @@ body.modal-open #appNav, body:has([role="dialog"]:not([hidden])) #appNav {
     box-sizing: border-box;
   }
 </style>
-\n</head>
+\n
+<style id="calmroot-my-journal-page-style">
+  /* Keep legacy elements available to the existing journal code, but move their visible experience to My Journal. */
+  #journalPanel > .field:has(#entrySearch),
+  #journalPanel > .field:has(#entryList) {
+    display: none !important;
+  }
+  #myJournalPage { margin-top: 18px; }
+  #myJournalPage .journal-page-head {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap;
+  }
+  #myJournalPage .journal-page-list { display: grid; gap: 12px; }
+  #myJournalPage .entry { overflow-wrap: anywhere; }
+  #myJournalPage .journal-entry-subject { margin: 8px 0 4px; font-size: 1.05rem; line-height: 1.4; }
+  #myJournalPage .journal-back { margin-bottom: 12px; }
+</style>
+
+</head>
 <body>
 
   <section id="authShell" class="auth-shell" aria-label="CALMROOT sign in and profile setup">
@@ -1633,10 +1651,30 @@ body.modal-open #appNav, body:has([role="dialog"]:not([hidden])) #appNav {
         <button class="btn secondary" id="saveJournal" type="button">Save private reflection</button>
         <div class="field"><label for="entrySearch">Search saved reflections and check-ins</label><input id="entrySearch" type="search" placeholder="Search words, tags, or moods…" autocomplete="off"/></div>
         <div class="field"><label for="entryList">Recent check-ins and notes</label><div id="entryList" aria-live="polite"><p class="empty">Nothing saved yet. That's okay.</p></div></div>
+        <button class="btn secondary" id="openMyJournal" type="button" style="width:100%;margin-top:8px">📖 My Journal</button>
         <button class="linkbtn" id="exportData" type="button">Export my data</button> <button class="linkbtn" id="deleteData" type="button">Delete all saved data</button>
       </article>
     </section>
 
+
+
+    <section class="card" id="myJournalPage" aria-labelledby="myJournalTitle">
+      <button class="btn secondary journal-back" id="myJournalBack" type="button">← Back to Check-in</button>
+      <div class="journal-page-head">
+        <div>
+          <div class="eyebrow">YOUR PRIVATE REFLECTIONS</div>
+          <h2 class="panel-title" id="myJournalTitle">My Journal</h2>
+          <p class="hint">Your saved journal reflections and check-ins, together in one private place.</p>
+        </div>
+      </div>
+      <div class="field">
+        <label for="myJournalSearch">Search your journal</label>
+        <input id="myJournalSearch" type="search" placeholder="Search subjects, reflections, tags, or moods…" autocomplete="off"/>
+      </div>
+      <div id="myJournalEntries" class="journal-page-list" aria-live="polite">
+        <p class="empty">Loading your saved entries…</p>
+      </div>
+    </section>
 
     <section class="card calendar-card" aria-labelledby="moodCalendarTitle">
       <div class="calendar-head">
@@ -2253,7 +2291,7 @@ body.modal-open #appNav, body:has([role="dialog"]:not([hidden])) #appNav {
   const $ = (id)=>document.getElementById(id);
   const nav=document.getElementById('appNav');
   if(!nav) return;
-  const pages={home:[],path:[],reflect:[],routine:[],space:[],settings:[]};
+  const pages={home:[],path:[],reflect:[],routine:[],space:[],settings:[],journal:[]};
   const shell=document.querySelector('.shell');
   // Treat every direct child of the app shell as Home content by default, then
   // explicitly move the known sections to their own tabs below. This prevents
@@ -2290,6 +2328,24 @@ body.modal-open #appNav, body:has([role="dialog"]:not([hidden])) #appNav {
   add('space',confidenceHead);
   add('space',shell.querySelector('.notice'));
   add('settings',$('settingsPage'));
+  add('journal',$('myJournalPage'));
+  const journalEscape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function renderMyJournal(){
+    const list=$('myJournalEntries');
+    if(!list)return;
+    let data={};
+    try{data=JSON.parse(localStorage.getItem('calmroot-v1')||'{"moods":[],"notes":[]}')}catch(e){data={moods:[],notes:[]}}
+    const query=($('myJournalSearch')?.value||'').trim().toLocaleLowerCase();
+    let items=[...(data.notes||[]).map(x=>({...x,type:'note'})),...(data.moods||[]).map(x=>({...x,type:'mood'}))]
+      .sort((a,b)=>new Date(b.date||0).getTime()-new Date(a.date||0).getTime());
+    if(query)items=items.filter(x=>[x.subject,x.text,x.mood,x.note,x.type,...(x.tags||[])].filter(Boolean).join(' ').toLocaleLowerCase().includes(query));
+    if(!items.length){list.innerHTML='<p class="empty">'+(query?'No entries match your search. Try another word or tag.':'Your journal is empty for now. Saved reflections and check-ins will appear here.')+'</p>';return}
+    list.innerHTML=items.map(x=>'<article class="entry"><time>'+journalEscape(x.date?new Date(x.date).toLocaleString():'')+' · '+(x.type==='mood'?'Check-in':'Journal reflection')+'</time>'+(x.type==='note'&&x.subject?'<h3 class="journal-entry-subject">'+journalEscape(x.subject)+'</h3>':'')+'<p>'+(x.type==='mood'?'Feeling: '+journalEscape(x.mood)+(x.note?' — '+journalEscape(x.note):''):journalEscape(x.text))+'</p>'+(x.type==='note'&&x.tags?.length?'<div class="small">Tags: '+x.tags.map(journalEscape).join(' · ')+'</div>':'')+'</article>').join('');
+  }
+  $('openMyJournal')?.addEventListener('click',()=>{showPage('journal');renderMyJournal()});
+  $('myJournalBack')?.addEventListener('click',()=>showPage('reflect'));
+  $('myJournalSearch')?.addEventListener('input',renderMyJournal);
+  window.addEventListener('calmroot-cloud-data-loaded',()=>{if(document.body.dataset.currentPage==='journal')renderMyJournal()});
   function showPage(name,updateHash=true){
     if(!pages[name]) name='home';
     // Enforce visibility inline: several mobile-specific rules in this long stylesheet
