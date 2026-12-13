@@ -1627,6 +1627,64 @@ body.modal-open #appNav, body:has([role="dialog"]:not([hidden])) #appNav {
   }
 </style>
 
+
+<style id="calmroot-journal-colour-contrast-fix">
+  /* Improve contrast in the Check-in journal, especially in light lavender mode. */
+  body[data-theme="light"] #journalPanel .journal-save-button,
+  body[data-theme="light"] #journalPanel .journal-open-button,
+  html[data-theme="light"] body #journalPanel .journal-save-button,
+  html[data-theme="light"] body #journalPanel .journal-open-button {
+    background:#6b4b86 !important;
+    border:1px solid #5b3c75 !important;
+    color:#ffffff !important;
+    -webkit-text-fill-color:#ffffff !important;
+    opacity:1 !important;
+    text-shadow:none !important;
+    box-shadow:0 2px 0 rgba(53,35,72,.12) !important;
+  }
+  body[data-theme="light"] #journalPanel .journal-save-button:disabled,
+  html[data-theme="light"] body #journalPanel .journal-save-button:disabled {
+    background:#e9e0f1 !important;
+    border:1px solid #c8b5dc !important;
+    color:#59436d !important;
+    -webkit-text-fill-color:#59436d !important;
+    opacity:1 !important;
+    box-shadow:none !important;
+  }
+  body[data-theme="light"] #journalPanel .journal-save-button:focus-visible,
+  body[data-theme="light"] #journalPanel .journal-open-button:focus-visible {
+    outline:3px solid #b89ad4 !important;
+    outline-offset:3px;
+  }
+  body[data-theme="light"] #journalPanel .journal-data-actions .linkbtn {
+    color:#593b73 !important;
+    -webkit-text-fill-color:#593b73 !important;
+    text-decoration-color:#795a96 !important;
+    background:transparent !important;
+    opacity:1 !important;
+  }
+  body[data-theme="light"] #journalPanel .field label,
+  body[data-theme="light"] #journalPanel .field .hint,
+  body[data-theme="light"] #journalPanel .field p {
+    color:#51465c;
+  }
+  body[data-theme="light"] #journalPanel input,
+  body[data-theme="light"] #journalPanel textarea {
+    background:#fbf7ff !important;
+    color:#30283a !important;
+    -webkit-text-fill-color:#30283a !important;
+    border-color:#d7c9e5 !important;
+  }
+  body[data-theme="dark"] #journalPanel .journal-save-button,
+  body[data-theme="dark"] #journalPanel .journal-open-button {
+    background:#493655 !important;
+    border:1px solid #7d6591 !important;
+    color:#f7f0ff !important;
+    -webkit-text-fill-color:#f7f0ff !important;
+    opacity:1 !important;
+  }
+</style>
+
 </head>
 <body>
 
