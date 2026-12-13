@@ -1539,6 +1539,12 @@ body.modal-open #appNav, body:has([role="dialog"]:not([hidden])) #appNav {
     gap: 12px; flex-wrap: wrap;
   }
   #myJournalPage .journal-page-list { display: grid; gap: 12px; }
+  #myJournalPage .journal-date-list { display: grid; gap: 8px; }
+  #myJournalPage .journal-date-button { width:100%; text-align:left; padding:14px 16px; border:1px solid var(--line,rgba(220,200,245,.25)); border-radius:14px; background:rgba(190,155,225,.08); color:inherit; font:inherit; cursor:pointer; }
+  #myJournalPage .journal-date-button[aria-pressed="true"] { border-color:#c7a5ef; background:rgba(190,155,225,.2); box-shadow:0 0 0 1px rgba(199,165,239,.25); }
+  #myJournalPage .journal-date-button small { display:block; margin-top:4px; opacity:.78; }
+  #myJournalPage .journal-day-detail { margin-top:18px; padding-top:16px; border-top:1px solid var(--line,rgba(220,200,245,.25)); }
+  #myJournalPage .journal-day-detail .entry + .entry { margin-top:12px; }
   #myJournalPage .entry { overflow-wrap: anywhere; }
   #myJournalPage .journal-entry-subject { margin: 8px 0 4px; font-size: 1.05rem; line-height: 1.4; }
   #myJournalPage .journal-back { margin-bottom: 12px; }
@@ -1668,11 +1674,14 @@ body.modal-open #appNav, body:has([role="dialog"]:not([hidden])) #appNav {
         </div>
       </div>
       <div class="field">
-        <label for="myJournalSearch">Search your journal</label>
-        <input id="myJournalSearch" type="search" placeholder="Search subjects, reflections, tags, or moods…" autocomplete="off"/>
+        <label>Choose a date</label>
+        <p class="hint">Select a date to read the journal entries and check-ins saved on that day.</p>
+        <div id="myJournalDates" class="journal-date-list" aria-live="polite">
+          <p class="empty">Loading your saved dates…</p>
+        </div>
       </div>
-      <div id="myJournalEntries" class="journal-page-list" aria-live="polite">
-        <p class="empty">Loading your saved entries…</p>
+      <div id="myJournalDayDetail" class="journal-day-detail" aria-live="polite">
+        <p class="empty">Choose a date above to see what you wrote.</p>
       </div>
     </section>
 
@@ -2330,21 +2339,55 @@ body.modal-open #appNav, body:has([role="dialog"]:not([hidden])) #appNav {
   add('settings',$('settingsPage'));
   add('journal',$('myJournalPage'));
   const journalEscape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let selectedJournalDate='';
+  function journalDateKey(value){
+    const d=new Date(value);
+    if(Number.isNaN(d.getTime()))return '';
+    return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  }
   function renderMyJournal(){
-    const list=$('myJournalEntries');
-    if(!list)return;
+    const dateList=$('myJournalDates'), detail=$('myJournalDayDetail');
+    if(!dateList||!detail)return;
     let data={};
     try{data=JSON.parse(localStorage.getItem('calmroot-v1')||'{"moods":[],"notes":[]}')}catch(e){data={moods:[],notes:[]}}
-    const query=($('myJournalSearch')?.value||'').trim().toLocaleLowerCase();
-    let items=[...(data.notes||[]).map(x=>({...x,type:'note'})),...(data.moods||[]).map(x=>({...x,type:'mood'}))]
-      .sort((a,b)=>new Date(b.date||0).getTime()-new Date(a.date||0).getTime());
-    if(query)items=items.filter(x=>[x.subject,x.text,x.mood,x.note,x.type,...(x.tags||[])].filter(Boolean).join(' ').toLocaleLowerCase().includes(query));
-    if(!items.length){list.innerHTML='<p class="empty">'+(query?'No entries match your search. Try another word or tag.':'Your journal is empty for now. Saved reflections and check-ins will appear here.')+'</p>';return}
-    list.innerHTML=items.map(x=>'<article class="entry"><time>'+journalEscape(x.date?new Date(x.date).toLocaleString():'')+' · '+(x.type==='mood'?'Check-in':'Journal reflection')+'</time>'+(x.type==='note'&&x.subject?'<h3 class="journal-entry-subject">'+journalEscape(x.subject)+'</h3>':'')+'<p>'+(x.type==='mood'?'Feeling: '+journalEscape(x.mood)+(x.note?' — '+journalEscape(x.note):''):journalEscape(x.text))+'</p>'+(x.type==='note'&&x.tags?.length?'<div class="small">Tags: '+x.tags.map(journalEscape).join(' · ')+'</div>':'')+'</article>').join('');
+    const items=[
+      ...(data.notes||[]).map(x=>({...x,type:'note'})),
+      ...(data.moods||[]).map(x=>({...x,type:'mood'}))
+    ].map(x=>({...x,dayKey:journalDateKey(x.date)}))
+     .filter(x=>x.dayKey)
+     .sort((a,b)=>new Date(b.date||0).getTime()-new Date(a.date||0).getTime());
+    const grouped={};
+    items.forEach(item=>(grouped[item.dayKey]||(grouped[item.dayKey]=[])).push(item));
+    const dates=Object.keys(grouped).sort((a,b)=>b.localeCompare(a));
+    if(!dates.length){
+      dateList.innerHTML='<p class="empty">Your journal is empty for now. Saved reflections and check-ins will appear here.</p>';
+      detail.innerHTML='<p class="empty">When you save an entry, its date will appear here.</p>';
+      selectedJournalDate='';
+      return;
+    }
+    if(!selectedJournalDate||!grouped[selectedJournalDate])selectedJournalDate=dates[0];
+    dateList.innerHTML=dates.map(day=>{
+      const count=grouped[day].length;
+      const label=new Date(day+'T12:00:00').toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+      return '<button type="button" class="journal-date-button" data-journal-date="'+day+'" aria-pressed="'+(day===selectedJournalDate?'true':'false')+'">'+journalEscape(label)+'<small>'+count+' saved '+(count===1?'entry':'entries')+'</small></button>';
+    }).join('');
+    const chosen=grouped[selectedJournalDate]||[];
+    const chosenLabel=new Date(selectedJournalDate+'T12:00:00').toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+    detail.innerHTML='<h3 class="panel-title">'+journalEscape(chosenLabel)+'</h3>'+chosen.map(x=>
+      '<article class="entry"><time>'+journalEscape(x.date?new Date(x.date).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}):'')+' · '+(x.type==='mood'?'Mood check-in':'Journal reflection')+'</time>'+
+      (x.type==='note'&&x.subject?'<h3 class="journal-entry-subject">'+journalEscape(x.subject)+'</h3>':'')+
+      '<p>'+(x.type==='mood'?'Feeling: '+journalEscape(x.mood)+(x.note?' — '+journalEscape(x.note):''):journalEscape(x.text||''))+'</p>'+
+      (x.type==='note'&&x.tags?.length?'<div class="small">Tags: '+x.tags.map(journalEscape).join(' · ')+'</div>':'')+'</article>'
+    ).join('');
   }
+  $('myJournalDates')?.addEventListener('click',e=>{
+    const button=e.target.closest('[data-journal-date]');
+    if(!button)return;
+    selectedJournalDate=button.dataset.journalDate;
+    renderMyJournal();
+  });
   $('openMyJournal')?.addEventListener('click',()=>{showPage('journal');renderMyJournal()});
   $('myJournalBack')?.addEventListener('click',()=>showPage('reflect'));
-  $('myJournalSearch')?.addEventListener('input',renderMyJournal);
   window.addEventListener('calmroot-cloud-data-loaded',()=>{if(document.body.dataset.currentPage==='journal')renderMyJournal()});
   function showPage(name,updateHash=true){
     if(!pages[name]) name='home';
