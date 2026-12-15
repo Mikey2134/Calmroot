@@ -1716,6 +1716,29 @@ html body #journalPanel #saveJournal:disabled {
 }
 </style>
 
+
+<style id="calmroot-journal-open-button-final-fix">
+/* Final contrast fix: My Journal remains readable even if the browser/theme dims secondary buttons. */
+#journalPanel #openMyJournal,
+#journalPanel #openMyJournal:disabled,
+#journalPanel #openMyJournal[disabled],
+html body #journalPanel button#openMyJournal {
+  background: #6b4b86 !important;
+  background-color: #6b4b86 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border: 1px solid #5b3c75 !important;
+  opacity: 1 !important;
+  filter: none !important;
+  text-shadow: none !important;
+  box-shadow: 0 2px 0 rgba(53,35,72,.12) !important;
+  cursor: pointer !important;
+}
+#journalPanel #openMyJournal:focus-visible {
+  outline: 3px solid #b89ad4 !important;
+  outline-offset: 3px !important;
+}
+</style>
 </head>
 <body>
 
