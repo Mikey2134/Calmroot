@@ -5823,5 +5823,38 @@ html body #ageActivityLab .age-lab-options.teen-choice-grid > button {
 }
 </style>
 
+
+
+<style id="calmroot-profile-top-visibility-fix">
+/* Keep the top of long onboarding forms inside the scrollable viewport on phones.
+   Centering a card taller than the screen can otherwise clip its heading. */
+@media (max-width: 760px) {
+  #authShell.auth-shell {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    box-sizing: border-box !important;
+    padding-top: max(24px, env(safe-area-inset-top, 0px)) !important;
+    padding-bottom: max(28px, env(safe-area-inset-bottom, 0px)) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    scroll-padding-top: 24px;
+  }
+  #authShell .auth-card {
+    flex: 0 0 auto !important;
+    margin: 0 auto !important;
+    width: 100% !important;
+    max-width: 480px !important;
+    box-sizing: border-box !important;
+  }
+  #profileView h1 {
+    margin-top: 10px !important;
+    overflow: visible !important;
+    overflow-wrap: anywhere;
+  }
+}
+</style>
+
 </body>
 </html>
