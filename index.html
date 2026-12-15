@@ -1511,6 +1511,180 @@ body.modal-open #appNav, body:has([role="dialog"]:not([hidden])) #appNav {
 }
 </style>
 
+
+<style id="calmroot-journal-subject-style">
+  #journalPanel .journal-entry-subject {
+    margin: 8px 0 4px;
+    color: var(--text, inherit);
+    font-size: 1rem;
+    line-height: 1.4;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+  #journalPanel #journalSubject {
+    width: 100%;
+    box-sizing: border-box;
+  }
+</style>
+
+<style id="calmroot-my-journal-page-style">
+  /* Keep legacy elements available to the existing journal code, but move their visible experience to My Journal. */
+  #journalPanel > .field:has(#entrySearch),
+  #journalPanel > .field:has(#entryList) {
+    display: none !important;
+  }
+  #myJournalPage { margin-top: 18px; }
+  #myJournalPage .journal-page-head {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap;
+  }
+  #myJournalPage .journal-page-list { display: grid; gap: 12px; }
+  #myJournalPage .journal-date-list { display: grid; gap: 8px; }
+  #myJournalPage #myJournalDatePicker { width:100%; min-height:52px; padding:12px 14px; border:1px solid rgba(199,165,239,.45); border-radius:14px; background:rgba(35,27,45,.9); color:inherit; color-scheme:dark; font:inherit; }
+  #myJournalPage #myJournalDatePicker:focus-visible { outline:2px solid #c7a5ef; outline-offset:2px; }
+  #myJournalPage .journal-date-button { width:100%; text-align:left; padding:14px 16px; border:1px solid var(--line,rgba(220,200,245,.25)); border-radius:14px; background:rgba(190,155,225,.08); color:inherit; font:inherit; cursor:pointer; }
+  #myJournalPage .journal-date-button[aria-pressed="true"] { border-color:#c7a5ef; background:rgba(190,155,225,.2); box-shadow:0 0 0 1px rgba(199,165,239,.25); }
+  #myJournalPage .journal-date-button small { display:block; margin-top:4px; opacity:.78; }
+  #myJournalPage .journal-day-detail { margin-top:18px; padding-top:16px; border-top:1px solid var(--line,rgba(220,200,245,.25)); }
+  #myJournalPage .journal-day-detail .entry + .entry { margin-top:12px; }
+  #myJournalPage .journal-subject-list { display:grid; gap:9px; margin-top:12px; }
+  #myJournalPage .journal-subject-button { width:100%; text-align:left; padding:14px 16px; border:1px solid rgba(199,165,239,.35); border-radius:14px; background:rgba(190,155,225,.08); color:inherit; font:inherit; cursor:pointer; overflow-wrap:anywhere; }
+  #myJournalPage .journal-subject-button[aria-pressed="true"] { border-color:#c7a5ef; background:rgba(190,155,225,.2); }
+  #myJournalPage .journal-reflection-detail { margin-top:16px; padding:16px; border-radius:14px; background:rgba(190,155,225,.07); overflow-wrap:anywhere; }
+  #myJournalPage .journal-reflection-detail p { white-space:pre-wrap; }
+  #myJournalPage .entry { overflow-wrap: anywhere; }
+  #myJournalPage .journal-entry-subject { margin: 8px 0 4px; font-size: 1.05rem; line-height: 1.4; }
+  #myJournalPage .journal-back { margin-bottom: 12px; }
+</style>
+
+
+<style id="calmroot-journal-interface-cleanup">
+  /* Consistent spacing and legible data actions in the Check-in journal. */
+  #journalPanel { min-width:0; }
+  #journalPanel .journal-save-button,
+  #journalPanel .journal-open-button {
+    display:flex !important;
+    width:100% !important;
+    min-height:52px;
+    box-sizing:border-box;
+    align-items:center;
+    justify-content:center;
+    margin:14px 0 0 !important;
+    padding:13px 16px !important;
+    line-height:1.35;
+    white-space:normal;
+    text-align:center;
+  }
+  #journalPanel .journal-open-button { margin-top:12px !important; }
+  #journalPanel .journal-data-actions {
+    display:flex !important;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:6px 18px;
+    margin-top:14px;
+    padding-top:12px;
+    border-top:1px solid var(--line, rgba(220,200,245,.22));
+  }
+  #journalPanel .journal-data-actions .linkbtn,
+  #journalPanel .journal-data-actions #exportData,
+  #journalPanel .journal-data-actions #deleteData {
+    display:inline-flex !important;
+    width:auto !important;
+    min-height:40px;
+    align-items:center;
+    padding:7px 0 !important;
+    margin:0 !important;
+    border:0 !important;
+    border-radius:0 !important;
+    box-shadow:none !important;
+    background:transparent !important;
+    opacity:1 !important;
+    filter:none !important;
+    font:inherit;
+    text-align:left;
+    text-decoration:underline !important;
+    text-underline-offset:3px;
+    overflow-wrap:anywhere;
+  }
+  body:not([data-theme="light"]) #journalPanel .journal-data-actions .linkbtn {
+    color:#e2d0ff !important;
+    -webkit-text-fill-color:#e2d0ff !important;
+    text-decoration-color:#bfa0ef !important;
+  }
+  body[data-theme="light"] #journalPanel .journal-data-actions .linkbtn {
+    color:#624282 !important;
+    -webkit-text-fill-color:#624282 !important;
+    text-decoration-color:#9676b6 !important;
+  }
+  #journalPanel .journal-data-actions .linkbtn:focus-visible {
+    outline:2px solid #c7a5ef !important;
+    outline-offset:3px;
+    border-radius:4px !important;
+  }
+  @media (max-width:480px) {
+    #journalPanel .journal-data-actions { display:grid !important; grid-template-columns:1fr; gap:2px; }
+    #journalPanel .journal-data-actions .linkbtn { width:100% !important; }
+  }
+</style>
+
+
+<style id="calmroot-journal-colour-contrast-fix">
+  /* Improve contrast in the Check-in journal, especially in light lavender mode. */
+  body[data-theme="light"] #journalPanel .journal-save-button,
+  body[data-theme="light"] #journalPanel .journal-open-button,
+  html[data-theme="light"] body #journalPanel .journal-save-button,
+  html[data-theme="light"] body #journalPanel .journal-open-button {
+    background:#6b4b86 !important;
+    border:1px solid #5b3c75 !important;
+    color:#ffffff !important;
+    -webkit-text-fill-color:#ffffff !important;
+    opacity:1 !important;
+    text-shadow:none !important;
+    box-shadow:0 2px 0 rgba(53,35,72,.12) !important;
+  }
+  body[data-theme="light"] #journalPanel .journal-save-button:disabled,
+  html[data-theme="light"] body #journalPanel .journal-save-button:disabled {
+    background:#e9e0f1 !important;
+    border:1px solid #c8b5dc !important;
+    color:#59436d !important;
+    -webkit-text-fill-color:#59436d !important;
+    opacity:1 !important;
+    box-shadow:none !important;
+  }
+  body[data-theme="light"] #journalPanel .journal-save-button:focus-visible,
+  body[data-theme="light"] #journalPanel .journal-open-button:focus-visible {
+    outline:3px solid #b89ad4 !important;
+    outline-offset:3px;
+  }
+  body[data-theme="light"] #journalPanel .journal-data-actions .linkbtn {
+    color:#593b73 !important;
+    -webkit-text-fill-color:#593b73 !important;
+    text-decoration-color:#795a96 !important;
+    background:transparent !important;
+    opacity:1 !important;
+  }
+  body[data-theme="light"] #journalPanel .field label,
+  body[data-theme="light"] #journalPanel .field .hint,
+  body[data-theme="light"] #journalPanel .field p {
+    color:#51465c;
+  }
+  body[data-theme="light"] #journalPanel input,
+  body[data-theme="light"] #journalPanel textarea {
+    background:#fbf7ff !important;
+    color:#30283a !important;
+    -webkit-text-fill-color:#30283a !important;
+    border-color:#d7c9e5 !important;
+  }
+  body[data-theme="dark"] #journalPanel .journal-save-button,
+  body[data-theme="dark"] #journalPanel .journal-open-button {
+    background:#493655 !important;
+    border:1px solid #7d6591 !important;
+    color:#f7f0ff !important;
+    -webkit-text-fill-color:#f7f0ff !important;
+    opacity:1 !important;
+  }
+</style>
+
 </head>
 <body>
 
@@ -1612,15 +1786,41 @@ body.modal-open #appNav, body:has([role="dialog"]:not([hidden])) #appNav {
       <article class="card" id="journalPanel">
         <h3 class="panel-title">A smarter journal</h3><p class="hint">Write freely, use a gentle prompt, and add tags so you can find reflections later.</p>
         <div class="field"><label>Need a starting point? Choose a prompt</label><div style="display:flex;gap:7px;flex-wrap:wrap"><button class="pill journal-prompt" data-prompt="What felt heavy today, and what might help me carry it gently?" type="button">What felt heavy?</button><button class="pill journal-prompt" data-prompt="What is one small thing I appreciate today?" type="button">A small gratitude</button><button class="pill journal-prompt" data-prompt="What would I say to someone I care about who felt the way I do?" type="button">Kindness to myself</button><button class="pill journal-prompt" data-prompt="What do I need more of, and what do I need less of right now?" type="button">What do I need?</button></div></div>
+        <div class="field"><label for="journalSubject">Subject or topic <span aria-hidden="true">*</span></label><input id="journalSubject" type="text" maxlength="120" placeholder="Enter a subject for this journal entry" autocomplete="off" required aria-describedby="journalSubjectHelp"/><span class="small" id="journalSubjectHelp">Add a clear subject so you can recognise and find this reflection later.</span></div>
         <div class="field"><label for="journalText">Your reflection</label><textarea id="journalText" maxlength="4000" placeholder="You can start anywhere. There is no right way to journal…"></textarea><div class="small" id="journalCount" aria-live="polite">0 / 4000 characters</div></div>
         <div class="field"><label for="journalTags">Tags (optional)</label><input id="journalTags" maxlength="120" placeholder="e.g. work, relationships, self-care"/><span class="small">Separate tags with commas. Tags help you search your entries later.</span></div>
-        <button class="btn secondary" id="saveJournal" type="button">Save private reflection</button>
+        <button class="btn secondary journal-save-button" id="saveJournal" type="button">Save private reflection</button>
         <div class="field"><label for="entrySearch">Search saved reflections and check-ins</label><input id="entrySearch" type="search" placeholder="Search words, tags, or moods…" autocomplete="off"/></div>
         <div class="field"><label for="entryList">Recent check-ins and notes</label><div id="entryList" aria-live="polite"><p class="empty">Nothing saved yet. That's okay.</p></div></div>
-        <button class="linkbtn" id="exportData" type="button">Export my data</button> <button class="linkbtn" id="deleteData" type="button">Delete all saved data</button>
+        <button class="btn secondary journal-open-button" id="openMyJournal" type="button">📖 My Journal</button>
+        <div class="journal-data-actions" aria-label="Journal data controls">
+          <button class="linkbtn" id="exportData" type="button">Export my data</button>
+          <button class="linkbtn" id="deleteData" type="button">Delete all saved data</button>
+        </div>
       </article>
     </section>
 
+
+
+    <section class="card" id="myJournalPage" aria-labelledby="myJournalTitle">
+      <button class="btn secondary journal-back" id="myJournalBack" type="button">← Back to Check-in</button>
+      <div class="journal-page-head">
+        <div>
+          <div class="eyebrow">YOUR PRIVATE REFLECTIONS</div>
+          <h2 class="panel-title" id="myJournalTitle">My Journal</h2>
+          <p class="hint">Your saved journal reflections and check-ins, together in one private place.</p>
+        </div>
+      </div>
+      <div class="field">
+        <label for="myJournalDatePicker">Choose a date</label>
+        <p class="hint">Pick any date to see the journal entries and check-ins saved on that day.</p>
+        <input id="myJournalDatePicker" type="date" aria-label="Choose a journal date"/>
+        <div id="myJournalDates" class="journal-date-list" aria-live="polite"></div>
+      </div>
+      <div id="myJournalDayDetail" class="journal-day-detail" aria-live="polite">
+        <p class="empty">Choose a date above to see your journal subjects.</p>
+      </div>
+    </section>
 
     <section class="card calendar-card" aria-labelledby="moodCalendarTitle">
       <div class="calendar-head">
@@ -1828,7 +2028,7 @@ body.modal-open #appNav, body:has([role="dialog"]:not([hidden])) #appNav {
         <div class="help-now-actions"><button class="help-now-action primary" id="helpNowAnother" type="button">Give me another step</button><button class="help-now-action" id="helpNowCopy" type="button">Copy a message</button></div>
         <div class="help-now-toast" id="helpNowToast" role="status" aria-live="polite"></div>
       </section>
-      <div class="help-now-safety"><strong>Need mental-health support?</strong> In India, call <a href="tel:14416">Tele-MANAS at 14416</a> for free, confidential mental-health support, available 24/7. <br><br><strong>If you are in immediate danger</strong>, contact local emergency services or someone nearby who can help. In India, call <a href="tel:112">112</a>. CALMROOT is not an emergency or medical service.</div>
+      <div class="help-now-safety"><strong>If you are in immediate danger</strong>, contact local emergency services or someone nearby who can help. In India, you can call <a href="tel:112">112</a>. CALMROOT is not an emergency or medical service.</div>
       <p class="help-now-foot">Nothing is scored or sent by this tool. You can skip any suggestion that doesn't feel right.</p>
     </section>
   </div>
@@ -2133,9 +2333,9 @@ body.modal-open #appNav, body:has([role="dialog"]:not([hidden])) #appNav {
       renderGrowthGarden();window.addEventListener('calmroot-cloud-data-loaded',renderGrowthGarden);
 
       $('entrySearch').addEventListener('input',renderEntries);
-      $('saveJournal').addEventListener('click',()=>{const value=$('journalText').value.trim();if(!value){toast('Write a few words first, or choose a prompt.');return}const tags=$('journalTags').value.split(',').map(t=>t.trim()).filter(Boolean).slice(0,10);const d=getData();d.notes.unshift({id:Date.now(),text:value,date:new Date().toISOString(),tags});d.notes=d.notes.slice(0,100);if(putData(d)){$('journalText').value='';$('journalTags').value='';updateJournalCount();renderEntries();toast(window.calmrootCloud?.user?'Reflection saved and syncing to your account.':'Reflection saved on this device. Preview mode does not sync.')}});
+      $('saveJournal').addEventListener('click',()=>{const subject=$('journalSubject').value.trim().slice(0,120);if(!subject){toast('Add a subject or topic for this journal entry first.');$('journalSubject').focus();return}const value=$('journalText').value.trim();if(!value){toast('Write a few words first, or choose a prompt.');$('journalText').focus();return}const tags=$('journalTags').value.split(',').map(t=>t.trim()).filter(Boolean).slice(0,10);const d=getData();d.notes.unshift({id:Date.now(),text:value,subject,date:new Date().toISOString(),tags});d.notes=d.notes.slice(0,100);if(putData(d)){$('journalText').value='';$('journalSubject').value='';$('journalTags').value='';updateJournalCount();renderEntries();toast(window.calmrootCloud?.user?'Reflection saved and syncing to your account.':'Reflection saved on this device. Preview mode does not sync.')}});
       function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-      function renderEntries(){const d=getData(),el=$('entryList'),query=($('entrySearch')?.value||'').trim().toLocaleLowerCase();let items=[...(d.moods||[]).map(x=>({...x,type:'mood'})),...(d.notes||[]).map(x=>({...x,type:'note'}))].sort((a,b)=>(b.id||0)-(a.id||0));if(query)items=items.filter(x=>[x.type,x.mood,x.note,x.text,...(x.tags||[])].filter(Boolean).join(' ').toLocaleLowerCase().includes(query));items=items.slice(0,30);if(!items.length){el.innerHTML='<p class="empty">'+(query?'No entries match that search. Try another word or tag.':'Nothing saved yet. That\'s okay.')+'</p>';return}el.innerHTML=items.map(x=>`<div class="entry"><time>${new Date(x.date).toLocaleString()} · ${x.type==='mood'?'Check-in':'Journal reflection'}</time><p>${x.type==='mood'?'Feeling: '+escapeHTML(x.mood)+(x.note?' — '+escapeHTML(x.note):''):escapeHTML(x.text)}</p>${x.type==='note'&&x.tags?.length?'<div class="small">Tags: '+x.tags.map(escapeHTML).join(' · ')+'</div>':''}</div>`).join('')}
+      function renderEntries(){const d=getData(),el=$('entryList'),query=($('entrySearch')?.value||'').trim().toLocaleLowerCase();let items=[...(d.moods||[]).map(x=>({...x,type:'mood'})),...(d.notes||[]).map(x=>({...x,type:'note'}))].sort((a,b)=>(b.id||0)-(a.id||0));if(query)items=items.filter(x=>[x.type,x.mood,x.note,x.text,x.subject,...(x.tags||[])].filter(Boolean).join(' ').toLocaleLowerCase().includes(query));items=items.slice(0,30);if(!items.length){el.innerHTML='<p class="empty">'+(query?'No entries match that search. Try another word or tag.':'Nothing saved yet. That\'s okay.')+'</p>';return}el.innerHTML=items.map(x=>`<div class="entry"><time>${new Date(x.date).toLocaleString()} · ${x.type==='mood'?'Check-in':'Journal reflection'}</time>${x.type==='note'&&x.subject?'<h4 class="journal-entry-subject">'+escapeHTML(x.subject)+'</h4>':''}<p>${x.type==='mood'?'Feeling: '+escapeHTML(x.mood)+(x.note?' — '+escapeHTML(x.note):''):escapeHTML(x.text)}</p>${x.type==='note'&&x.tags?.length?'<div class="small">Tags: '+x.tags.map(escapeHTML).join(' · ')+'</div>':''}</div>`).join('')}
       let calendarMonthDate=new Date();calendarMonthDate=new Date(calendarMonthDate.getFullYear(),calendarMonthDate.getMonth(),1);
       let selectedCalendarDate=localDateKey(new Date());
       const moodIcons={Calm:'🌿',Okay:'☁️',Anxious:'🌧️',Low:'🌙',Overwhelmed:'🍃'};
@@ -2237,7 +2437,7 @@ body.modal-open #appNav, body:has([role="dialog"]:not([hidden])) #appNav {
   const $ = (id)=>document.getElementById(id);
   const nav=document.getElementById('appNav');
   if(!nav) return;
-  const pages={home:[],path:[],reflect:[],routine:[],space:[],settings:[]};
+  const pages={home:[],path:[],reflect:[],routine:[],space:[],settings:[],journal:[]};
   const shell=document.querySelector('.shell');
   // Treat every direct child of the app shell as Home content by default, then
   // explicitly move the known sections to their own tabs below. This prevents
@@ -2274,6 +2474,76 @@ body.modal-open #appNav, body:has([role="dialog"]:not([hidden])) #appNav {
   add('space',confidenceHead);
   add('space',shell.querySelector('.notice'));
   add('settings',$('settingsPage'));
+  add('journal',$('myJournalPage'));
+  const journalEscape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let selectedJournalDate='';
+  let selectedJournalSubjectIndex=-1;
+  function journalDateKey(value){
+    const d=new Date(value);
+    if(Number.isNaN(d.getTime()))return '';
+    return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  }
+  function getMyJournalGroups(){
+    let data={};
+    try{data=JSON.parse(localStorage.getItem('calmroot-v1')||'{"moods":[],"notes":[]}')}catch(e){data={moods:[],notes:[]}}
+    const items=[
+      ...(data.notes||[]).map(x=>({...x,type:'note'})),
+      ...(data.moods||[]).map(x=>({...x,type:'mood'}))
+    ].map(x=>({...x,dayKey:journalDateKey(x.date)}))
+     .filter(x=>x.dayKey)
+     .sort((a,b)=>new Date(b.date||0).getTime()-new Date(a.date||0).getTime());
+    const grouped={};
+    items.forEach(item=>(grouped[item.dayKey]||(grouped[item.dayKey]=[])).push(item));
+    return grouped;
+  }
+  function renderMyJournal(){
+    const dateList=$('myJournalDates'), detail=$('myJournalDayDetail');
+    if(!dateList||!detail)return;
+    const grouped=getMyJournalGroups();
+    const dates=Object.keys(grouped).sort((a,b)=>b.localeCompare(a));
+    const picker=$('myJournalDatePicker');
+    if(!selectedJournalDate)selectedJournalDate=journalDateKey(new Date());
+    if(picker){
+      picker.value=selectedJournalDate;
+      picker.max=journalDateKey(new Date());
+    }
+    if(!dates.length){
+      dateList.innerHTML='';
+      detail.innerHTML='<p class="empty">No journal entries have been saved yet. Once you save a reflection, choose its date here.</p>';
+      selectedJournalSubjectIndex=-1;
+      return;
+    }
+    const chosen=(grouped[selectedJournalDate]||[]).filter(x=>x.type==='note');
+    const chosenLabel=new Date(selectedJournalDate+'T12:00:00').toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+    if(!chosen.length){
+      detail.innerHTML='<h3 class="panel-title">'+journalEscape(chosenLabel)+'</h3><p class="empty">No journal reflections were saved on this date. Choose another date.</p>';
+      selectedJournalSubjectIndex=-1;
+      return;
+    }
+    // Show subjects only for the selected date. Selecting a subject reveals its reflection.
+    const subjectItems=chosen.map((x,index)=>({...x,originalIndex:index,displaySubject:(x.subject||'Untitled journal entry').trim()}));
+    dateList.innerHTML='';
+    const subjectsHtml='<h3 class="panel-title">'+journalEscape(chosenLabel)+'</h3><p class="hint">Choose a subject or topic to read its reflection.</p><div class="journal-subject-list">'+subjectItems.map((x,index)=>
+      '<button type="button" class="journal-subject-button" data-journal-subject="'+index+'" aria-pressed="'+(index===selectedJournalSubjectIndex?'true':'false')+'">'+journalEscape(x.displaySubject)+'</button>'
+    ).join('')+'</div>';
+    const selected=subjectItems[selectedJournalSubjectIndex];
+    const reflectionHtml=selected?'<section class="journal-reflection-detail"><div class="small">'+journalEscape(selected.date?new Date(selected.date).toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"}):"")+'</div><h3 class="journal-entry-subject">'+journalEscape(selected.displaySubject)+'</h3><p>'+journalEscape(selected.text||'')+'</p>'+(selected.tags?.length?'<div class="small">Tags: '+selected.tags.map(journalEscape).join(' · ')+'</div>':'')+'</section>':'<p class="empty">Select a subject above to read the reflection.</p>';
+    detail.innerHTML=subjectsHtml+reflectionHtml;
+  }
+  $('myJournalDatePicker')?.addEventListener('change',()=>{
+    selectedJournalDate=$('myJournalDatePicker').value;
+    selectedJournalSubjectIndex=-1;
+    renderMyJournal();
+  });
+  $('myJournalDayDetail')?.addEventListener('click',e=>{
+    const button=e.target.closest('[data-journal-subject]');
+    if(!button)return;
+    selectedJournalSubjectIndex=Number(button.dataset.journalSubject);
+    renderMyJournal();
+  });
+  $('openMyJournal')?.addEventListener('click',()=>{showPage('journal');renderMyJournal()});
+  $('myJournalBack')?.addEventListener('click',()=>showPage('reflect'));
+  window.addEventListener('calmroot-cloud-data-loaded',()=>{if(document.body.dataset.currentPage==='journal')renderMyJournal()});
   function showPage(name,updateHash=true){
     if(!pages[name]) name='home';
     // Enforce visibility inline: several mobile-specific rules in this long stylesheet
@@ -5203,6 +5473,48 @@ html body .cafe-world .cafe-mode.active{
  html body .cafe-world .cafe-item-grid,
  html body .cafe-world .cafe-items,
  html body .cafe-world .cafe-stations{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+</style>
+
+
+
+<style id="calmroot-moss-helper-readable-selection-and-nav-fix">
+/* Moss's Everyday Helper: keep selected choices readable in every theme. */
+html body #ageActivityLab .teen-choice-grid > button[aria-pressed="true"],
+html body #ageActivityLab .age-lab-options.teen-choice-grid > button[aria-pressed="true"],
+html body #ageActivityLab [data-older-topic][aria-pressed="true"] {
+  background: #eadcf8 !important;
+  color: #382746 !important;
+  -webkit-text-fill-color: #382746 !important;
+  border: 2px solid #a984ce !important;
+  box-shadow: 0 0 0 2px rgba(169,132,206,.16) !important;
+  opacity: 1 !important;
+}
+html body #ageActivityLab .teen-choice-grid > button,
+html body #ageActivityLab .age-lab-options.teen-choice-grid > button {
+  min-height: 64px !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  line-height: 1.35 !important;
+}
+/* Keep the floating companion above (not on top of) the navigation dock. */
+@media (max-width: 700px) {
+  html body #cottageMossBuddy,
+  html body .meow-widget,
+  html body #meowWidget,
+  html body .moss-widget,
+  html body #mossWidget {
+    bottom: calc(112px + env(safe-area-inset-bottom, 0px)) !important;
+    z-index: 29 !important;
+  }
+  html body #appNav.app-nav {
+    z-index: 40 !important;
+  }
+  /* Leave a clear scroll runway after the activity so its final controls can
+     be moved fully above the fixed navigation. */
+  html body main.shell {
+    padding-bottom: calc(300px + env(safe-area-inset-bottom, 0px)) !important;
+  }
 }
 </style>
 
