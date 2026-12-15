@@ -2476,20 +2476,31 @@ html body #journalPanel button#openMyJournal {
       $('logoutBtn').addEventListener('click',async()=>{if(!confirm('Log out of CALMROOT on this device? Your cloud data will not be deleted.'))return;try{if(window.calmrootCloud?.user)await window.calmrootCloud.signOut();localStorage.removeItem(PROFILE_KEY);localStorage.removeItem(STORE);selectedMood='';document.querySelectorAll('[data-mood]').forEach(x=>x.setAttribute('aria-pressed','false'));$('moodNote').value='';$('journalText').value='';renderEntries();$('profileChip').classList.add('hidden');authShell.classList.remove('hidden');loginView.classList.remove('hidden');profileView.classList.add('hidden');$('googleAccountInfo').classList.add('hidden');$('googleStatus').textContent='You are logged out. Sign in again whenever you are ready.';toast('Logged out. Your cloud data is still saved in Firebase.')}catch(err){toast('Could not log out. Please check your connection and try again.')}});
       $('previewBtn').addEventListener('click',startPreview);
       $('backToLogin').addEventListener('click',()=>{
-        // Return to onboarding step 1 without signing out or clearing the Google session.
-        profileView.classList.add('hidden');
-        loginView.classList.remove('hidden');
+        // Back should not sign the user out or send them back to the welcome screen.
+        // If a profile already exists, return to the app. Otherwise keep the profile
+        // form open and preserve the active Google session so setup can be resumed.
         const signedInUser=window.calmrootCloud?.user;
+        const savedProfile=loadProfile();
+        if(savedProfile){
+          enterApp(savedProfile);
+          renderEntries();
+          toast('Back to CALMROOT. Your Google session is still active.');
+          return;
+        }
         if(signedInUser){
           googleProfile={name:signedInUser.displayName||'',email:signedInUser.email||'',uid:signedInUser.uid};
-          $('googleStatus').textContent='You are still signed in with Google as '+(signedInUser.email||'your account')+'. Continue whenever you are ready to finish your profile.';
-          $('googleAccountInfo').textContent='Signed in with Google as '+(signedInUser.email||'your account')+'. Your session is still active.';
-          $('googleAccountInfo').classList.remove('hidden');
-          $('googleSignInBtn').textContent='Continue with Google (already signed in)';
-        }else{
-          $('googleSignInBtn').textContent='Continue with Google';
-          $('googleAccountInfo').classList.add('hidden');
+          const temporaryProfile={name:$('profileName').value.trim()||signedInUser.displayName||'Friend',email:signedInUser.email||'',ageRange:$('profileAge').value||'',goal:$('profileGoal').value||'',mode:'firebase'};
+          // Open the app without saving an incomplete profile or ending the auth session.
+          enterApp(temporaryProfile);
+          renderEntries();
+          toast('Back to CALMROOT. Google remains signed in; your profile changes were not saved.');
+          return;
         }
+        // Without an authenticated session there is no previous signed-in screen to return to.
+        profileView.classList.add('hidden');
+        loginView.classList.remove('hidden');
+        $('googleSignInBtn').textContent='Continue with Google';
+        $('googleAccountInfo').classList.add('hidden');
       });
       profileView.addEventListener('submit',async e=>{e.preventDefault();const user=window.calmrootCloud?.user;const profile={name:$('profileName').value.trim(),email:user?.email||googleProfile?.email||'',ageRange:$('profileAge').value,goal:$('profileGoal').value,updatedAt:new Date().toISOString(),mode:user?'firebase':'preview-local'};if(!profile.name){$('profileName').focus();return}try{localStorage.setItem(PROFILE_KEY,JSON.stringify(profile));if(user){await window.calmrootCloud.saveProfile(profile);const data=await window.calmrootCloud.loadData();if(data){localStorage.setItem(STORE,JSON.stringify(data))}else{await window.calmrootCloud.saveData(getData())}}enterApp(profile);renderEntries();toast(user?'Profile saved to your CALMROOT cloud account.':'Profile saved in this browser. Preview mode does not sync.')}catch(err){toast('Could not save to cloud. Check your connection and Firestore rules, then try again.')}});
       $('editProfileBtn').addEventListener('click',()=>{const p=loadProfile();if(p){$('profileName').value=p.name||'';$('profileAge').value=p.ageRange||'';$('profileGoal').value=p.goal||'';showProfileForm();authShell.classList.remove('hidden')}else{authShell.classList.remove('hidden');loginView.classList.add('hidden');profileView.classList.remove('hidden')}});
