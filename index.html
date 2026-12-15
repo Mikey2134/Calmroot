@@ -1685,6 +1685,37 @@ body.modal-open #appNav, body:has([role="dialog"]:not([hidden])) #appNav {
   }
 </style>
 
+
+<style id="calmroot-journal-disabled-button-readable">
+/* A disabled save action remains clearly readable while the reflection is empty. */
+#journalPanel #saveJournal:disabled,
+#journalPanel #saveJournal[disabled],
+#journalPanel .journal-save-button:disabled,
+html body #journalPanel #saveJournal:disabled {
+  background:#eee7f5 !important;
+  border:1px solid #b9a5cb !important;
+  color:#51445f !important;
+  -webkit-text-fill-color:#51445f !important;
+  opacity:1 !important;
+  text-shadow:none !important;
+  cursor:not-allowed !important;
+}
+#journalPanel #saveJournal:not(:disabled),
+#journalPanel .journal-save-button:not(:disabled) {
+  background:#6b4b86 !important;
+  border:1px solid #5b3c75 !important;
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+  opacity:1 !important;
+}
+@media (max-width: 600px) {
+  #myJournalPage, #journalPanel { min-width:0; max-width:100%; }
+  #myJournalPage input, #myJournalPage textarea, #journalPanel input, #journalPanel textarea { max-width:100%; box-sizing:border-box; }
+  #myJournalPage .journal-data-actions, #journalPanel .journal-data-actions { display:flex; flex-wrap:wrap; gap:8px; }
+  #myJournalPage .journal-data-actions > *, #journalPanel .journal-data-actions > * { min-width:0; max-width:100%; }
+}
+</style>
+
 </head>
 <body>
 
