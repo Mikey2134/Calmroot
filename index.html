@@ -1739,6 +1739,26 @@ html body #journalPanel button#openMyJournal {
   outline-offset: 3px !important;
 }
 </style>
+
+<style id="calmroot-profile-photo-style">
+.profile-photo-editor{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:18px 0 20px;padding:15px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
+.profile-photo-preview{width:88px;height:88px;flex:0 0 88px;border-radius:50%;object-fit:cover;border:2px solid #c7a5ef;background:#eee5f8;display:grid;place-items:center;color:#684b83;font-size:2rem;font-weight:750;overflow:hidden}
+.profile-photo-preview:not(img){display:grid}.profile-photo-copy{flex:1;min-width:180px}.profile-photo-copy p{margin:4px 0 10px;color:var(--muted);font-size:.88rem}.profile-photo-actions{display:flex;gap:8px;flex-wrap:wrap}.profile-photo-actions .btn{padding:9px 13px;font-size:.9rem}
+.settings-profile-photo{width:58px;height:58px;border-radius:50%;object-fit:cover;background:#eee5f8;border:2px solid #c7a5ef;vertical-align:middle;margin:0 0 12px}.profile-chip-photo{width:24px;height:24px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:6px}
+@media(max-width:420px){.profile-photo-editor{align-items:flex-start}.profile-photo-preview{width:76px;height:76px;flex-basis:76px}}
+</style>
+
+
+<style id="calmroot-avatar-options-style">
+.calmroot-avatar-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.calmroot-avatar-option{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:9px 5px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.calmroot-avatar-option span{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#eee5f8;font-size:27px}
+.calmroot-avatar-option small{font-size:.78rem;font-weight:650;color:var(--ink)}
+.calmroot-avatar-option[aria-pressed="true"]{border:2px solid #8b68b2;background:#f0e6fb;box-shadow:0 0 0 2px rgba(139,104,178,.12)}
+.calmroot-avatar-option:focus-visible{outline:3px solid #8b68b2;outline-offset:2px}
+@media(max-width:420px){.calmroot-avatar-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.calmroot-avatar-option span{width:42px;height:42px}}
+</style>
+
 </head>
 <body>
 
@@ -1761,6 +1781,22 @@ html body #journalPanel button#openMyJournal {
       <h1>Let's make this space yours.</h1>
       <p>Only share what you're comfortable sharing. You can change your profile later.</p>
       <p id="googleAccountInfo" class="small hidden" aria-live="polite"></p>
+      <div class="profile-photo-editor" aria-label="Optional profile photo">
+        <img id="profilePhotoPreview" class="profile-photo-preview" alt="Your profile photo preview" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='50' fill='%23eee5f8'/%3E%3Ctext x='50' y='62' text-anchor='middle' font-size='43' fill='%23684b83' font-family='sans-serif'%3E%2B%3C/text%3E%3C/svg%3E">
+        <div class="profile-photo-copy"><strong>Choose your CALMROOT look</strong><p>Pick a gentle avatar, or use your own photo if you prefer.</p>
+          <div class="calmroot-avatar-grid" id="calmrootAvatarGrid" aria-label="Built-in CALMROOT avatars">
+            <button type="button" class="calmroot-avatar-option" data-avatar="sprout" aria-pressed="false"><span aria-hidden="true">🌱</span><small>Sprout</small></button>
+            <button type="button" class="calmroot-avatar-option" data-avatar="moon" aria-pressed="false"><span aria-hidden="true">🌙</span><small>Moon</small></button>
+            <button type="button" class="calmroot-avatar-option" data-avatar="cat" aria-pressed="false"><span aria-hidden="true">🐈</span><small>Moss</small></button>
+            <button type="button" class="calmroot-avatar-option" data-avatar="cloud" aria-pressed="false"><span aria-hidden="true">☁️</span><small>Cloud</small></button>
+            <button type="button" class="calmroot-avatar-option" data-avatar="flower" aria-pressed="false"><span aria-hidden="true">🌼</span><small>Bloom</small></button>
+            <button type="button" class="calmroot-avatar-option" data-avatar="bunny" aria-pressed="false"><span aria-hidden="true">🐇</span><small>Willow</small></button>
+          </div>
+          <div class="profile-photo-actions"><button class="btn secondary" id="chooseProfilePhoto" type="button">Use my own photo</button><button class="btn secondary" id="removeProfilePhoto" type="button">Remove photo</button></div>
+          <input id="profilePhotoInput" type="file" accept="image/*" class="hidden" aria-label="Choose a profile photo">
+          <p id="profilePhotoStatus" class="small" aria-live="polite"></p>
+        </div>
+      </div>
       <div class="field"><label for="profileName">What should we call you? *</label><input id="profileName" name="profileName" maxlength="60" autocomplete="nickname" required placeholder="Your preferred name"></div>
       <div class="field"><label for="profileAge">Age range (optional)</label><p class="small" style="margin:0">This helps CALMROOT tailor suggested activities and the look of your home screen. You can leave it blank or change it later.</p><select id="profileAge" name="profileAge"><option value="">Prefer not to say</option><option>Under 13</option><option>13–17</option><option>18–24</option><option>25–34</option><option>35–44</option><option>45+</option></select></div>
       <div class="field"><label for="profileGoal">What would you like help with? (optional)</label><select id="profileGoal" name="profileGoal"><option value="">Choose if you like</option><option>Stress and anxiety</option><option>Finding a moment of calm</option><option>Building a gentle routine</option><option>Hair and scalp wellbeing support</option><option>Just exploring</option></select></div>
@@ -2021,6 +2057,7 @@ html body #journalPanel button#openMyJournal {
           <div class="settings-status" id="settingsAppearanceStatus" aria-live="polite">Preferences are saved on this device only.</div>
         </article>
         <article class="settings-card"><h3>Your profile</h3><p>Review your preferred name and optional profile details.</p>
+          <img id="settingsProfilePhoto" class="settings-profile-photo hidden" alt="Your profile photo">
           <div class="settings-actions"><button class="btn secondary" id="settingsEditProfile" type="button">Edit profile</button><button class="btn secondary" id="settingsPrivacy" type="button">Privacy & safety</button></div>
           <p class="settings-status" id="settingsAccountStatus">Your profile and sign-in controls are available here.</p>
         </article>
@@ -2466,10 +2503,24 @@ html body #journalPanel button#openMyJournal {
       const authShell=$('authShell'), loginView=$('loginView'), profileView=$('profileView');
       let googleProfile=null;
       function loadProfile(){try{return JSON.parse(localStorage.getItem(PROFILE_KEY)||'null')}catch{return null}}
+      let selectedProfilePhoto='';
+      const defaultProfilePhoto="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='50' fill='%23eee5f8'/%3E%3Ctext x='50' y='62' text-anchor='middle' font-size='43' fill='%23684b83' font-family='sans-serif'%3E%2B%3C/text%3E%3C/svg%3E";
+      const calmrootAvatars={
+        sprout:{emoji:'🌱',label:'Sprout',bg:'#e2f0e4'},moon:{emoji:'🌙',label:'Moon',bg:'#e8e2fa'},cat:{emoji:'🐈',label:'Moss',bg:'#f4e6dc'},
+        cloud:{emoji:'☁️',label:'Cloud',bg:'#e4eff7'},flower:{emoji:'🌼',label:'Bloom',bg:'#fff0c9'},bunny:{emoji:'🐇',label:'Willow',bg:'#f5e3ef'}
+      };
+      function avatarDataUrl(key){const a=calmrootAvatars[key];if(!a)return '';const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="50" fill="${a.bg}"/><text x="50" y="65" text-anchor="middle" font-size="53">${a.emoji}</text></svg>`;return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg)}
+      function setProfilePhotoPreview(value='',avatarKey=''){selectedProfilePhoto=value||'';$('profilePhotoPreview').src=selectedProfilePhoto||defaultProfilePhoto;$('profilePhotoPreview').alt=selectedProfilePhoto?'Your selected profile image':'No profile image selected';$('removeProfilePhoto').disabled=!selectedProfilePhoto;$('settingsProfilePhoto').src=selectedProfilePhoto||defaultProfilePhoto;$('settingsProfilePhoto').classList.toggle('hidden',!selectedProfilePhoto);document.querySelectorAll('.calmroot-avatar-option').forEach(btn=>btn.setAttribute('aria-pressed',String(Boolean(avatarKey&&btn.dataset.avatar===avatarKey))));}
       function showProfileForm(){loginView.classList.add('hidden');profileView.classList.remove('hidden');$('profileName').focus()}
-      function enterApp(profile){authShell.classList.add('hidden');$('profileChip').textContent='Hi, '+profile.name;$('profileChip').classList.remove('hidden');}
+      function enterApp(profile){authShell.classList.add('hidden');$('profileChip').replaceChildren();if(profile.photoDataUrl){const img=document.createElement('img');img.className='profile-chip-photo';img.src=profile.photoDataUrl;img.alt='';$('profileChip').appendChild(img)}$('profileChip').appendChild(document.createTextNode('Hi, '+profile.name));$('profileChip').classList.remove('hidden');setProfilePhotoPreview(profile.photoDataUrl||'');}
+      $('chooseProfilePhoto').addEventListener('click',()=>$('profilePhotoInput').click());
+      document.querySelectorAll('.calmroot-avatar-option').forEach(btn=>btn.addEventListener('click',()=>{const key=btn.dataset.avatar;setProfilePhotoPreview(avatarDataUrl(key),key);$('profilePhotoInput').value='';$('profilePhotoStatus').textContent=calmrootAvatars[key].label+' avatar selected. Save your profile to keep it.'}));
+      $('removeProfilePhoto').addEventListener('click',()=>{setProfilePhotoPreview('');$('profilePhotoInput').value='';$('profilePhotoStatus').textContent='Photo or avatar removed. Save your profile to apply the change.'});
+      $('profilePhotoInput').addEventListener('change',async()=>{const file=$('profilePhotoInput').files?.[0];if(!file)return;if(!file.type.startsWith('image/')){$('profilePhotoStatus').textContent='Please choose an image file.';return}if(file.size>12*1024*1024){$('profilePhotoStatus').textContent='Please choose an image smaller than 12 MB.';$('profilePhotoInput').value='';return}try{const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error('Could not read this image.'));reader.readAsDataURL(file)});const img=await new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=()=>reject(new Error('This image could not be opened.'));image.src=dataUrl});const canvas=document.createElement('canvas');const size=224;canvas.width=size;canvas.height=size;const ctx=canvas.getContext('2d');const crop=Math.min(img.width,img.height);ctx.drawImage(img,(img.width-crop)/2,(img.height-crop)/2,crop,crop,0,0,size,size);const compact=canvas.toDataURL('image/jpeg',0.72);if(compact.length>180000){throw new Error('This photo could not be compressed enough. Try another image.')}setProfilePhotoPreview(compact);$('profilePhotoStatus').textContent='Photo ready. Save your profile to keep it.'}catch(err){$('profilePhotoStatus').textContent=err.message||'Could not process this photo.';$('profilePhotoInput').value=''}});
+      function detectCalmrootAvatar(value){return Object.keys(calmrootAvatars).find(key=>avatarDataUrl(key)===value)||''}
+      setProfilePhotoPreview(loadProfile()?.photoDataUrl||'',detectCalmrootAvatar(loadProfile()?.photoDataUrl||''));
       function startPreview(){window.calmrootCloud?.signOut().catch(()=>{});const profile=loadProfile();if(profile){enterApp(profile)}else{googleProfile=null;$('googleAccountInfo').classList.add('hidden');showProfileForm()}}
-      $('googleSignInBtn').addEventListener('click',async()=>{if(!window.calmrootCloud){$('googleStatus').textContent='Firebase is still loading. Please try again in a moment.';return}try{const user=await window.calmrootCloud.signIn();googleProfile={name:user.displayName||'',email:user.email||'',uid:user.uid};$('profileName').value=googleProfile.name;$('googleAccountInfo').textContent='Signed in with Google as '+googleProfile.email+'. Your data will sync to your CALMROOT account after you save your profile.';$('googleAccountInfo').classList.remove('hidden');$('googleStatus').textContent='Secure Google sign-in successful. Finish setting up your profile.';const existing=await window.calmrootCloud.loadProfile();if(existing){Object.assign(existing,{email:user.email||existing.email,mode:'firebase'});localStorage.setItem(PROFILE_KEY,JSON.stringify(existing));$('profileName').value=existing.name||googleProfile.name;$('profileAge').value=existing.ageRange||'';$('profileGoal').value=existing.goal||'';enterApp(existing);const data=await window.calmrootCloud.loadData();if(data){localStorage.setItem(STORE,JSON.stringify(data));renderEntries()}toast('Welcome back. Your cloud data is synced.')}else{showProfileForm()}}catch(err){$('googleStatus').textContent=err?.code==='auth/unauthorized-domain'?'This website domain is not authorized in Firebase Authentication settings.':(err?.message||'Google sign-in failed. Check Firebase settings and try again.')}});
+      $('googleSignInBtn').addEventListener('click',async()=>{if(!window.calmrootCloud){$('googleStatus').textContent='Firebase is still loading. Please try again in a moment.';return}try{const user=await window.calmrootCloud.signIn();googleProfile={name:user.displayName||'',email:user.email||'',uid:user.uid};$('profileName').value=googleProfile.name;$('googleAccountInfo').textContent='Signed in with Google as '+googleProfile.email+'. Your data will sync to your CALMROOT account after you save your profile.';$('googleAccountInfo').classList.remove('hidden');$('googleStatus').textContent='Secure Google sign-in successful. Finish setting up your profile.';const existing=await window.calmrootCloud.loadProfile();if(existing){Object.assign(existing,{email:user.email||existing.email,mode:'firebase'});localStorage.setItem(PROFILE_KEY,JSON.stringify(existing));$('profileName').value=existing.name||googleProfile.name;$('profileAge').value=existing.ageRange||'';$('profileGoal').value=existing.goal||'';setProfilePhotoPreview(existing.photoDataUrl||'');enterApp(existing);const data=await window.calmrootCloud.loadData();if(data){localStorage.setItem(STORE,JSON.stringify(data));renderEntries()}toast('Welcome back. Your cloud data is synced.')}else{showProfileForm()}}catch(err){$('googleStatus').textContent=err?.code==='auth/unauthorized-domain'?'This website domain is not authorized in Firebase Authentication settings.':(err?.message||'Google sign-in failed. Check Firebase settings and try again.')}});
       window.addEventListener('calmroot-cloud-ready',()=>{$('googleStatus').textContent='Secure Google sign-in is ready.'});
       window.addEventListener('calmroot-cloud-data-loaded',e=>{if(e.detail?.data){localStorage.setItem(STORE,JSON.stringify(e.detail.data));renderEntries()}});
       $('syncAccountBtn').addEventListener('click',()=>{if(window.calmrootCloud?.user){toast('You are signed in. Your saved changes sync automatically.')}else{authShell.classList.remove('hidden');loginView.classList.remove('hidden');profileView.classList.add('hidden')}});
@@ -2502,8 +2553,8 @@ html body #journalPanel button#openMyJournal {
         $('googleSignInBtn').textContent='Continue with Google';
         $('googleAccountInfo').classList.add('hidden');
       });
-      profileView.addEventListener('submit',async e=>{e.preventDefault();const user=window.calmrootCloud?.user;const profile={name:$('profileName').value.trim(),email:user?.email||googleProfile?.email||'',ageRange:$('profileAge').value,goal:$('profileGoal').value,updatedAt:new Date().toISOString(),mode:user?'firebase':'preview-local'};if(!profile.name){$('profileName').focus();return}try{localStorage.setItem(PROFILE_KEY,JSON.stringify(profile));if(user){await window.calmrootCloud.saveProfile(profile);const data=await window.calmrootCloud.loadData();if(data){localStorage.setItem(STORE,JSON.stringify(data))}else{await window.calmrootCloud.saveData(getData())}}enterApp(profile);renderEntries();toast(user?'Profile saved to your CALMROOT cloud account.':'Profile saved in this browser. Preview mode does not sync.')}catch(err){toast('Could not save to cloud. Check your connection and Firestore rules, then try again.')}});
-      $('editProfileBtn').addEventListener('click',()=>{const p=loadProfile();if(p){$('profileName').value=p.name||'';$('profileAge').value=p.ageRange||'';$('profileGoal').value=p.goal||'';showProfileForm();authShell.classList.remove('hidden')}else{authShell.classList.remove('hidden');loginView.classList.add('hidden');profileView.classList.remove('hidden')}});
+      profileView.addEventListener('submit',async e=>{e.preventDefault();const user=window.calmrootCloud?.user;const profile={name:$('profileName').value.trim(),email:user?.email||googleProfile?.email||'',ageRange:$('profileAge').value,goal:$('profileGoal').value,photoDataUrl:selectedProfilePhoto,updatedAt:new Date().toISOString(),mode:user?'firebase':'preview-local'};if(!profile.name){$('profileName').focus();return}try{localStorage.setItem(PROFILE_KEY,JSON.stringify(profile));if(user){await window.calmrootCloud.saveProfile(profile);const data=await window.calmrootCloud.loadData();if(data){localStorage.setItem(STORE,JSON.stringify(data))}else{await window.calmrootCloud.saveData(getData())}}enterApp(profile);renderEntries();toast(user?'Profile saved to your CALMROOT cloud account.':'Profile saved in this browser. Preview mode does not sync.')}catch(err){toast('Could not save to cloud. Check your connection and Firestore rules, then try again.')}});
+      $('editProfileBtn').addEventListener('click',()=>{const p=loadProfile();if(p){$('profileName').value=p.name||'';$('profileAge').value=p.ageRange||'';$('profileGoal').value=p.goal||'';setProfilePhotoPreview(p.photoDataUrl||'',detectCalmrootAvatar(p.photoDataUrl||''));$('profilePhotoStatus').textContent='';showProfileForm();authShell.classList.remove('hidden')}else{authShell.classList.remove('hidden');loginView.classList.add('hidden');profileView.classList.remove('hidden')}});
       // Require an explicit preview/profile step on first visit.
       if(loadProfile()){enterApp(loadProfile())}
 
