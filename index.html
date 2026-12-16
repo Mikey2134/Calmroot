@@ -5821,6 +5821,34 @@ html body #ageActivityLab .age-lab-options.teen-choice-grid > button {
     padding-bottom: calc(300px + env(safe-area-inset-bottom, 0px)) !important;
   }
 }
+
+    /* Grounding exercise contrast fix: keep the numbered prompts readable in every theme. */
+    .ground-steps li,
+    body[data-theme="light"] .ground-steps li,
+    body[data-theme="system"] .ground-steps li {
+      color: #292a31 !important;
+      background: #f1f5ed !important;
+      border: 1px solid #e1e8da !important;
+    }
+    .ground-steps li b,
+    body[data-theme="light"] .ground-steps li b,
+    body[data-theme="system"] .ground-steps li b {
+      color: #5b3d78 !important;
+      font-weight: 800 !important;
+    }
+    body[data-theme="dark"] .ground-steps li,
+    body[data-theme="dark"] .ground-steps li b {
+      color: #f4f0ff !important;
+      background: #292536 !important;
+      border-color: #49405c !important;
+    }
+    body[data-theme="dark"] .ground-steps li b { color: #d9baff !important; }
+    body[data-theme="system"] .ground-steps li b { color: #5b3d78 !important; }
+    .ground-steps li { line-height: 1.55; padding: 13px 15px !important; }
+    @media (max-width: 600px) {
+      .modal-backdrop { padding-top: max(14px, env(safe-area-inset-top)) !important; padding-bottom: max(14px, env(safe-area-inset-bottom)) !important; }
+      .modal { max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 28px) !important; overflow-y: auto !important; }
+    }
 </style>
 
 </body>
