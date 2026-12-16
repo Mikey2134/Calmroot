@@ -1942,6 +1942,30 @@ html body #journalPanel button#openMyJournal {
 @media(min-width:681px){.cat-companion .moss-actions{grid-template-columns:repeat(3,minmax(0,1fr))}.cat-companion .moss-actions .btn{height:100%}}
 @media(prefers-reduced-motion:reduce){.cat-companion *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
+
+<style id="calmroot-moss-actions-final-fix">
+/* Final mobile override: keep companion action labels from colliding. */
+.cat-companion .moss-actions {
+  display: flex !important; flex-direction: column !important; align-items: stretch !important;
+  justify-content: flex-start !important; gap: 10px !important; width: 100% !important;
+  max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+}
+.cat-companion .moss-actions > button,
+.cat-companion .moss-actions > .btn {
+  display: flex !important; position: static !important; float: none !important;
+  flex: 0 0 auto !important; width: 100% !important; max-width: 100% !important;
+  min-width: 0 !important; margin: 0 !important; box-sizing: border-box !important;
+  white-space: normal !important; overflow-wrap: anywhere !important; word-break: normal !important;
+  justify-content: center !important; align-items: center !important; text-align: center !important;
+  line-height: 1.35 !important; padding: 12px 14px !important;
+}
+.cat-companion, .cat-companion * { min-width: 0; }
+@media (min-width: 900px) {
+  .cat-companion .moss-actions { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .cat-companion .moss-actions > button, .cat-companion .moss-actions > .btn { width: 100% !important; }
+}
+</style>
+
 </head>
 <body>
 
