@@ -1929,6 +1929,19 @@ html body #journalPanel button#openMyJournal {
 @media(prefers-reduced-motion:reduce){.calmroot-avatar-option img{animation:none !important;}}
 </style>
 
+
+<style id="calmroot-moss-mobile-layout-fix">
+/* Keep Moss companion controls readable on narrow screens. */
+.cat-companion{min-width:0;box-sizing:border-box}
+.cat-companion > *{min-width:0}
+.cat-companion .moss-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;width:100%;min-width:0}
+.cat-companion .moss-actions .btn{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;text-align:center;line-height:1.35;padding:12px 14px}
+.cat-companion .moss-reward{min-width:0;overflow-wrap:anywhere;line-height:1.55}
+.cat-companion .moss-room-items{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.cat-companion .moss-room-items button{max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+@media(min-width:681px){.cat-companion .moss-actions{grid-template-columns:repeat(3,minmax(0,1fr))}.cat-companion .moss-actions .btn{height:100%}}
+@media(prefers-reduced-motion:reduce){.cat-companion *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
 
